@@ -22,11 +22,13 @@
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/inner.css">
 </head>
-<body>
+<body class="mx-site">
   <header id="site-header"></header>
 
   <main>
@@ -78,8 +80,8 @@
         </div>
 
         <!-- Radio tab controls (hidden but functional via labels) -->
-        <input type="radio" name="pricing-tab" id="website-tab" checked>
-        <input type="radio" name="pricing-tab" id="app-tab">
+        <input type="radio" name="pricing-tab" id="website-tab" class="pricing-tabs-radio" checked>
+        <input type="radio" name="pricing-tab" id="app-tab" class="pricing-tabs-radio">
 
         <!-- Tab labels with animated slider -->
         <div class="pricing-tabs-nav reveal" aria-label="Pricing categories">
