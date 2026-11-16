@@ -1,0 +1,99 @@
+/* ============================================================
+   MAPENGO INNOVATIONS — INNER.CSS
+   Carries the landing page's design language onto every other
+   page. Loaded after main.css, pages.css and home.css, and only
+   applies to pages that are NOT the landing page
+   (body.mx-site without .mx-landing).
+
+   The shared shell (header, footer, skip link, buttons, cookie
+   banner, WhatsApp button) already comes from home.css. This file
+   re-points the old blue / red palette at the landing's black and
+   white one so page content matches the shell around it.
+   Page-by-page content restyling continues from here.
+   ============================================================ */
+
+body.mx-site:not(.mx-landing) {
+  /* landing palette, expressed through the tokens pages.css already uses */
+  --color-bg:              var(--mx-bg);
+  --color-bg-subtle:       var(--mx-bg-raised);
+  --color-bg-muted:        var(--mx-bg-raised-2);
+  --color-light:           var(--mx-bg-raised);
+  --color-light-200:       var(--mx-bg-raised-2);
+  --color-light-300:       var(--mx-border-bright);
+  --color-grey-100:        var(--mx-bg-raised-2);
+  --color-border:          var(--mx-border);
+  --color-border-focus:    var(--mx-text);
+
+  --color-text:            var(--mx-text);
+  --color-heading:         var(--mx-text);
+  --color-text-secondary:  var(--mx-text-dim);
+  --color-text-muted:      var(--mx-text-dim);
+  --color-text-light:      var(--mx-text);
+  --color-muted:           var(--mx-text-dim);
+  --color-muted-dark:      var(--mx-text);
+
+  --color-accent:          var(--mx-accent);
+  --color-accent-hover:    var(--mx-accent-hover);
+  --color-teal:            var(--mx-accent);
+  --color-teal-dark:       var(--mx-accent-hover);
+  --color-primary:         #0A0A0A;
+  --color-primary-light:   #1A1A1A;
+
+  --gradient-accent:       linear-gradient(135deg, #0A0A0A 0%, #2B2B2B 100%);
+  --gradient-text:         linear-gradient(135deg, #0A0A0A 0%, #0A0A0A 100%);
+  --gradient-primary:      linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+  --gradient-hero:         linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+  --gradient-grey-hero:    linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+
+  background: var(--mx-bg);
+  color: var(--mx-text);
+  font-family: var(--mx-font-ui);
+}
+
+/* ── Page hero: black band that continues the black header ── */
+body.mx-site:not(.mx-landing) .hero,
+body.mx-site:not(.mx-landing) .hero-page {
+  background: #0A0A0A;
+  color: #FFFFFF;
+  border-bottom: 1px solid #1F1F1F;
+}
+body.mx-site:not(.mx-landing) .hero-bg { display: none; }
+/* main.css forces every heading to --color-heading with !important, so the
+   hero titles need !important too or they go dark-on-black. */
+body.mx-site:not(.mx-landing) :is(.hero, .hero-page) :is(h1, h2, h3) { color: #FFFFFF !important; }
+body.mx-site:not(.mx-landing) :is(.hero, .hero-page) :is(h1, h2, h3) :is(.text-gradient, .text-gradient-accent) {
+  color: #FFFFFF !important;
+}
+body.mx-site:not(.mx-landing) .hero p,
+body.mx-site:not(.mx-landing) .hero .lead,
+body.mx-site:not(.mx-landing) .hero-page p,
+body.mx-site:not(.mx-landing) .hero-page .lead { color: rgba(255, 255, 255, 0.72); }
+body.mx-site:not(.mx-landing) .hero .overline,
+body.mx-site:not(.mx-landing) .hero-page .overline { color: #8A8A8A; }
+
+/* ── Eyebrows and gradient words on the light sections ── */
+body.mx-site:not(.mx-landing) .overline {
+  font-family: var(--mx-font-ui);
+  font-size: var(--mx-fs-label);
+  letter-spacing: var(--mx-track-wide);
+  text-transform: uppercase;
+  color: var(--mx-text-faint);
+}
+body.mx-site:not(.mx-landing) .text-gradient,
+body.mx-site:not(.mx-landing) .text-gradient-accent {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: inherit;
+}
+
+/* ── Alternating light sections ── */
+body.mx-site:not(.mx-landing) .bg-light { background: var(--mx-bg-raised); }
+
+/* ── Hero spacing: clear the fixed header, same rhythm as the landing hero ── */
+body.mx-site:not(.mx-landing) .hero-page {
+  min-height: 0;
+  padding-block: 132px 72px;
+}
+@media (max-width: 768px) {
+  body.mx-site:not(.mx-landing) .hero-page { padding-block: 108px 48px; }
+}
