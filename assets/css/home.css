@@ -53,19 +53,19 @@
 /* Sharp corners everywhere on this page — overrides any rounded
    corners main.css/pages.css would otherwise apply (buttons, nav
    pills, cards, the cookie banner, etc.) in one place. */
-body.mx-home * { border-radius: 0 !important; }
+body.mx-site * { border-radius: 0 !important; }
 
 /* ============================================================
    PAGE BASE
    ============================================================ */
-body.mx-home {
+body.mx-site {
   background: var(--mx-bg);
   --font-body: var(--mx-font-ui);
   --font-heading: var(--mx-font-ui);
   --font-display: var(--mx-font-ui);
 }
 
-body.mx-home ::selection {
+body.mx-site ::selection {
   background: var(--mx-accent);
   color: var(--mx-bg);
 }
@@ -73,25 +73,25 @@ body.mx-home ::selection {
 /* ============================================================
    HEADER OVERRIDE (this page only)
    ============================================================ */
-body.mx-home #site-header { background: #0A0A0A; border-bottom: 1px solid #1F1F1F; }
-body.mx-home #site-header.header-scrolled { background: #0A0A0A; box-shadow: none; border-bottom-color: #2C2C2C; }
-body.mx-home .header-logo { position: relative; }
-body.mx-home .header-logo img { visibility: hidden; }
-body.mx-home .header-logo::before {
+body.mx-site #site-header { background: #0A0A0A; border-bottom: 1px solid #1F1F1F; }
+body.mx-site #site-header.header-scrolled { background: #0A0A0A; box-shadow: none; border-bottom-color: #2C2C2C; }
+body.mx-site .header-logo { position: relative; }
+body.mx-site .header-logo img { visibility: hidden; }
+body.mx-site .header-logo::before {
   content: '';
   position: absolute; inset: 0;
-  background: url('../img/logo.png') no-repeat left center / contain;
+  background: url('../img/logo-white.png') no-repeat left center / contain;
 }
 
-body.mx-home .nav-link { color: var(--mx-text-dim); }
-body.mx-home .nav-link:hover { color: var(--mx-text); background: var(--mx-bg-raised); }
+body.mx-site .nav-link { color: var(--mx-text-dim); }
+body.mx-site .nav-link:hover { color: var(--mx-text); background: var(--mx-bg-raised); }
 
-body.mx-home .header-cta .btn-primary {
+body.mx-site .header-cta .btn-primary {
   background: var(--mx-accent);
   border: 1px solid var(--mx-accent);
   color: var(--mx-bg);
 }
-body.mx-home .header-cta .btn-primary:hover { background: var(--mx-accent-hover); border-color: var(--mx-accent-hover); }
+body.mx-site .header-cta .btn-primary:hover { background: var(--mx-accent-hover); border-color: var(--mx-accent-hover); }
 
 
 
@@ -103,31 +103,31 @@ body.mx-home .header-cta .btn-primary:hover { background: var(--mx-accent-hover)
    light tone for that reason, not tied to var(--mx-accent), which
    is now a dark navy meant for the light body above.
    ============================================================ */
-body.mx-home .footer-logo img { visibility: hidden; }
-body.mx-home .footer-logo { position: relative; display: block; width: 160px; height: 52px; }
-body.mx-home .footer-logo::before {
+body.mx-site .footer-logo img { visibility: hidden; }
+body.mx-site .footer-logo { position: relative; display: block; width: 160px; height: 52px; }
+body.mx-site .footer-logo::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('../img/logo.png') no-repeat left center;
+  background: url('../img/logo-white.png') no-repeat left center;
   background-size: contain;
 }
 
-body.mx-home #site-footer { background: var(--mx-dev-bg); }
+body.mx-site #site-footer { background: var(--mx-dev-bg); }
 /* The site-wide rule that forces every heading to near-black also hit the footer's
    column titles, leaving them unreadable on black. Restore them here. */
-body.mx-home #site-footer :is(h1, h2, h3, h4, h5, h6) { color: rgba(255,255,255,0.92) !important; }
-body.mx-home .back-to-top { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.28); color: #FFFFFF; }
-body.mx-home .back-to-top:hover { background: #FFFFFF; color: #0A0A0A; }
-body.mx-home .social-link:hover { background: #FFFFFF; border-color: #FFFFFF; color: #0A0A0A; }
-body.mx-home .footer-contact-item svg { color: #FFFFFF; }
-body.mx-home .footer-link:hover,
-body.mx-home .footer-legal a:hover { color: #fff; }
-body.mx-home .btn-outline-accent {
+body.mx-site #site-footer :is(h1, h2, h3, h4, h5, h6) { color: rgba(255,255,255,0.92) !important; }
+body.mx-site .back-to-top { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.28); color: #FFFFFF; }
+body.mx-site .back-to-top:hover { background: #FFFFFF; color: #0A0A0A; }
+body.mx-site .social-link:hover { background: #FFFFFF; border-color: #FFFFFF; color: #0A0A0A; }
+body.mx-site .footer-contact-item svg { color: #FFFFFF; }
+body.mx-site .footer-link:hover,
+body.mx-site .footer-legal a:hover { color: #fff; }
+body.mx-site .btn-outline-accent {
   border-color: rgba(255,255,255,0.22);
   color: #fff;
 }
-body.mx-home .btn-outline-accent:hover {
+body.mx-site .btn-outline-accent:hover {
   border-color: #FFFFFF;
   color: #FFFFFF;
   background: rgba(255,255,255,0.1);
@@ -136,24 +136,24 @@ body.mx-home .btn-outline-accent:hover {
 /* ============================================================
    COOKIE BANNER + GLOBAL BUTTONS (this page only)
    ============================================================ */
-body.mx-home .cookie-banner {
+body.mx-site .cookie-banner {
   background: var(--mx-bg-raised);
   border-color: var(--mx-border);
   box-shadow: 0 20px 50px rgba(0,0,0,0.16);
 }
-body.mx-home .cookie-text { color: var(--mx-text-dim); }
-body.mx-home .cookie-text a { color: var(--mx-text); }
+body.mx-site .cookie-text { color: var(--mx-text-dim); }
+body.mx-site .cookie-text a { color: var(--mx-text); }
 
 /* Safety net: any .btn-primary / .btn-ghost anywhere on this page
    (cookie banner, mobile-nav CTA, etc.) gets the dark treatment,
    not just the ones inside sections styled individually below. */
-body.mx-home .btn-primary {
+body.mx-site .btn-primary {
   background: var(--mx-accent) !important;
   border-color: var(--mx-accent) !important;
   color: var(--mx-bg) !important;
 }
-body.mx-home .btn-primary:hover { background: var(--mx-accent-hover) !important; border-color: var(--mx-accent-hover) !important; }
-body.mx-home .btn-ghost { color: var(--mx-text) !important; }
+body.mx-site .btn-primary:hover { background: var(--mx-accent-hover) !important; border-color: var(--mx-accent-hover) !important; }
+body.mx-site .btn-ghost { color: var(--mx-text) !important; }
 
 /* ============================================================
    SHARED SECTION RHYTHM
@@ -210,20 +210,20 @@ body.mx-home .btn-ghost { color: var(--mx-text) !important; }
    SYSTEM — one UI kit for the whole page
    ============================================================ */
 /* Frame: hairlines at the container edges, rules between sections */
-body.mx-home main > section { padding-block: 0; border-block: 0; }
-body.mx-home main > section + section { border-top: 1px solid var(--mx-border); }
-body.mx-home main > section > .container {
+body.mx-site main > section { padding-block: 0; border-block: 0; }
+body.mx-site main > section + section { border-top: 1px solid var(--mx-border); }
+body.mx-site main > section > .container {
   border-inline: 1px solid var(--mx-border);
   padding-block: var(--space-24);
 }
-body.mx-home main > .mx-hero > .mx-hero-inner { padding-block: 132px 72px; }
-body.mx-home main > .mx-console > .container { padding-block: var(--space-12) var(--space-16); }
+body.mx-site main > .mx-hero > .mx-hero-inner { padding-block: 132px 72px; }
+body.mx-site main > .mx-console > .container { padding-block: var(--space-12) var(--space-16); }
 @media (max-width: 1248px) {
-  body.mx-home main > section > .container { border-inline: 0; }
+  body.mx-site main > section > .container { border-inline: 0; }
 }
 
 /* Buttons: one style everywhere — mono caps, sharp corners, arrow on the large ones */
-body.mx-home .btn {
+body.mx-site .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -239,10 +239,10 @@ body.mx-home .btn {
   border-width: 1px;
   border-radius: 0;
 }
-body.mx-home .btn-lg { min-height: 54px; padding: 0 1.75rem; }
-body.mx-home .btn-sm { min-height: 40px; padding: 0 1.1rem; font-size: var(--mx-fs-label); }
-body.mx-home .btn-lg::after,
-body.mx-home .header-cta .btn::after {
+body.mx-site .btn-lg { min-height: 54px; padding: 0 1.75rem; }
+body.mx-site .btn-sm { min-height: 40px; padding: 0 1.1rem; font-size: var(--mx-fs-label); }
+body.mx-site .btn-lg::after,
+body.mx-site .header-cta .btn::after {
   content: '';
   width: 13px;
   height: 13px;
@@ -252,14 +252,14 @@ body.mx-home .header-cta .btn::after {
   mask: var(--mx-arrow) center / contain no-repeat;
   transition: transform var(--transition-fast);
 }
-body.mx-home .btn:hover::after { transform: translate(2px, -2px); }
-body.mx-home .btn-ghost { border: 1px solid var(--mx-text); background: transparent; }
-body.mx-home .btn-ghost:hover { background: var(--mx-text) !important; color: var(--mx-bg) !important; }
-body.mx-home .btn-lg:focus-visible,
-body.mx-home .btn:focus-visible { outline: 2px solid var(--mx-text); outline-offset: 3px; }
+body.mx-site .btn:hover::after { transform: translate(2px, -2px); }
+body.mx-site .btn-ghost { border: 1px solid var(--mx-text); background: transparent; }
+body.mx-site .btn-ghost:hover { background: var(--mx-text) !important; color: var(--mx-bg) !important; }
+body.mx-site .btn-lg:focus-visible,
+body.mx-site .btn:focus-visible { outline: 2px solid var(--mx-text); outline-offset: 3px; }
 
 /* Header: mono caps navigation to match */
-body.mx-home .nav-link {
+body.mx-site .nav-link {
   font-family: var(--mx-font-ui);
   font-size: var(--mx-fs-label);
   font-weight: 500;
@@ -268,17 +268,17 @@ body.mx-home .nav-link {
   padding: 0.55rem 0.7rem;
   border-radius: 0;
 }
-body.mx-home .nav-link.active {
+body.mx-site .nav-link.active {
   background: none;
   color: var(--mx-text);
   box-shadow: inset 0 -1px 0 var(--mx-text);
 }
 @media (max-width: 1320px) {
-  body.mx-home .nav-link { letter-spacing: 0.04em; padding: 0.55rem 0.5rem; }
+  body.mx-site .nav-link { letter-spacing: 0.04em; padding: 0.55rem 0.5rem; }
 }
 
 /* Menu button and drawer: the same square, hairline, small-caps language as everything else */
-body.mx-home .hamburger {
+body.mx-site .hamburger {
   width: 44px;
   height: 44px;
   padding-left: 11px;
@@ -289,20 +289,20 @@ body.mx-home .hamburger {
   border: 1px solid var(--mx-text);
   border-radius: 0;
 }
-body.mx-home .hamburger span {
+body.mx-site .hamburger span {
   height: 2px;
   border-radius: 0;
   background: var(--mx-text);
   transition: transform var(--transition-base), opacity var(--transition-fast), background var(--transition-fast);
 }
-body.mx-home .hamburger span:nth-child(1),
-body.mx-home .hamburger span:nth-child(3) { width: 22px; }
-body.mx-home .hamburger span:nth-child(2) { width: 14px; }
-body.mx-home .hamburger:hover { background: var(--mx-text); }
-body.mx-home .hamburger:hover span { background: var(--mx-bg); }
-body.mx-home .hamburger:focus-visible { outline: 2px solid var(--mx-text); outline-offset: 3px; }
+body.mx-site .hamburger span:nth-child(1),
+body.mx-site .hamburger span:nth-child(3) { width: 22px; }
+body.mx-site .hamburger span:nth-child(2) { width: 14px; }
+body.mx-site .hamburger:hover { background: var(--mx-text); }
+body.mx-site .hamburger:hover span { background: var(--mx-bg); }
+body.mx-site .hamburger:focus-visible { outline: 2px solid var(--mx-text); outline-offset: 3px; }
 
-body.mx-home .mobile-nav {
+body.mx-site .mobile-nav {
   align-items: stretch;
   justify-content: flex-start;
   gap: 0;
@@ -311,7 +311,7 @@ body.mx-home .mobile-nav {
   border: 0;
   counter-reset: mnav;
 }
-body.mx-home .mobile-nav::before {
+body.mx-site .mobile-nav::before {
   content: 'Menu';
   position: absolute;
   top: 32px;
@@ -322,7 +322,7 @@ body.mx-home .mobile-nav::before {
   text-transform: uppercase;
   color: var(--mx-text-faint);
 }
-body.mx-home .mobile-nav-close {
+body.mx-site .mobile-nav-close {
   top: 20px;
   right: var(--space-6);
   gap: 0.7em;
@@ -337,10 +337,10 @@ body.mx-home .mobile-nav-close {
   letter-spacing: var(--mx-track);
   text-transform: uppercase;
 }
-body.mx-home .mobile-nav-close:hover,
-body.mx-home .mobile-nav-close:focus-visible { background: var(--mx-text); color: var(--mx-bg); }
-body.mx-home .mobile-nav-close span[aria-hidden="true"] { font-size: 1.3rem; font-weight: 400; }
-body.mx-home .mobile-nav-link {
+body.mx-site .mobile-nav-close:hover,
+body.mx-site .mobile-nav-close:focus-visible { background: var(--mx-text); color: var(--mx-bg); }
+body.mx-site .mobile-nav-close span[aria-hidden="true"] { font-size: 1.3rem; font-weight: 400; }
+body.mx-site .mobile-nav-link {
   justify-content: flex-start;
   gap: var(--space-5);
   max-width: none;
@@ -355,7 +355,7 @@ body.mx-home .mobile-nav-link {
   color: var(--mx-text);
   counter-increment: mnav;
 }
-body.mx-home .mobile-nav-link::before {
+body.mx-site .mobile-nav-link::before {
   content: counter(mnav, decimal-leading-zero);
   flex: none;
   width: 2.4em;
@@ -364,7 +364,7 @@ body.mx-home .mobile-nav-link::before {
   letter-spacing: var(--mx-track);
   color: var(--mx-text-faint);
 }
-body.mx-home .mobile-nav-link::after {
+body.mx-site .mobile-nav-link::after {
   content: '';
   margin-left: auto;
   width: 14px;
@@ -376,13 +376,13 @@ body.mx-home .mobile-nav-link::after {
   transform: translate(-4px, 4px);
   transition: opacity var(--transition-fast), transform var(--transition-fast);
 }
-body.mx-home .mobile-nav-link:hover,
-body.mx-home .mobile-nav-link.active { background: none; color: var(--mx-text); }
-body.mx-home .mobile-nav-link:hover::after,
-body.mx-home .mobile-nav-link.active::after { opacity: 1; transform: none; }
-body.mx-home .mobile-nav-link:focus-visible { outline: 2px solid var(--mx-text); outline-offset: -2px; }
-body.mx-home .mobile-nav-footer { margin-top: auto; padding-top: var(--space-8); border-top: 0; max-width: none; }
-body.mx-home .mobile-nav-footer .btn { min-height: 54px; }
+body.mx-site .mobile-nav-link:hover,
+body.mx-site .mobile-nav-link.active { background: none; color: var(--mx-text); }
+body.mx-site .mobile-nav-link:hover::after,
+body.mx-site .mobile-nav-link.active::after { opacity: 1; transform: none; }
+body.mx-site .mobile-nav-link:focus-visible { outline: 2px solid var(--mx-text); outline-offset: -2px; }
+body.mx-site .mobile-nav-footer { margin-top: auto; padding-top: var(--space-8); border-top: 0; max-width: none; }
+body.mx-site .mobile-nav-footer .btn { min-height: 54px; }
 
 /* Schematic figures: line-art in corner brackets, one solid block per figure */
 .mx-fig { position: relative; background: var(--mx-bg-raised); }
@@ -1867,11 +1867,11 @@ body.mx-home .mobile-nav-footer .btn { min-height: 54px; }
 /* ============================================================
    FINISHING — focus, stage, motion and hover rules shared by the whole page
    ============================================================ */
-body.mx-home :focus-visible { outline: 2px solid var(--mx-text); outline-offset: 3px; }
-body.mx-home .mx-cta :focus-visible,
-body.mx-home .mx-hero-device :focus-visible,
-body.mx-home #site-footer :focus-visible { outline-color: #FFFFFF; }
-body.mx-home .skip-link {
+body.mx-site :focus-visible { outline: 2px solid var(--mx-text); outline-offset: 3px; }
+body.mx-site .mx-cta :focus-visible,
+body.mx-site .mx-hero-device :focus-visible,
+body.mx-site #site-footer :focus-visible { outline-color: #FFFFFF; }
+body.mx-site .skip-link {
   background: var(--mx-accent);
   color: #FFFFFF;
   border-radius: 0;
@@ -1881,12 +1881,12 @@ body.mx-home .skip-link {
   text-transform: uppercase;
 }
 /* footer small print: readable on black */
-body.mx-home .footer-bottom p,
-body.mx-home .footer-legal a { color: #8A8A8A; }
-body.mx-home .footer-legal a:hover { color: #FFFFFF; }
+body.mx-site .footer-bottom p,
+body.mx-site .footer-legal a { color: #8A8A8A; }
+body.mx-site .footer-legal a:hover { color: #FFFFFF; }
 
 .mx-flagship-visual picture { display: contents; }
-body.mx-home h1, body.mx-home h2 { text-wrap: balance; }
+body.mx-site h1, body.mx-site h2 { text-wrap: balance; }
 .mx-eyebrow-i { margin-right: 0.2em; font-weight: 500; color: var(--mx-text-faint); }
 .mx-eyebrow-i::after {
   content: '';
@@ -1971,8 +1971,8 @@ body.mx-home h1, body.mx-home h2 { text-wrap: balance; }
    (buttons, labels, rules, figures) inverts without extra rules.
    ============================================================ */
 .mx-dark,
-body.mx-home #site-header,
-body.mx-home .mobile-nav {
+body.mx-site #site-header,
+body.mx-site .mobile-nav {
   --mx-bg: #0A0A0A;
   --mx-bg-rgb: 10, 10, 10;
   --mx-bg-raised: #111111;
@@ -1999,9 +1999,9 @@ body.mx-home .mobile-nav {
 .mx-dark .mx-trace-stage { border-color: var(--mx-border-bright); }
 
 /* registration marks where a section rule meets the frame lines */
-body.mx-home main > section:not(.mx-hero) > .container { position: relative; }
-body.mx-home main > section:not(.mx-hero) > .container::before,
-body.mx-home main > section:not(.mx-hero) > .container::after {
+body.mx-site main > section:not(.mx-hero) > .container { position: relative; }
+body.mx-site main > section:not(.mx-hero) > .container::before,
+body.mx-site main > section:not(.mx-hero) > .container::after {
   content: '';
   position: absolute;
   top: -6px;
@@ -2012,11 +2012,11 @@ body.mx-home main > section:not(.mx-hero) > .container::after {
   pointer-events: none;
   z-index: 3;
 }
-body.mx-home main > section:not(.mx-hero) > .container::before { left: -6px; }
-body.mx-home main > section:not(.mx-hero) > .container::after { right: -6px; }
+body.mx-site main > section:not(.mx-hero) > .container::before { left: -6px; }
+body.mx-site main > section:not(.mx-hero) > .container::after { right: -6px; }
 @media (max-width: 1248px) {
-  body.mx-home main > section:not(.mx-hero) > .container::before,
-  body.mx-home main > section:not(.mx-hero) > .container::after { display: none; }
+  body.mx-site main > section:not(.mx-hero) > .container::before,
+  body.mx-site main > section:not(.mx-hero) > .container::after { display: none; }
 }
 
 /* spotlight: a soft light follows the pointer across cards */
@@ -2032,8 +2032,8 @@ body.mx-home main > section:not(.mx-hero) > .container::after { right: -6px; }
 [data-spot]:hover::after { opacity: 1; }
 
 /* sheen: a light sweep across primary buttons */
-body.mx-home .btn-primary { position: relative; overflow: hidden; }
-body.mx-home .btn-primary::before {
+body.mx-site .btn-primary { position: relative; overflow: hidden; }
+body.mx-site .btn-primary::before {
   content: '';
   position: absolute; top: 0; bottom: 0; left: -70%;
   width: 45%;
@@ -2042,7 +2042,7 @@ body.mx-home .btn-primary::before {
   transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
-body.mx-home .btn-primary:hover::before { left: 130%; }
+body.mx-site .btn-primary:hover::before { left: 130%; }
 
 @media (prefers-reduced-motion: no-preference) {
   html.mx-js .mx-console:not(.is-on) .mx-type,
@@ -2074,8 +2074,8 @@ body.mx-home .btn-primary:hover::before { left: 130%; }
 }
 
 @media (max-width: 768px) {
-  body.mx-home main > section > .container { padding-block: var(--space-16); }
-  body.mx-home main > .mx-hero > .mx-hero-inner { padding-block: 108px 40px; }
+  body.mx-site main > section > .container { padding-block: var(--space-16); }
+  body.mx-site main > .mx-hero > .mx-hero-inner { padding-block: 108px 40px; }
   .mx-terminal-grid { grid-template-columns: 1fr; }
   .mx-pane + .mx-pane { border-left: 0; border-top: 1px solid var(--mx-dev-line); }
   .mx-terminal-body { font-size: var(--mx-fs-label); min-height: 0; padding: var(--space-5); }
