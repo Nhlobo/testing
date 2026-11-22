@@ -75,13 +75,9 @@ body.mx-site ::selection {
    ============================================================ */
 body.mx-site #site-header { background: #0A0A0A; border-bottom: 1px solid #1F1F1F; }
 body.mx-site #site-header.header-scrolled { background: #0A0A0A; box-shadow: none; border-bottom-color: #2C2C2C; }
-body.mx-site .header-logo { position: relative; }
-body.mx-site .header-logo img { visibility: hidden; }
-body.mx-site .header-logo::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: url('../img/logo-white.png') no-repeat left center / contain;
-}
+/* Logo: inline vector SVG (see components.js), drawn in currentColor so it stays crisp at any size. */
+body.mx-site .header-logo { color: #FFFFFF; }
+body.mx-site .header-logo svg { height: 52px; width: auto; display: block; }
 
 body.mx-site .nav-link { color: var(--mx-text-dim); }
 body.mx-site .nav-link:hover { color: var(--mx-text); background: var(--mx-bg-raised); }
@@ -103,15 +99,8 @@ body.mx-site .header-cta .btn-primary:hover { background: var(--mx-accent-hover)
    light tone for that reason, not tied to var(--mx-accent), which
    is now a dark navy meant for the light body above.
    ============================================================ */
-body.mx-site .footer-logo img { visibility: hidden; }
-body.mx-site .footer-logo { position: relative; display: block; width: 160px; height: 52px; }
-body.mx-site .footer-logo::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('../img/logo-white.png') no-repeat left center;
-  background-size: contain;
-}
+body.mx-site .footer-logo { color: #FFFFFF; display: inline-flex; }
+body.mx-site .footer-logo svg { height: 64px; width: auto; display: block; }
 
 body.mx-site #site-footer { background: var(--mx-dev-bg); }
 /* The site-wide rule that forces every heading to near-black also hit the footer's
