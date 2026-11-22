@@ -544,5 +544,525 @@
   <script src="assets/js/components.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/home.js" defer></script>
+  <script>
+/* Mapengo Innovations — hero topology.
+
+   A layered system map drawn live on a canvas: four planes of nodes, the links between
+   and across them, packets travelling those links, and a scan sheet that sweeps down
+   through every layer. The readout in the corner reports the real counts for what is
+   on screen.
+
+   Where the browser allows it, all drawing happens in a worker on an OffscreenCanvas,
+   so the page's main thread stays free for the visitor. If that is not available the
+   same renderer runs on the main thread. It sleeps when it is not visible, lowers its
+   own cost on slow devices, and shows one still frame when motion is reduced.
+   No libraries. */
+(function () {
+  'use strict';
+
+  var IN_WORKER = typeof document === 'undefined';
+  var SCRIPT_SRC = (!IN_WORKER && document.currentScript) ? document.currentScript.src : '';
+  /* when the script is inlined into a single-file page there is no URL: use its own text */
+  var SCRIPT_TEXT = (!IN_WORKER && document.currentScript && !document.currentScript.src) ? document.currentScript.textContent : '';
+
+  /* ================================================================== core
+     The renderer knows nothing about the page: it draws into whatever canvas it is
+     given and reports through env.hud / env.labels. That is what lets it run inside a
+     worker (off the main thread) or, if the browser cannot, on the main thread. */
+  function createRenderer(canvas, env) {
+    var ctx = canvas.getContext('2d', { alpha: false });
+    var reduce = false;
+
+    function rng(seed) {
+      return function () {
+        seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+        var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    var rand = rng(20260);
+
+    var LAYERS = 4;
+    var EX = 3.5, EZ = 2.3;
+    var ALPHAS = [0.05, 0.08, 0.115, 0.16, 0.22, 0.3];
+    var STROKES = ALPHAS.map(function (a) { return 'rgba(255,255,255,' + a + ')'; });
+    var FILLS = [1, 2, 3, 4, 5, 6, 7, 8].map(function (k) { return 'rgba(255,255,255,' + (k / 8).toFixed(3) + ')'; });
+
+    var nodes = [], edges = [], packets = [];
+    var edgeBuf = [], edgeCount = [0, 0, 0, 0, 0, 0];
+    var labelOut = new Array(12);
+    var cols = 0, rows = 0, sizeClass = '';
+    var W = 0, H = 0, dpr = 1, dprIn = 1, quality = 0;
+    var cx = 0, cy = 0, foc = 0;
+    var clock = 0, camYaw = 0, camPitch = 0;
+    var pointer = { x: -9999, y: -9999, nx: 0, ny: 0, tx: 0, ty: 0, on: false };
+
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function makeCanvas(w, h) {
+      var c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(w, h) : document.createElement('canvas');
+      c.width = w; c.height = h; return c;
+    }
+    var glow = (function () {
+      var c = makeCanvas(64, 64), g = c.getContext('2d');
+      var r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      r.addColorStop(0, 'rgba(255,255,255,1)');
+      r.addColorStop(0.22, 'rgba(255,255,255,0.32)');
+      r.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+      return c;
+    })();
+
+    /* ------------------------------------------------------------------ scene */
+    function build() {
+      rand = rng(20260);
+      cols = W > 1100 ? 17 : W > 700 ? 13 : 9;
+      rows = W > 1100 ? 10 : W > 700 ? 8 : 6;
+      nodes = []; edges = [];
+      var sx = (2 * EX) / (cols - 1), sz = (2 * EZ) / (rows - 1);
+      var l, i, j;
+      for (l = 0; l < LAYERS; l++) {
+        for (j = 0; j < rows; j++) {
+          for (i = 0; i < cols; i++) {
+            var x = -EX + i * sx + (rand() - 0.5) * sx * 0.45;
+            var z = -EZ + j * sz + (rand() - 0.5) * sz * 0.45;
+            nodes.push({ l: l, x: x, z: z, wy: 0, phase: rand() * 6.283, glow: 0, hover: 0, adj: [],
+                         r: Math.hypot(x / EX, z / EZ), sx: 0, sy: 0, s: 1, d: 10, vis: 0 });
+          }
+        }
+      }
+      function id(a, b, c) { return a * cols * rows + c * cols + b; }
+      function link(a, b, vertical) {
+        edges.push({ a: a, b: b, v: vertical });
+        nodes[a].adj.push(b); nodes[b].adj.push(a);
+      }
+      for (l = 0; l < LAYERS; l++) {
+        for (j = 0; j < rows; j++) {
+          for (i = 0; i < cols; i++) {
+            var a = id(l, i, j);
+            if (i < cols - 1 && rand() < 0.92) link(a, id(l, i + 1, j), false);
+            if (j < rows - 1 && rand() < 0.92) link(a, id(l, i, j + 1), false);
+            if (i < cols - 1 && j < rows - 1 && rand() < 0.16) link(a, id(l, i + 1, j + 1), false);
+            if (l < LAYERS - 1 && rand() < 0.11) link(a, id(l + 1, i, j), true);
+          }
+        }
+      }
+      edgeBuf = [];
+      for (var q = 0; q < 6; q++) edgeBuf.push(new Float32Array(edges.length * 4));
+      packets = [];
+      var count = W > 1100 ? 16 : W > 700 ? 11 : 7;
+      if (quality > 0) count = Math.round(count * 0.6);
+      for (var p = 0; p < count; p++) spawn();
+    }
+
+    function spawn() {
+      var a = 0, tries = 0;
+      do { a = Math.floor(rand() * nodes.length); tries++; } while (!nodes[a].adj.length && tries < 20);
+      var b = nodes[a].adj[Math.floor(rand() * nodes[a].adj.length)];
+      packets.push({ a: a, b: b, u: rand(), v: 1.3 + rand() * 1.5, trail: [] });
+    }
+
+
+    /* ---------------------------------------------------------------- sizing */
+    function resize(w, h, dprPage) {
+      W = Math.max(1, w); H = Math.max(1, h); dprIn = dprPage || 1;
+      var cap = quality > 0 ? 1 : (W < 700 ? 1.5 : 2);
+      dpr = Math.min(dprIn, cap);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      cx = W * (W > 900 ? 0.66 : 0.56);
+      cy = H * (W > 900 ? 0.5 : 0.44);
+      foc = W > 900 ? Math.max(H * 1.25, W * 0.8) : W * 1.75;
+      var cls = W > 1100 ? 'l' : W > 700 ? 'm' : 's';
+      if (cls !== sizeClass) { sizeClass = cls; build(); }
+      if (reduce) { clock = 7; update(0); draw(); report(true); }
+    }
+
+    /* ------------------------------------------------------------------ simulation */
+    function update(dt) {
+      clock += dt;
+      var k = Math.min(1, dt * 3);
+      pointer.nx += (pointer.tx - pointer.nx) * k;
+      pointer.ny += (pointer.ty - pointer.ny) * k;
+      camYaw = 0.55 + 0.3 * Math.sin(clock * 0.11) + pointer.nx * 0.22;
+      camPitch = -0.4 + 0.03 * Math.sin(clock * 0.08) + pointer.ny * 0.06;
+
+      var spread = 0.08 + 0.92 * ease(clamp(clock / 2.8, 0, 1));
+      var reveal = ease(clamp((clock - 0.15) / 2.6, 0, 1));
+      var sheetY = (2.4 - ((clock % 9) / 9) * 4.8) * spread;
+      var decay = dt * 1.5, i;
+
+      for (i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        n.wy = (1.5 - n.l) * spread + Math.sin(clock * 0.7 + n.x * 1.1 + n.z * 0.8 + n.phase) * 0.035;
+        n.vis = clamp((reveal * 1.5 - n.r) * 3, 0, 1);
+        n.glow = Math.max(0, n.glow - decay);
+        n.hover = Math.max(0, n.hover - dt * 2.4);
+        var dy = Math.abs(n.wy - sheetY);
+        if (dy < 0.24) n.glow = Math.max(n.glow, (1 - dy / 0.24) * 0.75);
+      }
+      n = null;
+
+      for (i = 0; i < packets.length; i++) {
+        var p = packets[i], A = nodes[p.a], B = nodes[p.b];
+        var dx = B.x - A.x, dy2 = B.wy - A.wy, dz = B.z - A.z;
+        var len = Math.sqrt(dx * dx + dy2 * dy2 + dz * dz) || 1;
+        p.u += (p.v * dt) / len;
+        p.px = A.x + dx * Math.min(p.u, 1);
+        p.py = A.wy + dy2 * Math.min(p.u, 1);
+        p.pz = A.z + dz * Math.min(p.u, 1);
+        if (dt > 0) { p.trail.push(p.px, p.py, p.pz); if (p.trail.length > 36) p.trail.splice(0, 3); }
+        if (p.u >= 1) {
+          B.glow = 1;
+          var next = B.adj, pick = -1, tries = 0;
+          while (tries++ < 6) {
+            var c = next[Math.floor(rand() * next.length)];
+            if (c !== p.a || next.length === 1) { pick = c; break; }
+          }
+          if (pick < 0) pick = p.a;
+          p.a = p.b; p.b = pick; p.u = 0; p.v = 1.3 + rand() * 1.5;
+        }
+      }
+    }
+
+    /* ------------------------------------------------------------------ drawing */
+    var tmp = { x: 0, y: 0, s: 1, d: 10 };
+    var camDist = 9.2, cyaw = 1, syaw = 0, cpit = 1, spit = 0;
+
+    function P(x, y, z, o) {
+      var x1 = x * cyaw + z * syaw, z1 = -x * syaw + z * cyaw;
+      var y2 = y * cpit - z1 * spit, z2 = y * spit + z1 * cpit;
+      var d = camDist + z2, s = foc / d;
+      o.x = cx + x1 * s; o.y = cy - y2 * s; o.s = s; o.d = d;
+      return o;
+    }
+    function depth(d) { return clamp((12.8 - d) / 7 + 0.35, 0.3, 1.2); }
+
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#0A0A0A';
+      ctx.fillRect(0, 0, W, H);
+
+      cyaw = Math.cos(camYaw); syaw = Math.sin(camYaw);
+      cpit = Math.cos(camPitch); spit = Math.sin(camPitch);
+      camDist = 9.2 + (1 - ease(clamp(clock / 3.2, 0, 1))) * 2.4;
+      var spread = 0.08 + 0.92 * ease(clamp(clock / 2.8, 0, 1));
+      var i, n, e;
+
+      for (i = 0; i < nodes.length; i++) {
+        n = nodes[i];
+        P(n.x, n.wy, n.z, tmp);
+        n.sx = tmp.x; n.sy = tmp.y; n.s = tmp.s; n.d = tmp.d;
+        if (pointer.on) {
+          var ddx = n.sx - pointer.x, ddy = n.sy - pointer.y, dd = Math.sqrt(ddx * ddx + ddy * ddy);
+          if (dd < 130) n.hover = Math.max(n.hover, 1 - dd / 130);
+        }
+      }
+
+      /* layer plates: a faint outline per plane, with its name */
+      var l, c1 = {x: 0, y: 0, s: 1, d: 10}, c2 = {x: 0, y: 0, s: 1, d: 10}, c3 = {x: 0, y: 0, s: 1, d: 10}, c4 = {x: 0, y: 0, s: 1, d: 10};
+      ctx.lineWidth = 1;
+      for (l = 0; l < LAYERS; l++) {
+        var ly = (1.5 - l) * spread;
+        P(-EX, ly, -EZ, c1); P(EX, ly, -EZ, c2); P(EX, ly, EZ, c3); P(-EX, ly, EZ, c4);
+        ctx.beginPath();
+        ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y); ctx.lineTo(c4.x, c4.y); ctx.closePath();
+        ctx.fillStyle = 'rgba(255,255,255,0.012)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.13)'; ctx.stroke();
+        P(EX * 0.62, ly, -EZ - 0.12, c1);
+        labelOut[l * 3] = c1.x; labelOut[l * 3 + 1] = c1.y;
+        labelOut[l * 3 + 2] = (quality < 2 && W > 700 && c1.x > W * 0.46 && c1.y < H * 0.74) ? 1 : 0;
+      }
+
+      /* links, batched by brightness */
+      var b;
+      edgeCount[0] = edgeCount[1] = edgeCount[2] = edgeCount[3] = edgeCount[4] = edgeCount[5] = 0;
+      for (i = 0; i < edges.length; i++) {
+        e = edges[i];
+        var A = nodes[e.a], B = nodes[e.b];
+        var vis = Math.min(A.vis, B.vis);
+        if (vis < 0.02) continue;
+        var df = depth((A.d + B.d) / 2);
+        var energy = Math.max(A.glow, B.glow, A.hover, B.hover);
+        var a = (e.v ? 0.2 : 0.1) * df * vis * (1 + energy * 2.4);
+        b = Math.min(5, Math.floor(a / 0.05));
+        var buf = edgeBuf[b], at = edgeCount[b];
+        buf[at] = A.sx; buf[at + 1] = A.sy; buf[at + 2] = B.sx; buf[at + 3] = B.sy;
+        edgeCount[b] = at + 4;
+      }
+      for (b = 0; b < 6; b++) {
+        var cnt = edgeCount[b];
+        if (!cnt) continue;
+        var arr = edgeBuf[b];
+        ctx.strokeStyle = STROKES[b];
+        ctx.beginPath();
+        for (i = 0; i < cnt; i += 4) { ctx.moveTo(arr[i], arr[i + 1]); ctx.lineTo(arr[i + 2], arr[i + 3]); }
+        ctx.stroke();
+      }
+
+      /* the cursor reaches out to the nearest nodes */
+      if (pointer.on && quality < 2) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        for (i = 0; i < nodes.length; i++) {
+          n = nodes[i];
+          if (n.hover > 0.4) {
+            ctx.globalAlpha = n.hover * 0.8;
+            ctx.beginPath(); ctx.moveTo(pointer.x, pointer.y); ctx.lineTo(n.sx, n.sy); ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* packets and their trails: a faint tail and a bright head, two strokes each */
+      for (i = 0; i < packets.length; i++) {
+        var p = packets[i], tr = p.trail, pts = tr.length / 3;
+        if (pts < 3) continue;
+        var half = pts >> 1, cur = tmp, k;
+        for (var pass = 0; pass < 2; pass++) {
+          var from = pass ? half : 0, to = pass ? pts : half + 1;
+          ctx.strokeStyle = pass ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = pass ? 1.6 : 1;
+          ctx.beginPath();
+          for (k = from; k < to; k++) {
+            P(tr[k * 3], tr[k * 3 + 1], tr[k * 3 + 2], cur);
+            if (k === from) ctx.moveTo(cur.x, cur.y); else ctx.lineTo(cur.x, cur.y);
+          }
+          ctx.stroke();
+        }
+        ctx.lineWidth = 1;
+        var sz = 2.2 + 2.2 * depth(cur.d);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(cur.x - sz / 2, cur.y - sz / 2, sz, sz);
+      }
+
+      /* nodes: small squares, batched by brightness */
+      var nb = [[], [], [], [], [], [], [], []];
+      for (i = 0; i < nodes.length; i++) {
+        n = nodes[i];
+        if (n.vis < 0.02) continue;
+        var dfn = depth(n.d);
+        var al = ((0.26 + 0.5 * dfn) * n.vis) + n.glow * 0.5 + n.hover * 0.5;
+        nb[Math.min(7, Math.floor(clamp(al, 0, 1) * 8))].push(n);
+      }
+      for (b = 0; b < 8; b++) {
+        var list = nb[b];
+        if (!list.length) continue;
+        ctx.fillStyle = FILLS[b];
+        for (i = 0; i < list.length; i++) {
+          n = list[i];
+          var s2 = (1.4 + 1.9 * depth(n.d)) * (1 + (n.glow + n.hover) * 0.9);
+          ctx.fillRect(n.sx - s2 / 2, n.sy - s2 / 2, s2, s2);
+        }
+      }
+
+      /* the scan sheet and the glow it leaves on the nodes it passes through */
+      var sheetY = (2.4 - ((clock % 9) / 9) * 4.8) * spread;
+      if (clock > 1.2) {
+        P(-EX * 1.03, sheetY, -EZ * 1.03, c1); P(EX * 1.03, sheetY, -EZ * 1.03, c2);
+        P(EX * 1.03, sheetY, EZ * 1.03, c3); P(-EX * 1.03, sheetY, EZ * 1.03, c4);
+        ctx.beginPath();
+        ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y); ctx.lineTo(c4.x, c4.y); ctx.closePath();
+        ctx.fillStyle = 'rgba(255,255,255,0.035)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y);
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.stroke();
+      }
+      if (quality < 2) {
+        ctx.globalCompositeOperation = 'lighter';
+        for (i = 0; i < nodes.length; i++) {
+          n = nodes[i];
+          var g = Math.max(n.glow, n.hover);
+          if (g < 0.08 || n.vis < 0.3) continue;
+          var gs = 14 + 34 * g;
+          ctx.globalAlpha = Math.min(1, g * 0.85) * depth(n.d) * 0.7;
+          ctx.drawImage(glow, n.sx - gs / 2, n.sy - gs / 2, gs, gs);
+        }
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    }
+
+
+    /* ---------------------------------------------------------------- loop */
+    var raf = 0, last = 0, running = false, visible = true, hudAt = 0, avg = 16.7, slow = 0;
+    var hasRaf = typeof requestAnimationFrame === 'function';
+
+    function report(force) {
+      env.hud({ nodes: nodes.length, links: edges.length, packets: packets.length, fps: reduce ? 0 : Math.round(1000 / Math.max(avg, 1)) });
+      env.labels(labelOut);
+    }
+
+    function frame(ts) {
+      if (!running) return;
+      raf = hasRaf ? requestAnimationFrame(frame) : setTimeout(function () { frame(performance.now()); }, 16);
+      if (!last) last = ts;
+      var dtMs = ts - last; last = ts;
+      update(Math.min(0.05, dtMs / 1000));
+      draw();
+      env.labels(labelOut);
+      avg = avg * 0.96 + dtMs * 0.04;
+      if (ts - hudAt > 450) { hudAt = ts; report(); }
+      if (avg > 26 && clock > 4) slow++; else slow = Math.max(0, slow - 1);
+      if (slow > 90 && quality < 2) { quality++; slow = 0; resize(W, H, dprIn); }
+    }
+    function go() {
+      if (running || reduce || !visible) return;
+      running = true; last = 0;
+      raf = hasRaf ? requestAnimationFrame(frame) : setTimeout(function () { frame(performance.now()); }, 16);
+    }
+    function halt() { running = false; if (hasRaf) cancelAnimationFrame(raf); else clearTimeout(raf); }
+
+    return {
+      resize: resize,
+      pointer: function (x, y, on, tx, ty) { pointer.x = x; pointer.y = y; pointer.on = on; pointer.tx = tx; pointer.ty = ty; },
+      visible: function (v) { visible = v; if (v) go(); else halt(); },
+      mode: function (isReduced) { reduce = !!isReduced; if (reduce) { halt(); clock = 7; update(0); draw(); report(true); } },
+      start: go
+    };
+  }
+
+  /* ================================================================== worker side */
+  if (IN_WORKER) {
+    var renderer = null;
+    self.onmessage = function (e) {
+      var m = e.data;
+      if (m.t === 'init') {
+        renderer = createRenderer(m.canvas, {
+          hud: function (h) { self.postMessage({ t: 'hud', h: h }); },
+          labels: function (a) { self.postMessage({ t: 'labels', a: a.slice() }); }
+        });
+        renderer.resize(m.w, m.h, m.dpr);
+        renderer.mode(m.reduce);
+        self.postMessage({ t: 'ready' });
+      } else if (!renderer) { return; }
+      else if (m.t === 'resize') renderer.resize(m.w, m.h, m.dpr);
+      else if (m.t === 'pointer') renderer.pointer(m.x, m.y, m.on, m.tx, m.ty);
+      else if (m.t === 'visible') renderer.visible(m.v);
+      else if (m.t === 'go') renderer.start();
+    };
+    return;
+  }
+
+  /* ================================================================== page side */
+  var canvas = document.getElementById('mx-topo');
+  if (!canvas || !canvas.getContext) return;
+  var hero = canvas.parentElement;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var hud = {};
+  ['layers', 'nodes', 'links', 'packets', 'fps'].forEach(function (k) {
+    hud[k] = document.querySelector('[data-hud="' + k + '"]');
+  });
+  if (hud.layers) hud.layers.textContent = '4';
+
+  var NAMES = ['interface', 'services', 'events', 'data'];
+  var labelEls = NAMES.map(function (n, i) {
+    var el = document.createElement('span');
+    el.className = 'mx-topo-label';
+    el.setAttribute('aria-hidden', 'true');
+    el.textContent = '0' + (i + 1) + '  ' + n;
+    hero.appendChild(el);
+    return el;
+  });
+  function applyHud(h) {
+    if (hud.nodes) hud.nodes.textContent = h.nodes.toLocaleString('en-US');
+    if (hud.links) hud.links.textContent = h.links.toLocaleString('en-US');
+    if (hud.packets) hud.packets.textContent = h.packets;
+    if (hud.fps) hud.fps.textContent = h.fps;
+  }
+  function applyLabels(a) {
+    for (var i = 0; i < 4; i++) {
+      var el = labelEls[i];
+      el.style.transform = 'translate(' + a[i * 3].toFixed(1) + 'px,' + (a[i * 3 + 1] + 7).toFixed(1) + 'px)';
+      el.style.opacity = a[i * 3 + 2] ? '0.55' : '0';
+    }
+  }
+  function dims() {
+    var r = canvas.getBoundingClientRect();
+    return { w: Math.round(r.width), h: Math.round(r.height), dpr: window.devicePixelRatio || 1 };
+  }
+
+  var bridge = null, worker = null, settled = false;
+
+  function runOnMainThread() {
+    var core = createRenderer(canvas, { hud: applyHud, labels: applyLabels });
+    var d = dims();
+    core.resize(d.w, d.h, d.dpr);
+    core.mode(reduce);
+    canvas.setAttribute('data-mode', 'main');
+    bridge = {
+      resize: function (x) { core.resize(x.w, x.h, x.dpr); },
+      pointer: core.pointer, visible: core.visible, go: core.start
+    };
+  }
+
+  function runInWorker() {
+    if ((!SCRIPT_SRC && !SCRIPT_TEXT) || !window.Worker || !('OffscreenCanvas' in window) || !canvas.transferControlToOffscreen) return false;
+    try {
+      worker = new Worker(SCRIPT_SRC || URL.createObjectURL(new Blob([SCRIPT_TEXT], { type: 'text/javascript' })));
+    } catch (err) { return false; }
+    var off;
+    try { off = canvas.transferControlToOffscreen(); } catch (err2) { worker.terminate(); worker = null; return false; }
+    var d = dims();
+    worker.onmessage = function (e) {
+      var m = e.data;
+      if (m.t === 'hud') applyHud(m.h);
+      else if (m.t === 'labels') applyLabels(m.a);
+      else if (m.t === 'ready') { settled = true; canvas.setAttribute('data-mode', 'worker'); }
+    };
+    worker.onerror = function () { if (!settled) fallBack(); };
+    worker.postMessage({ t: 'init', canvas: off, w: d.w, h: d.h, dpr: d.dpr, reduce: reduce }, [off]);
+    setTimeout(function () { if (!settled) fallBack(); }, 3000);
+    bridge = {
+      resize: function (x) { worker.postMessage({ t: 'resize', w: x.w, h: x.h, dpr: x.dpr }); },
+      pointer: function (x, y, on, tx, ty) { worker.postMessage({ t: 'pointer', x: x, y: y, on: on, tx: tx, ty: ty }); },
+      visible: function (v) { worker.postMessage({ t: 'visible', v: v }); },
+      go: function () { worker.postMessage({ t: 'go' }); }
+    };
+    return true;
+  }
+
+  /* a transferred canvas cannot be taken back: swap in a fresh one and draw there */
+  function fallBack() {
+    settled = true;
+    try { worker.terminate(); } catch (err) {}
+    var fresh = canvas.cloneNode(false);
+    fresh.removeAttribute('width'); fresh.removeAttribute('height'); fresh.removeAttribute('data-mode');
+    canvas.parentNode.replaceChild(fresh, canvas);
+    canvas = fresh;
+    runOnMainThread();
+    bridge.go();
+  }
+
+  if (!runInWorker()) runOnMainThread();
+
+  /* wiring shared by both paths */
+  var pending = null;
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch' || !bridge) return;
+    var r = canvas.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    pending = [x, y, true, (x / r.width - 0.5) * 2, (y / r.height - 0.5) * 2];
+    if (pending.queued) return;
+    pending.queued = true;
+    requestAnimationFrame(function () { var p = pending; pending = null; if (p && bridge) bridge.pointer(p[0], p[1], p[2], p[3], p[4]); });
+  }, { passive: true });
+  hero.addEventListener('pointerleave', function () { if (bridge) bridge.pointer(-9999, -9999, false, 0, 0); });
+
+  if ('ResizeObserver' in window) new ResizeObserver(function () { if (bridge) bridge.resize(dims()); }).observe(hero);
+  else window.addEventListener('resize', function () { if (bridge) bridge.resize(dims()); });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { if (bridge) bridge.visible(entries[0].isIntersecting); }, { threshold: 0 }).observe(hero);
+  }
+
+  function launch() { if (!reduce && bridge) bridge.go(); }
+  if (document.readyState === 'complete') setTimeout(launch, 350);
+  else window.addEventListener('load', function () { setTimeout(launch, 350); });
+})();
+
+</script>
 </body>
 </html>
