@@ -97,3 +97,82 @@ body.mx-site:not(.mx-landing) .hero-page {
 @media (max-width: 768px) {
   body.mx-site:not(.mx-landing) .hero-page { padding-block: 108px 48px; }
 }
+
+/* ── Dark surfaces: black band, white text ──
+   main.css paints these with the old accent / text colour and then writes dark text on
+   top of them. With the black-and-white palette that became black on black, so the text is
+   set to white explicitly here. */
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) {
+  background: #0A0A0A;
+  color: #FFFFFF;
+}
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) :is(h1, h2, h3, h4, h5, h6) {
+  color: #FFFFFF !important;
+}
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) :is(p, li, .lead) {
+  color: rgba(255, 255, 255, 0.72);
+}
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) :is(.text-gradient, .text-gradient-accent) {
+  color: #FFFFFF !important;
+}
+/* home.css forces ghost buttons to dark text with !important (right for the white landing
+   sections), so the dark-band versions need !important as well. */
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary, .hero, .hero-page) :is(.btn-ghost, .btn-outline-accent) {
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  background: transparent !important;
+}
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary, .hero, .hero-page) :is(.btn-ghost, .btn-outline-accent):hover {
+  color: #0A0A0A !important;
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+/* ── Badges on light cards ── */
+body.mx-site:not(.mx-landing) :is(.badge-accent, .badge-teal) {
+  background: rgba(10, 10, 10, 0.06);
+  color: #0A0A0A;
+  border-color: rgba(10, 10, 10, 0.2);
+}
+
+/* ── Things placed on dark imagery or dark bands ── */
+body.mx-site:not(.mx-landing) :is([class*="visual"], [class*="-image"], .hero, .hero-page) .badge {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+/* inline style="color:var(--color-accent)" on counters / highlights inside dark bands */
+body.mx-site:not(.mx-landing) :is(.bg-primary, .cta-section, .hero, .hero-page) [style*="color:var(--color-accent)"] {
+  color: #FFFFFF !important;
+}
+
+/* ── Outline buttons: home.css styles them for the dark landing sections (white text).
+      On the light inner-page cards they need dark text, and white again on dark bands. ── */
+body.mx-site:not(.mx-landing) .btn-outline-accent {
+  color: #0A0A0A;
+  border-color: #0A0A0A;
+  background: transparent;
+}
+body.mx-site:not(.mx-landing) .btn-outline-accent:hover {
+  color: #FFFFFF;
+  background: #0A0A0A;
+  border-color: #0A0A0A;
+}
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary, .hero, .hero-page) .btn-outline-accent {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary, .hero, .hero-page) .btn-outline-accent:hover {
+  color: #0A0A0A;
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+/* ── Dark bands (CTA strip, .bg-primary): headings, copy and gradient words stay light ── */
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) :is(h1, h2, h3, h4) { color: #FFFFFF !important; }
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) :is(h1, h2, h3, h4) :is(.text-gradient, .text-gradient-accent) {
+  color: #FFFFFF !important;
+}
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) p,
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) .lead { color: rgba(255, 255, 255, 0.72); }
+body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) .overline { color: rgba(255, 255, 255, 0.6); }
