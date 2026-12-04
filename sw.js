@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mapengo-static-v2';
+const CACHE_NAME = 'mapengo-static-v3';
 const OFFLINE_URL = 'offline.html';
 
 const CORE_ASSETS = [
@@ -8,6 +8,8 @@ const CORE_ASSETS = [
   './assets/css/main.css',
   './assets/css/pages.css',
   './assets/css/home.css',
+  './assets/css/landing.css',
+  './assets/js/company.js',
   './assets/css/inner.css',
   './assets/js/main.js',
   './assets/js/components.js',
