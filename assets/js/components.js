@@ -194,6 +194,10 @@
       <a href="${BASE}legal/privacy.html">Privacy Policy</a>
       <a href="${BASE}legal/terms.html">Terms of Service</a>
       <a href="${BASE}legal/cookies.html">Cookie Policy</a>
+      <a href="${BASE}legal/refunds-and-cancellations.html">Refunds</a>
+      <a href="${BASE}legal/company-information.html">Company</a>
+      <a href="${BASE}legal/paia-manual.html">PAIA</a>
+      <a href="${BASE}legal/security.html">Security</a>
     </nav>
     <button class="back-to-top" id="back-to-top" aria-label="Back to top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
