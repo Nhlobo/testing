@@ -6,7 +6,7 @@
    ============================================================ */
 
 /* ── Flagship case study (landscape banner kept) ── */
-.mx-flagship-v2 { border-color: #0A0A0A; background: #0A0A0A; }
+.mx-flagship-v2 { border-color: var(--mx-border-bright); background: #0A0A0A; }
 .mx-flagship-tag {
   position: absolute; top: var(--space-6); left: var(--space-10); z-index: 2;
   font-size: var(--mx-fs-micro); letter-spacing: var(--mx-track-wide); text-transform: uppercase;
@@ -41,7 +41,7 @@
 /* ── Selected work grid ── */
 .mx-selected { margin-top: var(--space-12); }
 .mx-selected-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-6); flex-wrap: wrap; }
-.mx-selected-head h3 { margin: 0; font-size: 1.125rem; }
+.mx-selected-head h3 { margin: 0; font-size: 1.125rem; color: var(--mx-text) !important; }
 .mx-selected-head a { font-size: var(--mx-fs-label); letter-spacing: var(--mx-track); text-transform: uppercase; color: var(--mx-text); text-decoration: underline; text-underline-offset: 4px; }
 .mx-selected-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--mx-border-bright); border: 1px solid var(--mx-border-bright); }
 .mx-case {
@@ -49,18 +49,16 @@
   background: var(--mx-bg); color: var(--mx-text); text-decoration: none; overflow: hidden;
   transition: background .35s, color .35s;
 }
-.mx-case::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: #fff; transition: width .5s cubic-bezier(.16,1,.3,1); }
-.mx-case-num { font-family: var(--mx-font-mono); font-size: 2.5rem; line-height: 1; font-weight: 500; color: var(--mx-border-bright); transition: color .35s; }
+.mx-case::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: var(--mx-text); transition: width .5s cubic-bezier(.16,1,.3,1); }
+.mx-case-num { font-family: var(--mx-font-mono); font-size: 2.5rem; line-height: 1; font-weight: 500; color: var(--mx-text-faint); opacity: .55; transition: color .35s, opacity .35s; }
 .mx-case-sector { font-size: var(--mx-fs-micro); letter-spacing: var(--mx-track-wide); text-transform: uppercase; color: var(--mx-text-faint); transition: color .35s; }
 .mx-case h4 { margin: 0; font-size: 1.125rem; line-height: 1.3; color: var(--mx-text) !important; transition: color .35s; }
 .mx-case p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--mx-text-dim); flex: 1; transition: color .35s; }
 .mx-case-go { margin-top: var(--space-3); font-size: var(--mx-fs-label); letter-spacing: var(--mx-track); text-transform: uppercase; font-weight: 600; }
 .mx-case-go::after { content: " \2192"; display: inline-block; transition: transform .3s; }
-.mx-case:hover, .mx-case:focus-visible { background: #0A0A0A; color: #fff; }
+.mx-case:hover, .mx-case:focus-visible { background: var(--mx-bg-raised-2); }
 .mx-case:hover::before, .mx-case:focus-visible::before { width: 100%; }
-.mx-case:hover h4, .mx-case:focus-visible h4 { color: #fff !important; }
-.mx-case:hover p, .mx-case:hover .mx-case-sector, .mx-case:focus-visible p { color: #B3B3B3; }
-.mx-case:hover .mx-case-num { color: #fff; }
+.mx-case:hover .mx-case-num { color: var(--mx-text); opacity: 1; }
 .mx-case:hover .mx-case-go::after { transform: translateX(6px); }
 
 @media (max-width: 1024px) {
@@ -74,3 +72,9 @@
   .mx-flagship-cta { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .mx-flagship-scan { animation: none; display: none; } .mx-case, .mx-case::before { transition: none; } }
+
+/* ── Dark rhythm: black / near-black alternate so every section carries the same weight ── */
+.mx-services.mx-dark, .mx-process.mx-dark { background: var(--mx-bg-raised); }
+.mx-work.mx-dark, .mx-ownership.mx-dark { background: var(--mx-bg); }
+.mx-case { background: var(--mx-bg); }
+.mx-selected-grid { background: var(--mx-border-bright); }
