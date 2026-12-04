@@ -5,67 +5,72 @@
    Uses the --mx-* tokens, so light/dark stays consistent.
    ============================================================ */
 
-/* ── Clients strip ── */
-.mx-clients { padding-block: var(--space-12); background: var(--mx-bg); border-bottom: 1px solid var(--mx-border); }
-.mx-clients-inner { display: flex; align-items: center; gap: var(--space-10); flex-wrap: wrap; }
-.mx-clients-label {
-  font-family: var(--mx-font-ui); font-size: var(--mx-fs-label); letter-spacing: var(--mx-track-wide);
-  text-transform: uppercase; color: var(--mx-text-faint); margin: 0; flex: 0 0 auto;
+/* ── Flagship case study (landscape banner kept) ── */
+.mx-flagship-v2 { border-color: #0A0A0A; background: #0A0A0A; }
+.mx-flagship-tag {
+  position: absolute; top: var(--space-6); left: var(--space-10); z-index: 2;
+  font-size: var(--mx-fs-micro); letter-spacing: var(--mx-track-wide); text-transform: uppercase;
+  color: #fff; padding: 6px 12px; border: 1px solid rgba(255,255,255,.5); backdrop-filter: blur(6px);
+  background: rgba(10,10,10,.35);
 }
-.mx-clients-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-10); list-style: none; margin: 0; padding: 0; }
-.mx-clients-list li {
-  font-family: var(--mx-font-ui); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em;
-  color: var(--mx-text); padding: var(--space-2) var(--space-5); border: 1px solid var(--mx-border-bright); border-radius: 4px;
+.mx-flagship-scan {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent);
+  animation: mx-scan 6s cubic-bezier(.45,0,.2,1) infinite; opacity: .7;
 }
-.mx-clients-note { margin: 0; font-size: var(--mx-fs-label); color: var(--mx-text-faint); flex-basis: 100%; }
+@keyframes mx-scan { 0% { transform: translateY(0); opacity: 0 } 10% { opacity: .7 } 90% { opacity: .7 } 100% { transform: translateY(100cqh); opacity: 0 } }
+.mx-flagship-visual { container-type: size; }
+.mx-flagship-v2 .mx-flagship-body {
+  background: #0A0A0A; color: #fff; display: grid; grid-template-columns: 1.4fr 1fr auto;
+  gap: var(--space-10); align-items: center; padding: var(--space-8) var(--space-10);
+}
+.mx-flagship-v2 .mx-flagship-body > p { color: #B3B3B3; margin: 0; max-width: 52ch; }
+.mx-flagship-meta { display: grid; grid-template-columns: repeat(3, auto); gap: var(--space-6); margin: 0; }
+.mx-flagship-meta dt { font-size: var(--mx-fs-micro); letter-spacing: var(--mx-track-wide); text-transform: uppercase; color: #8A8A8A; margin-bottom: 4px; }
+.mx-flagship-meta dd { margin: 0; color: #fff; font-size: .9375rem; }
+.mx-flagship-cta {
+  display: inline-flex; align-items: center; gap: var(--space-3); white-space: nowrap;
+  background: #fff; color: #0A0A0A; padding: 16px 26px; font-size: var(--mx-fs-label);
+  letter-spacing: var(--mx-track); text-transform: uppercase; font-weight: 600; text-decoration: none;
+  transition: gap .25s, background .25s;
+}
+.mx-flagship-cta::after { content: "\2192"; transition: transform .25s; }
+.mx-flagship-cta:hover { background: #E4E4E4; }
+.mx-flagship-cta:hover::after { transform: translateX(4px); }
 
 /* ── Selected work grid ── */
 .mx-selected { margin-top: var(--space-12); }
 .mx-selected-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-6); flex-wrap: wrap; }
 .mx-selected-head h3 { margin: 0; font-size: 1.125rem; }
 .mx-selected-head a { font-size: var(--mx-fs-label); letter-spacing: var(--mx-track); text-transform: uppercase; color: var(--mx-text); text-decoration: underline; text-underline-offset: 4px; }
-.mx-selected-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+.mx-selected-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--mx-border-bright); border: 1px solid var(--mx-border-bright); }
 .mx-case {
-  display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6);
-  background: var(--mx-bg); border: 1px solid var(--mx-border); border-radius: 6px;
-  color: var(--mx-text); text-decoration: none; transition: border-color .2s, transform .2s;
+  position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-8) var(--space-6) var(--space-6);
+  background: var(--mx-bg); color: var(--mx-text); text-decoration: none; overflow: hidden;
+  transition: background .35s, color .35s;
 }
-.mx-case:hover, .mx-case:focus-visible { border-color: var(--mx-text); transform: translateY(-2px); }
-.mx-case-sector { font-size: var(--mx-fs-micro); letter-spacing: var(--mx-track-wide); text-transform: uppercase; color: var(--mx-text-faint); }
-.mx-case h4 { margin: 0; font-size: 1.0625rem; line-height: 1.3; color: var(--mx-text) !important; }
-.mx-case p { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--mx-text-dim); flex: 1; }
-.mx-case-go { font-size: var(--mx-fs-label); letter-spacing: var(--mx-track); text-transform: uppercase; font-weight: 600; }
-.mx-case-go::after { content: " \2192"; }
-.mx-flagship-links { display: flex; gap: var(--space-6); flex-wrap: wrap; align-items: center; }
-
-/* ── Founder ── */
-.mx-founder { padding-block: var(--space-24); background: var(--mx-bg); border-block: 1px solid var(--mx-border); }
-.mx-founder-grid { display: grid; grid-template-columns: 340px 1fr; gap: var(--space-16); align-items: center; }
-.mx-founder-photo { margin: 0; }
-.mx-founder-photo img { width: 100%; aspect-ratio: 1/1; height: auto; object-fit: cover; border-radius: 6px; border: 1px solid var(--mx-border); display: block; filter: grayscale(1); }
-.mx-founder-photo figcaption { margin-top: var(--space-3); font-size: var(--mx-fs-label); color: var(--mx-text-faint); letter-spacing: var(--mx-track); text-transform: uppercase; }
-.mx-founder-copy h2 { margin: 0 0 var(--space-5); }
-.mx-founder-copy p { color: var(--mx-text-dim); line-height: 1.7; max-width: 62ch; }
-.mx-founder-copy .btn { margin-top: var(--space-4); }
-
-/* ── Company facts band (dark) ── */
-.mx-facts { padding-block: var(--space-20); background: var(--mx-bg-raised); border-bottom: 1px solid var(--mx-border); }
-.mx-facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--mx-border-bright); }
-.mx-fact { padding: var(--space-6) var(--space-6) var(--space-6) 0; border-bottom: 1px solid var(--mx-border); }
-.mx-fact dt { font-size: var(--mx-fs-micro); letter-spacing: var(--mx-track-wide); text-transform: uppercase; color: var(--mx-text-faint); margin-bottom: var(--space-2); }
-.mx-fact dd { margin: 0; color: var(--mx-text); font-size: 0.9375rem; line-height: 1.5; }
-.mx-fact dd a { color: var(--mx-text); text-decoration: underline; text-underline-offset: 3px; }
-.mx-facts-links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); margin-top: var(--space-8); }
-.mx-facts-links a { font-size: var(--mx-fs-label); letter-spacing: var(--mx-track); text-transform: uppercase; color: var(--mx-text); text-decoration: underline; text-underline-offset: 4px; }
+.mx-case::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: #fff; transition: width .5s cubic-bezier(.16,1,.3,1); }
+.mx-case-num { font-family: var(--mx-font-mono); font-size: 2.5rem; line-height: 1; font-weight: 500; color: var(--mx-border-bright); transition: color .35s; }
+.mx-case-sector { font-size: var(--mx-fs-micro); letter-spacing: var(--mx-track-wide); text-transform: uppercase; color: var(--mx-text-faint); transition: color .35s; }
+.mx-case h4 { margin: 0; font-size: 1.125rem; line-height: 1.3; color: var(--mx-text) !important; transition: color .35s; }
+.mx-case p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--mx-text-dim); flex: 1; transition: color .35s; }
+.mx-case-go { margin-top: var(--space-3); font-size: var(--mx-fs-label); letter-spacing: var(--mx-track); text-transform: uppercase; font-weight: 600; }
+.mx-case-go::after { content: " \2192"; display: inline-block; transition: transform .3s; }
+.mx-case:hover, .mx-case:focus-visible { background: #0A0A0A; color: #fff; }
+.mx-case:hover::before, .mx-case:focus-visible::before { width: 100%; }
+.mx-case:hover h4, .mx-case:focus-visible h4 { color: #fff !important; }
+.mx-case:hover p, .mx-case:hover .mx-case-sector, .mx-case:focus-visible p { color: #B3B3B3; }
+.mx-case:hover .mx-case-num { color: #fff; }
+.mx-case:hover .mx-case-go::after { transform: translateX(6px); }
 
 @media (max-width: 1024px) {
   .mx-selected-grid { grid-template-columns: 1fr 1fr; }
-  .mx-facts-grid { grid-template-columns: 1fr 1fr; }
-  .mx-founder-grid { grid-template-columns: 260px 1fr; gap: var(--space-10); }
+  .mx-flagship-v2 .mx-flagship-body { grid-template-columns: 1fr; gap: var(--space-6); }
 }
 @media (max-width: 640px) {
-  .mx-selected-grid, .mx-facts-grid { grid-template-columns: 1fr; }
-  .mx-founder-grid { grid-template-columns: 1fr; }
-  .mx-founder-photo { max-width: 280px; }
-  .mx-clients-list li { font-size: 1rem; }
+  .mx-selected-grid { grid-template-columns: 1fr; }
+  .mx-flagship-meta { grid-template-columns: 1fr 1fr; }
+  .mx-flagship-tag { left: var(--space-6); }
+  .mx-flagship-cta { justify-content: center; }
 }
+@media (prefers-reduced-motion: reduce) { .mx-flagship-scan { animation: none; display: none; } .mx-case, .mx-case::before { transition: none; } }
