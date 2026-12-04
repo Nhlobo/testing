@@ -176,3 +176,11 @@ body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) :is(h1, h2, h3, h4)
 body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) p,
 body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) .lead { color: rgba(255, 255, 255, 0.72); }
 body.mx-site:not(.mx-landing) :is(.cta-section, .bg-primary) .overline { color: rgba(255, 255, 255, 0.6); }
+
+/* ── Legal pages: neutral info box (was the old pink) ── */
+body.mx-site:not(.mx-landing) .legal-info-box {
+  background: var(--mx-bg-raised);
+  border: 1px solid var(--mx-border-bright);
+  border-left: 3px solid #0A0A0A;
+  color: var(--mx-text);
+}
