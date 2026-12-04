@@ -184,3 +184,9 @@ body.mx-site:not(.mx-landing) .legal-info-box {
   border-left: 3px solid #0A0A0A;
   color: var(--mx-text);
 }
+
+/* ── Leftover blue / pink accents from the old palette → landing black & white ── */
+body.mx-site:not(.mx-landing) :is([stroke="#1d4ed8"], [stroke="#2563eb"], [stroke="#1D4ED8"], [stroke="#2563EB"]) { stroke: #0A0A0A; }
+body.mx-site:not(.mx-landing) :is([fill="#1d4ed8"], [fill="#2563eb"], [fill="#1D4ED8"], [fill="#2563EB"]) { fill: #0A0A0A; }
+body.mx-site:not(.mx-landing) :is([style*="#2563eb" i], [style*="#1d4ed8" i]) { color: #0A0A0A !important; border-color: #0A0A0A !important; }
+body.mx-site:not(.mx-landing) .pricing-card.featured .pricing-header { background: var(--mx-bg-raised-2); }
