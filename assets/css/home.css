@@ -2083,3 +2083,16 @@ body.mx-site .btn-primary:hover::before { left: 130%; }
   .mx-process-item { grid-template-columns: 1fr; gap: var(--space-2); }
   .mx-hero-actions .btn, .mx-process-actions .btn, .mx-cta-actions .btn, .mx-svc-cta .btn { width: 100%; }
 }
+
+
+/* ── Instant page changes: the old page stays on screen and cross-fades into the new one ── */
+@view-transition { navigation: auto; }
+#site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation-duration: 0s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; animation-timing-function: ease-out; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+
+/* ── Big screens: more room, slightly larger navigation ── */
+@media (min-width: 1600px) {
+  body.mx-site .header-nav .nav-link { font-size: 0.8125rem; padding-inline: 18px; }
+}
