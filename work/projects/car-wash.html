@@ -9,39 +9,108 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/main.css" />
   <link rel="stylesheet" href="../../assets/css/pages.css" />
-  <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../../assets/css/home.css">
   <link rel="stylesheet" href="../../assets/css/inner.css">
+  <link rel="stylesheet" href="../../assets/css/services.css">
+  <link rel="stylesheet" href="../../assets/css/work.css">
+  <style>html{background:#0A0A0A}</style>
+  <link rel="icon" href="../../favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon-16.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="../../site.webmanifest?v=3">
+  <meta name="theme-color" content="#0A0A0A">
 </head>
-<body class="mx-site case-page">
+<body class="mx-site mx-dark">
   <header id="site-header"></header>
-  <main class="container">
-    <section class="case-hero reveal">
-      <a class="back-link" href="../index.html">← Back to Our Work</a>
-      <img class="cover" src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=80" alt="Service Booking & Queue Intelligence Platform cover" />
-      <h1 class="case-title">Service Booking & Queue Intelligence Platform</h1>
-      <p class="case-summary">A customer booking and queue optimization platform for high-volume local service operators.</p>
+  <script src="../../assets/js/components.js"></script>
+  <main id="main-content">
+    <section class="svc-hero" aria-label="Case study hero">
+      <div class="container">
+        <a class="cs-back" href="../">&larr; All case studies</a>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Case study</p>
+        <h1>Service Booking &amp; Queue Intelligence Platform</h1>
+        <p class="svc-lead">A customer booking and queue optimization platform for high-volume local service operators.</p>
+        <div class="svc-hero-actions">
+          <a class="btn btn-primary btn-lg" href="../../contact/?ref=Service Booking &amp; Queue Intelligence Platform">Build something like this <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-outline-accent btn-lg" href="../">All case studies <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <dl class="svc-facts">
+          <div><dt>Sector</dt><dd>Automotive services</dd></div>
+          <div><dt>Client profile</dt><dd>Small business</dd></div>
+          <div><dt>Delivery</dt><dd>Custom-built, end to end</dd></div>
+          <div><dt>Ownership</dt><dd>Source code handed over</dd></div>
+        </dl>
+      </div>
     </section>
 
-    <section class="case-sections">
-      <article class="case-panel reveal"><h2>Overview</h2><p>The platform modernizes car-care operations with digital booking, package management, and live queue visibility. It serves owner-led service centers that need predictable throughput and better customer experience. It matters because it converts walk-in uncertainty into planned operational flow.</p></article>
-      <article class="case-panel reveal"><h2>Problem</h2><p>Walk-in demand created congestion, uneven staffing pressure, and poor visibility into repeat-customer behavior and service performance.</p></article>
-      <article class="case-panel reveal"><h2>Solution</h2><p>We implemented a booking and queue intelligence platform with capacity controls, package subscriptions, and operational reporting to stabilize daily service delivery.</p></article>
-      <article class="case-panel reveal"><h2>Key Features</h2><ul class="feature-list"><li>Slot-based booking with capacity automation</li><li>Membership packages and recurring billing workflows</li><li>Live queue status and customer ETA updates</li><li>Staff workload dashboard and service throughput metrics</li><li>Customer history tracking for retention campaigns</li></ul></article>
-      <article class="case-panel reveal"><h2>Design &amp; User Experience</h2><p>The experience balances consumer simplicity with operator control, using clean responsive screens that support rapid booking, queue monitoring, and checkout actions.</p>
-      <div class="ui-grid"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=80" alt="Service Booking & Queue Intelligence Platform user interface preview" /><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=80" alt="Service Booking & Queue Intelligence Platform dashboard interface preview" /></div></article>
-      <article class="case-panel reveal"><h2>Technology</h2><div class="badges"><span class="badge">HTML5</span><span class="badge">SCSS</span><span class="badge">JavaScript</span><span class="badge">Payment API</span><span class="badge">Realtime Database</span></div></article>
-      <article class="case-panel reveal"><h2>Impact / Value</h2><p>The platform raised utilization rates, reduced waiting-time complaints, and increased repeat revenue through predictable, data-led operations.</p></article>
+    <section class="cs-visual" aria-label="System blueprint">
+      <figure class="cs-visual-inner" style="margin:0 auto;">
+        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Service Booking &amp; Queue Intelligence Platform system blueprint" class="bp"><defs><pattern id="gcar-wash" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".18"/></pattern></defs><rect width="600" height="340" fill="url(#gcar-wash)"/><path d="M180 56 L220 150" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".6" fill="none"/><path d="M420 56 L380 150" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".6" fill="none"/><path d="M180 284 L220 190" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".6" fill="none"/><path d="M420 284 L380 190" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".6" fill="none"/><path d="M300 262 L300 212" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".6" fill="none"/><rect x="30" y="30" width="150" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="40" y="46" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".55">01</text><text x="40" y="64" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">Slot booking</text><rect x="420" y="30" width="150" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="430" y="46" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".55">02</text><text x="430" y="64" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">Memberships</text><rect x="30" y="258" width="150" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="40" y="274" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".55">03</text><text x="40" y="292" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">Live queue</text><rect x="420" y="258" width="150" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="430" y="274" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".55">04</text><text x="430" y="292" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">Staff dashboard</text><rect x="225" y="262" width="150" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="235" y="278" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".55">05</text><text x="235" y="293" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">Customer</text><text x="235" y="306" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">history</text><rect x="220" y="128" width="160" height="84" fill="currentColor"/><text x="300" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2" style="fill:var(--bp-ink,#0A0A0A)">CORE PLATFORM</text><text x="300" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" style="fill:var(--bp-ink,#0A0A0A)">Automotive services</text></svg>
+        <figcaption>System blueprint &mdash; the modules that make up this platform</figcaption>
+      </figure>
     </section>
 
-    <section class="cta-panel reveal">
-      <a href="../../contact/index.html" class="btn-primary">Start a Project</a>
+    <section class="cs-brief" aria-label="Case study brief">
+      <div class="container">
+        <div class="cs-row"><h2><span>01</span>Overview</h2><p>The platform modernizes car-care operations with digital booking, package management, and live queue visibility. It serves owner-led service centers that need predictable throughput and better customer experience. It matters because it converts walk-in uncertainty into planned operational flow.</p></div>
+        <div class="cs-row"><h2><span>02</span>The problem</h2><p>Walk-in demand created congestion, uneven staffing pressure, and poor visibility into repeat-customer behavior and service performance.</p></div>
+        <div class="cs-row"><h2><span>03</span>The solution</h2><p>We implemented a booking and queue intelligence platform with capacity controls, package subscriptions, and operational reporting to stabilize daily service delivery.</p></div>
+        <div class="cs-row"><h2><span>04</span>Design &amp; experience</h2><p>The experience balances consumer simplicity with operator control, using clean responsive screens that support rapid booking, queue monitoring, and checkout actions.</p></div>
+        <div class="cs-row"><h2><span>05</span>Impact</h2><p>The platform raised utilization rates, reduced waiting-time complaints, and increased repeat revenue through predictable, data-led operations.</p></div>
+      </div>
+    </section>
+
+    <section class="cs-feats" aria-labelledby="feat-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Capabilities</p>
+        <h2 id="feat-h">What the platform does</h2>
+        <ul class="cs-feat-grid"><li><span>01</span>Slot-based booking with capacity automation</li><li><span>02</span>Membership packages and recurring billing workflows</li><li><span>03</span>Live queue status and customer ETA updates</li><li><span>04</span>Staff workload dashboard and service throughput metrics</li><li><span>05</span>Customer history tracking for retention campaigns</li></ul>
+      </div>
+    </section>
+
+    <section class="cs-tech" aria-labelledby="tech-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>Built with</p>
+        <h2 id="tech-h" class="sr-only">Technology</h2>
+        <ul class="svc-chips"><li>HTML5</li><li>SCSS</li><li>JavaScript</li><li>Payment API</li><li>Realtime Database</li></ul>
+      </div>
+    </section>
+
+    <section class="cs-build" aria-labelledby="build-h">
+      <div class="container">
+        <div class="cs-build-grid">
+          <div>
+            <p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Your version</p>
+            <h2 id="build-h">Need a system like this?</h2>
+            <p class="svc-desc" style="margin-bottom:var(--space-8);">We can build something similar for your business, or something entirely your own, scoped around your workflow and delivered to the same standard.</p>
+            <div class="svc-hero-actions" style="margin-top:0;">
+              <a class="btn btn-primary btn-lg" href="../../contact/?ref=Service Booking &amp; Queue Intelligence Platform">Request a quote <span aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-outline-accent btn-lg" href="../../services/">Our services <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+          <ul>
+            <li>Fixed scope and price, written down first</li>
+            <li>Built around how your business actually runs</li>
+            <li>Source code and documentation handed over</li>
+            <li>POPIA-aware by design</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-more" aria-label="More case studies">
+      <div class="container">
+        <div class="cs-more-grid">
+          <a href="pest-control.html"><small>&larr; Previous</small><strong>Field Service Operations Management System</strong></a>
+          <a href="beauty-booking.html"><small>Next &rarr;</small><strong>On-Demand Beauty Services Marketplace System</strong></a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="../../assets/js/components.js" defer></script>
   <script src="../../assets/js/main.js" defer></script>
-  <script src="../js/script.js"></script>
 </body>
 </html>
