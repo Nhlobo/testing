@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   './assets/css/pages.css',
   './assets/css/home.css',
   './assets/css/landing.css',
+  './assets/css/services.css',
   './assets/js/company.js',
   './assets/css/inner.css',
   './assets/js/main.js',
