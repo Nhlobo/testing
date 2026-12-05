@@ -1,0 +1,86 @@
+/* ============================================================
+   MAPENGO INNOVATIONS — SERVICES.CSS
+   Services page only. Built on the landing's tokens, sharp corners,
+   hairline grids and mono labels. Loaded after inner.css.
+   ============================================================ */
+body.mx-site .svc-hero { padding: 168px 0 96px; background: var(--mx-bg); border-bottom: 1px solid var(--mx-border);
+  background-image: linear-gradient(var(--mx-border) 1px, transparent 1px), linear-gradient(90deg, var(--mx-border) 1px, transparent 1px);
+  background-size: 64px 64px; background-position: -1px -1px; position: relative; }
+body.mx-site .svc-hero::after { content:""; position:absolute; inset:0; background: radial-gradient(ellipse at 20% 40%, transparent 0%, var(--mx-bg) 75%); pointer-events:none; }
+body.mx-site .svc-hero .container { position: relative; z-index: 1; }
+body.mx-site .svc-hero h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 18ch; margin: var(--space-5) 0 var(--space-6); }
+body.mx-site .svc-lead { font-size: 1.25rem; line-height: 1.6; max-width: 58ch; color: var(--mx-text-dim); }
+body.mx-site .svc-hero-actions { display: flex; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-8); }
+body.mx-site .svc-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: var(--space-16) 0 0; border-top: 1px solid var(--mx-border-bright); }
+body.mx-site .svc-facts > div { padding: var(--space-5) var(--space-5) 0 0; }
+body.mx-site .svc-facts dt { font-size: var(--mx-fs-micro); letter-spacing: var(--mx-track-wide); text-transform: uppercase; color: var(--mx-text-faint); margin-bottom: 6px; }
+body.mx-site .svc-facts dd { margin: 0; color: var(--mx-text); font-size: 1rem; }
+
+/* index */
+body.mx-site .svc-index { background: var(--mx-bg-raised); border-bottom: 1px solid var(--mx-border); position: sticky; top: 72px; z-index: 20; }
+body.mx-site .svc-index-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+body.mx-site .svc-index-item { display: flex; align-items: center; gap: 10px; padding: 18px 14px; color: var(--mx-text-dim); text-decoration: none; border-right: 1px solid var(--mx-border); font-size: .8125rem; transition: background .25s, color .25s; }
+body.mx-site .svc-index-item:first-child { border-left: 1px solid var(--mx-border); }
+body.mx-site .svc-index-item:hover { background: var(--mx-bg-raised-2); color: var(--mx-text); }
+body.mx-site .svc-index-n { font-family: var(--mx-font-mono); font-size: var(--mx-fs-micro); color: var(--mx-text-faint); }
+body.mx-site .svc-index-t { flex: 1; line-height: 1.25; }
+body.mx-site .svc-index-a { display: none; }
+
+/* service blocks */
+body.mx-site .svc-block { padding: 112px 0; background: var(--mx-bg); border-bottom: 1px solid var(--mx-border); scroll-margin-top: 130px; }
+body.mx-site .svc-block.svc-alt { background: var(--mx-bg-raised); }
+body.mx-site .svc-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--space-16); align-items: center; }
+body.mx-site .svc-alt .svc-copy { order: 2; }
+body.mx-site .svc-copy h2 { font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -0.03em; line-height: 1.08; margin: var(--space-4) 0 var(--space-5); }
+body.mx-site .svc-desc { font-size: 1.125rem; line-height: 1.7; color: var(--mx-text-dim); max-width: 52ch; margin-bottom: var(--space-8); }
+body.mx-site .svc-spec { border: 1px solid var(--mx-border-bright); background: var(--mx-bg); }
+body.mx-site .svc-alt .svc-spec { background: var(--mx-bg); }
+body.mx-site .svc-art { color: var(--mx-text); padding: var(--space-8); border-bottom: 1px solid var(--mx-border); background-image: radial-gradient(var(--mx-border-bright) 1px, transparent 1px); background-size: 18px 18px; opacity: .95; }
+body.mx-site .svc-art svg { display: block; width: 100%; max-height: 220px; height: auto; }
+body.mx-site .svc-spec-body { padding: var(--space-8); }
+body.mx-site .svc-label { font-size: var(--mx-fs-micro); letter-spacing: var(--mx-track-wide); text-transform: uppercase; color: var(--mx-text-faint); margin: 0 0 var(--space-3); }
+body.mx-site .svc-list { list-style: none; margin: 0 0 var(--space-6); padding: 0; }
+body.mx-site .svc-list li { padding: 10px 0 10px 22px; border-top: 1px solid var(--mx-border); color: var(--mx-text); position: relative; font-size: .9375rem; }
+body.mx-site .svc-list li::before { content: ""; position: absolute; left: 0; top: 18px; width: 7px; height: 7px; background: var(--mx-text); }
+body.mx-site .svc-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+body.mx-site .svc-chips li { font-size: .75rem; letter-spacing: .06em; padding: 6px 12px; border: 1px solid var(--mx-border-bright); color: var(--mx-text-dim); text-transform: uppercase; }
+
+/* how we engage + process */
+body.mx-site .svc-how, body.mx-site .svc-process { padding: 112px 0; border-bottom: 1px solid var(--mx-border); }
+body.mx-site .svc-how { background: var(--mx-bg-raised); }
+body.mx-site .svc-how h2, body.mx-site .svc-process h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); letter-spacing: -0.03em; margin: var(--space-4) 0 var(--space-12); max-width: 22ch; }
+body.mx-site .svc-how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--mx-border-bright); border: 1px solid var(--mx-border-bright); }
+body.mx-site .svc-how-grid article { background: var(--mx-bg); padding: var(--space-8); transition: background .3s; }
+body.mx-site .svc-how-grid article:hover { background: var(--mx-bg-raised-2); }
+body.mx-site .svc-how-n { font-family: var(--mx-font-mono); font-size: 2.5rem; color: var(--mx-text-faint); opacity: .6; display: block; margin-bottom: var(--space-6); }
+body.mx-site .svc-how-grid h3 { font-size: 1.25rem; margin: 0 0 var(--space-3); }
+body.mx-site .svc-how-grid p { margin: 0; line-height: 1.65; }
+body.mx-site .svc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--mx-border-bright); }
+body.mx-site .svc-steps li { padding: var(--space-6) var(--space-5) 0 0; border-right: 0; }
+body.mx-site .svc-steps li > span { font-family: var(--mx-font-mono); font-size: var(--mx-fs-micro); color: var(--mx-text-faint); display: block; margin-bottom: var(--space-3); }
+body.mx-site .svc-steps h3 { font-size: 1.0625rem; margin: 0 0 var(--space-2); }
+body.mx-site .svc-steps p { margin: 0; font-size: .9375rem; line-height: 1.6; }
+
+@media (max-width: 1100px) {
+  body.mx-site .svc-index-grid { grid-template-columns: repeat(4, 1fr); }
+  body.mx-site .svc-index { position: static; }
+}
+@media (max-width: 900px) {
+  body.mx-site .svc-grid { grid-template-columns: 1fr; gap: var(--space-10); }
+  body.mx-site .svc-alt .svc-copy { order: 0; }
+  body.mx-site .svc-how-grid { grid-template-columns: 1fr; }
+  body.mx-site .svc-steps { grid-template-columns: 1fr 1fr; gap: var(--space-6) 0; }
+  body.mx-site .svc-facts { grid-template-columns: 1fr 1fr; }
+  body.mx-site .svc-block, body.mx-site .svc-how, body.mx-site .svc-process { padding: 72px 0; }
+}
+@media (max-width: 600px) {
+  body.mx-site .svc-hero { padding: 128px 0 64px; }
+  body.mx-site .svc-index-grid { grid-template-columns: 1fr 1fr; }
+  body.mx-site .svc-steps { grid-template-columns: 1fr; }
+}
+
+/* about prose */
+body.mx-site .about-prose p { font-size: 1.125rem; line-height: 1.75; color: var(--mx-text-dim); max-width: 60ch; margin: 0 0 var(--space-5); }
+body.mx-site .about-prose a:not(.btn) { text-decoration: underline; text-underline-offset: 4px; }
+body.mx-site .svc-how-grid article p a { text-decoration: underline; text-underline-offset: 3px; }
+body.mx-site .svc-how-grid article p + p { margin-top: var(--space-4); }
