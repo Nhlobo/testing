@@ -186,7 +186,88 @@ body.mx-site:not(.mx-landing) .legal-info-box {
 }
 
 /* ── Leftover blue / pink accents from the old palette → landing black & white ── */
-body.mx-site:not(.mx-landing) :is([stroke="#1d4ed8"], [stroke="#2563eb"], [stroke="#1D4ED8"], [stroke="#2563EB"]) { stroke: #0A0A0A; }
-body.mx-site:not(.mx-landing) :is([fill="#1d4ed8"], [fill="#2563eb"], [fill="#1D4ED8"], [fill="#2563EB"]) { fill: #0A0A0A; }
-body.mx-site:not(.mx-landing) :is([style*="#2563eb" i], [style*="#1d4ed8" i]) { color: #0A0A0A !important; border-color: #0A0A0A !important; }
+body.mx-site:not(.mx-landing) :is([stroke="#1d4ed8"], [stroke="#2563eb"], [stroke="#1D4ED8"], [stroke="#2563EB"]) { stroke: #FFFFFF; }
+body.mx-site:not(.mx-landing) :is([fill="#1d4ed8"], [fill="#2563eb"], [fill="#1D4ED8"], [fill="#2563EB"]) { fill: #FFFFFF; }
+body.mx-site:not(.mx-landing) :is([style*="#2563eb" i], [style*="#1d4ed8" i]) { color: #FFFFFF !important; border-color: #FFFFFF !important; }
 body.mx-site:not(.mx-landing) .pricing-card.featured .pricing-header { background: var(--mx-bg-raised-2); }
+
+/* ============================================================
+   ALL PAGES BLACK — same as the landing page
+   Pages carry body.mx-dark, which swaps the --mx-* tokens to the
+   landing's black palette. Everything below finishes the job for
+   rules that still hard-code light colours, and enforces the
+   landing's sharp corners everywhere.
+   ============================================================ */
+body.mx-site.mx-dark:not(.mx-landing) { background: var(--mx-bg); color: var(--mx-text); }
+
+/* surfaces */
+body.mx-site.mx-dark:not(.mx-landing) .bg-light,
+body.mx-site.mx-dark:not(.mx-landing) .section-alt { background: var(--mx-bg-raised); }
+body.mx-site.mx-dark:not(.mx-landing) :is(.card, [class$="-card"], [class*="-card "], .form-card, .legal-toc, .legal-info-box, .accordion-item, .faq-item, .stat-card, .feature-card, .pricing-card) {
+  background: var(--mx-bg-raised);
+  border-color: var(--mx-border-bright);
+  color: var(--mx-text);
+}
+body.mx-site.mx-dark:not(.mx-landing) :is(h1, h2, h3, h4, h5, h6) { color: var(--mx-text) !important; }
+body.mx-site.mx-dark:not(.mx-landing) :is(p, li, dd, label, td, th) { color: var(--mx-text-dim); }
+body.mx-site.mx-dark:not(.mx-landing) :is(.lead, .section-subtitle) { color: var(--mx-text-dim); }
+body.mx-site.mx-dark:not(.mx-landing) a:not(.btn):not([class*="nav"]):not(.header-logo):not(.footer-logo) { color: var(--mx-text); }
+body.mx-site.mx-dark:not(.mx-landing) :is(.text-gradient, .text-gradient-accent) { color: var(--mx-text) !important; -webkit-text-fill-color: currentColor; }
+
+/* forms */
+body.mx-site.mx-dark:not(.mx-landing) :is(input, textarea, select) {
+  background: var(--mx-bg); color: var(--mx-text); border: 1px solid var(--mx-border-bright);
+}
+body.mx-site.mx-dark:not(.mx-landing) :is(input, textarea)::placeholder { color: var(--mx-text-faint); }
+
+/* buttons: white primary, outlined secondary — exactly the landing's pair */
+body.mx-site.mx-dark:not(.mx-landing) .btn-primary { background: #fff; color: #0A0A0A; border: 1px solid #fff; }
+body.mx-site.mx-dark:not(.mx-landing) .btn-primary:hover { background: #E4E4E4; }
+body.mx-site.mx-dark:not(.mx-landing) :is(.btn-outline-accent, .btn-ghost, .btn-outline) {
+  background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.45) !important;
+}
+body.mx-site.mx-dark:not(.mx-landing) :is(.btn-outline-accent, .btn-ghost, .btn-outline):hover {
+  background: #fff !important; color: #0A0A0A !important; border-color: #fff !important;
+}
+
+/* badges */
+body.mx-site.mx-dark:not(.mx-landing) :is(.badge, .badge-accent, .badge-teal) {
+  background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.28);
+}
+
+/* tables / dividers */
+body.mx-site.mx-dark:not(.mx-landing) :is(hr, table, th, td) { border-color: var(--mx-border); }
+
+/* sharp corners everywhere, like the landing */
+body.mx-site:not(.mx-landing) *:not(#whatsapp-icon):not(.keep-round):not(.keep-round *) { border-radius: 0 !important; }
+body.mx-site:not(.mx-landing) #whatsapp-icon { border-radius: 0 !important; }
+
+/* neutral legal info box on dark */
+body.mx-site.mx-dark:not(.mx-landing) .legal-info-box { background: var(--mx-bg-raised); border-left: 3px solid #fff; color: var(--mx-text); }
+
+/* coloured placeholder gradients on blog / visual tiles → landing greys */
+body.mx-site.mx-dark:not(.mx-landing) :is(.featured-post-visual, .blog-card-visual, [class*="-visual"][style*="gradient"]) {
+  background: linear-gradient(135deg, #161616, #0A0A0A) !important;
+  border-bottom: 1px solid var(--mx-border);
+}
+body.mx-site.mx-dark:not(.mx-landing) [style*="linear-gradient(90deg,#1d4ed8"] { background: #fff !important; }
+body.mx-site.mx-dark:not(.mx-landing) aside :is(a, h3, h4, li, span, p) { color: var(--mx-text) !important; }
+body.mx-site.mx-dark:not(.mx-landing) aside :is(p, span.date, time, small) { color: var(--mx-text-dim) !important; }
+
+/* contrast fixes found in the audit */
+body.mx-site.mx-dark:not(.mx-landing) .btn-primary { background: #fff !important; color: #0A0A0A !important; border-color: #fff !important; }
+body.mx-site.mx-dark:not(.mx-landing) .btn-primary:hover { background: #E4E4E4 !important; }
+body.mx-site.mx-dark:not(.mx-landing) :is(tr, thead, tbody, tfoot) { background: transparent; }
+body.mx-site.mx-dark:not(.mx-landing) tbody tr:nth-child(even) { background: var(--mx-bg-raised); }
+body.mx-site.mx-dark:not(.mx-landing) thead th { color: var(--mx-text); border-bottom: 1px solid var(--mx-border-bright); }
+body.mx-site.mx-dark:not(.mx-landing) td { color: var(--mx-text); border-color: var(--mx-border); }
+body.mx-site.mx-dark:not(.mx-landing) .project-tag { background: rgba(10,10,10,.8); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+/* inline styles written for the old light theme */
+body.mx-site.mx-dark:not(.mx-landing) :is([style*="background:#fff" i], [style*="background:#ffffff" i], [style*="background:#f8f9fa" i]) { background: var(--mx-bg) !important; color: var(--mx-text) !important; }
+body.mx-site.mx-dark:not(.mx-landing) [style*="background:#f8f9fb" i] { background: var(--mx-bg-raised) !important; color: var(--mx-text) !important; }
+body.mx-site.mx-dark:not(.mx-landing) :is([style*="color:#111111" i], [style*="color:#111" i]) { color: var(--mx-text) !important; }
+body.mx-site.mx-dark:not(.mx-landing) [style*="background:linear-gradient(135deg,#1d4ed8" i] { background: #fff !important; color: #0A0A0A !important; }
+body.mx-site.mx-dark:not(.mx-landing) [style*="border-bottom:1px solid #eef0f4" i] { border-bottom-color: var(--mx-border) !important; }
+body.mx-site.mx-dark:not(.mx-landing) tr[style*="background:#111111" i] { background: var(--mx-bg-raised-2) !important; }
+body.mx-site.mx-dark:not(.mx-landing) :is([style*="color:#555" i], [style*="color:#666" i], [style*="color:#444" i], [style*="color:#333" i], [style*="color:#4a4a4a" i], [style*="color:#374151" i]) { color: var(--mx-text-dim) !important; }
