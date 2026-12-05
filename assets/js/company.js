@@ -22,9 +22,6 @@ window.MAPENGO_COMPANY = {
   infoOfficer:     'Nhlovo Mathebula, Founder & Lead Engineer',
   infoOfficerEmail:'info@MapengoInnovations.co.za',
   regulatorRegNo:  '',   // Information Regulator information-officer registration reference
-  clients: [             // only add a client once they have agreed to be named
-    { name: 'Kutlwane & Associates', note: 'Client' }
-  ]
 };
 (function () {
   function fill() {
