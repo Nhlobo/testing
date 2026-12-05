@@ -6,40 +6,111 @@
   <title>Hospitality Operations & POS Orchestration System | Case Study</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/main.css" />
   <link rel="stylesheet" href="../../assets/css/pages.css" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../../assets/css/home.css">
+  <link rel="stylesheet" href="../../assets/css/inner.css">
+  <link rel="stylesheet" href="../../assets/css/services.css">
+  <link rel="stylesheet" href="../../assets/css/work.css">
+  <style>html{background:#0A0A0A}</style>
+  <link rel="icon" href="../../favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon-16.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="../../site.webmanifest?v=3">
+  <meta name="theme-color" content="#0A0A0A">
 </head>
-<body class="case-page">
+<body class="mx-site mx-dark">
   <header id="site-header"></header>
-  <main class="container">
-    <section class="case-hero reveal">
-      <a class="back-link" href="../index.html">← Back to Our Work</a>
-      <img class="cover" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80" alt="Hospitality Operations & POS Orchestration System cover" />
-      <h1 class="case-title">Hospitality Operations & POS Orchestration System</h1>
-      <p class="case-summary">An integrated hospitality system connecting reservations, table operations, and point-of-sale data.</p>
+  <script src="../../assets/js/components.js"></script>
+  <main id="main-content">
+    <section class="svc-hero" aria-label="Case study hero">
+      <div class="container">
+        <a class="cs-back" href="../">&larr; All case studies</a>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>Case study</p>
+        <h1>Hospitality Operations &amp; POS Orchestration System</h1>
+        <p class="svc-lead">An integrated hospitality system connecting reservations, table operations, and point-of-sale data.</p>
+        <div class="svc-hero-actions">
+          <a class="btn btn-primary btn-lg" href="../../contact/?ref=Hospitality Operations &amp; POS Orchestration System">Build something like this <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-outline-accent btn-lg" href="../">All case studies <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <dl class="svc-facts">
+          <div><dt>Sector</dt><dd>Hospitality</dd></div>
+          <div><dt>Client profile</dt><dd>Growing business</dd></div>
+          <div><dt>Delivery</dt><dd>Custom-built, end to end</dd></div>
+          <div><dt>Ownership</dt><dd>Source code handed over</dd></div>
+        </dl>
+      </div>
     </section>
 
-    <section class="case-sections">
-      <article class="case-panel reveal"><h2>Overview</h2><p>This solution aligns front-of-house service and back-of-house operations through a single orchestration layer. It serves multi-branch or fast-growing restaurant brands focused on service consistency and margin control. It matters because synchronized operations improve both guest experience and revenue performance.</p></article>
-      <article class="case-panel reveal"><h2>Problem</h2><p>Reservations, table management, and order flows were managed in separate tools, creating service delays and poor visibility into peak-hour performance.</p></article>
-      <article class="case-panel reveal"><h2>Solution</h2><p>We implemented an orchestration system that unifies reservations, seating optimization, POS synchronization, and operational analytics.</p></article>
-      <article class="case-panel reveal"><h2>Key Features</h2><ul class="feature-list"><li>Reservation and seating optimization engine</li><li>Real-time POS and kitchen workflow synchronization</li><li>Customer preference and loyalty profile management</li><li>Peak-hour performance dashboard and alerting</li><li>Branch-level reporting for operational benchmarking</li></ul></article>
-      <article class="case-panel reveal"><h2>Design &amp; User Experience</h2><p>The UX combines high-speed operational controls with intuitive guest-facing flows, enabling teams to act fast while maintaining a premium brand experience.</p>
-      <div class="ui-grid"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80" alt="Hospitality Operations & POS Orchestration System user interface preview" /><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80" alt="Hospitality Operations & POS Orchestration System dashboard interface preview" /></div></article>
-      <article class="case-panel reveal"><h2>Technology</h2><div class="badges"><span class="badge">HTML5</span><span class="badge">CSS3</span><span class="badge">JavaScript</span><span class="badge">POS API</span><span class="badge">Analytics Cloud</span></div></article>
-      <article class="case-panel reveal"><h2>Impact / Value</h2><p>The system reduced service bottlenecks, increased table turnover efficiency, and delivered stronger visibility into revenue drivers.</p></article>
+    <section class="cs-visual" aria-label="System blueprint">
+      <figure class="cs-visual-inner" style="margin:0 auto;">
+        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hospitality Operations &amp; POS Orchestration System system blueprint" class="bp"><defs><pattern id="grestaurant" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".18"/></pattern></defs><rect width="600" height="340" fill="url(#grestaurant)"/><path d="M180 56 L220 150" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".6" fill="none"/><path d="M420 56 L380 150" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".6" fill="none"/><path d="M180 284 L220 190" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".6" fill="none"/><path d="M420 284 L380 190" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".6" fill="none"/><path d="M300 262 L300 212" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".6" fill="none"/><rect x="30" y="30" width="150" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="40" y="46" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".55">01</text><text x="40" y="64" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">Reservations</text><rect x="420" y="30" width="150" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="430" y="46" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".55">02</text><text x="430" y="64" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">POS sync</text><rect x="30" y="258" width="150" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="40" y="274" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".55">03</text><text x="40" y="289" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">Loyalty</text><text x="40" y="302" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">profiles</text><rect x="420" y="258" width="150" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="430" y="274" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".55">04</text><text x="430" y="289" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">Peak-hour</text><text x="430" y="302" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">alerts</text><rect x="225" y="262" width="150" height="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="235" y="278" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity=".55">05</text><text x="235" y="296" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">Branch reports</text><rect x="220" y="128" width="160" height="84" fill="currentColor"/><text x="300" y="165" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2" style="fill:var(--bp-ink,#0A0A0A)">CORE PLATFORM</text><text x="300" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" style="fill:var(--bp-ink,#0A0A0A)">Hospitality</text></svg>
+        <figcaption>System blueprint &mdash; the modules that make up this platform</figcaption>
+      </figure>
     </section>
 
-    <section class="cta-panel reveal">
-      <a href="../../contact/index.html" class="btn-primary">Start a Project</a>
+    <section class="cs-brief" aria-label="Case study brief">
+      <div class="container">
+        <div class="cs-row"><h2><span>01</span>Overview</h2><p>This solution aligns front-of-house service and back-of-house operations through a single orchestration layer. It serves multi-branch or fast-growing restaurant brands focused on service consistency and margin control. It matters because synchronized operations improve both guest experience and revenue performance.</p></div>
+        <div class="cs-row"><h2><span>02</span>The problem</h2><p>Reservations, table management, and order flows were managed in separate tools, creating service delays and poor visibility into peak-hour performance.</p></div>
+        <div class="cs-row"><h2><span>03</span>The solution</h2><p>We implemented an orchestration system that unifies reservations, seating optimization, POS synchronization, and operational analytics.</p></div>
+        <div class="cs-row"><h2><span>04</span>Design &amp; experience</h2><p>The UX combines high-speed operational controls with intuitive guest-facing flows, enabling teams to act fast while maintaining a premium brand experience.</p></div>
+        <div class="cs-row"><h2><span>05</span>Impact</h2><p>The system reduced service bottlenecks, increased table turnover efficiency, and delivered stronger visibility into revenue drivers.</p></div>
+      </div>
+    </section>
+
+    <section class="cs-feats" aria-labelledby="feat-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Capabilities</p>
+        <h2 id="feat-h">What the platform does</h2>
+        <ul class="cs-feat-grid"><li><span>01</span>Reservation and seating optimization engine</li><li><span>02</span>Real-time POS and kitchen workflow synchronization</li><li><span>03</span>Customer preference and loyalty profile management</li><li><span>04</span>Peak-hour performance dashboard and alerting</li><li><span>05</span>Branch-level reporting for operational benchmarking</li></ul>
+      </div>
+    </section>
+
+    <section class="cs-tech" aria-labelledby="tech-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>Built with</p>
+        <h2 id="tech-h" class="sr-only">Technology</h2>
+        <ul class="svc-chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>POS API</li><li>Analytics Cloud</li></ul>
+      </div>
+    </section>
+
+    <section class="cs-build" aria-labelledby="build-h">
+      <div class="container">
+        <div class="cs-build-grid">
+          <div>
+            <p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Your version</p>
+            <h2 id="build-h">Need a system like this?</h2>
+            <p class="svc-desc" style="margin-bottom:var(--space-8);">We can build something similar for your business, or something entirely your own, scoped around your workflow and delivered to the same standard.</p>
+            <div class="svc-hero-actions" style="margin-top:0;">
+              <a class="btn btn-primary btn-lg" href="../../contact/?ref=Hospitality Operations &amp; POS Orchestration System">Request a quote <span aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-outline-accent btn-lg" href="../../services/">Our services <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+          <ul>
+            <li>Fixed scope and price, written down first</li>
+            <li>Built around how your business actually runs</li>
+            <li>Source code and documentation handed over</li>
+            <li>POPIA-aware by design</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-more" aria-label="More case studies">
+      <div class="container">
+        <div class="cs-more-grid">
+          <a href="construction.html"><small>&larr; Previous</small><strong>Construction Delivery Intelligence Platform</strong></a>
+          <a href="dealership.html"><small>Next &rarr;</small><strong>Automotive Sales &amp; Rental Commerce Platform</strong></a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="../../assets/js/components.js" defer></script>
   <script src="../../assets/js/main.js" defer></script>
-  <script src="../js/script.js"></script>
 </body>
 </html>
