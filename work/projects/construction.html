@@ -27,113 +27,184 @@
 <body class="mx-site mx-dark">
   <header id="site-header"></header>
   <script src="../../assets/js/components.js"></script>
-  <main id="main-content">
+  <main id="main-content" class="jd">
     <section class="svc-hero" aria-label="Case study hero">
       <div class="container">
         <a class="cs-back" href="../">&larr; All case studies</a>
         <p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>Case study &middot; Construction</p>
         <h1>Juta Daco Construction</h1>
-        <p class="svc-lead">A company website and paint-ordering shop for a Gauteng building contractor. It wins quote requests, shows the work and sells paint online.</p>
+        <p class="svc-lead">A website and paint-price calculator for a Gauteng building contractor. It shows the work, makes asking for a quote one tap, and works out a paint order, delivery included, before the customer calls.</p>
         <div class="svc-hero-actions">
-          <a class="btn btn-primary btn-lg" href="../../contact/?ref=Contractor website and online shop">Build something like this <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-outline-accent btn-lg" href="../">All case studies <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-primary btn-lg" href="../../contact/?ref=Contractor website">Build something like this <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-outline-accent btn-lg" href="#rules-h">Try the order rules <span aria-hidden="true">&darr;</span></a>
         </div>
         <dl class="svc-facts">
           <div><dt>Sector</dt><dd>Construction</dd></div>
           <div><dt>Location</dt><dd>Gauteng, South Africa</dd></div>
-          <div><dt>Delivered</dt><dd>Website + paint shop</dd></div>
-          <div><dt>Status</dt><dd>Live, maintained by us</dd></div>
+          <div><dt>Delivered</dt><dd>Website + paint calculator</dd></div>
+          <div><dt>Checked by</dt><dd>14 rule checks, 8 pages measured</dd></div>
         </dl>
       </div>
     </section>
 
     <section class="cx-section" aria-label="The live website">
-      <div class="container">
-        <figure class="cx-browser"><div class="bar"><i></i><i></i><i></i><span>Juta Daco Construction</span></div><img src="../../assets/img/cases/construction/site-hero.jpg" alt="The live website, captured as it appears to visitors." fetchpriority="high" decoding="async"><figcaption>The live website, captured as it appears to visitors.</figcaption></figure>
+      <div class="jd-stage">
+        <div class="jd-browser"><div class="jd-browser-bar"><i></i><i></i><i></i><span>Juta Daco Construction</span></div><img src="../../assets/img/cases/construction/shot-home-desktop.jpg" alt="The Juta Daco Construction home page on a desktop screen" width="2400" height="1500" fetchpriority="high"></div>
+        <div class="jd-phone"><img src="../../assets/img/cases/construction/site-mobile.jpg" alt="The same home page on a phone" width="900" height="1948" loading="lazy" decoding="async"></div>
       </div>
+      <div class="container"><div class="jd-stage-pad"></div><p class="cx-cap">The live website on a desktop and on a phone. The photographs are Juta Daco's own.</p></div>
     </section>
 
     <section class="cx-section alt" aria-labelledby="brief-h">
-      <div class="container cx-split">
-        <div>
-          <p class="mx-eyebrow"><span class="mx-eyebrow-i">01</span>The brief</p>
-          <h2 id="brief-h">One place to see the work, ask for a quote and order paint.</h2>
-          <p class="cx-lead">Juta Daco Construction builds, paves, tiles, paints and waterproofs for homes and businesses across Gauteng. The website gives customers a single address for all three.</p>
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">01</span>The brief</p>
+        <h2 id="brief-h">Proof, a way to ask, and a price.</h2>
+        <p class="cx-lead">Juta Daco builds, paves, tiles, paints and waterproofs for homes and businesses. Customers decide after they see finished work, and then they reach out the way people do in South Africa: a WhatsApp message or a phone call.</p>
+        <p class="cx-lead">The brief was a website that opens fast on a phone, shows the work by trade, makes asking one tap, and lets a customer see what a paint order costs, delivery included, before anyone picks up the phone.</p>
+      </div>
+    </section>
+
+    <section class="cx-section" aria-labelledby="rules-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>The order rules</p>
+        <h2 id="rules-h">Pricing rules, written as code you can try.</h2>
+        <p class="cx-lead">Paint is priced by province. Gauteng and Limpopo pay a lower delivery fee. The other seven provinces pay more, and their orders start at a minimum. Customers meet these rules on their phones every day, so we wrote them once as plain functions and tested the edges. The calculator below runs that same file.</p>
+        <div class="jd-calc" id="jd-calc">
+          <div class="jd-calc-head"><span><b>Try it</b> &middot; runs in your browser, nothing is sent</span><span>Rules as built into the order page</span></div>
+          <div class="jd-calc-grid">
+            <div class="jd-in">
+              <label class="jd-lbl" for="jd-prov">Where is it going?</label>
+              <select class="jd-sel" id="jd-prov"><option value="">Choose a province</option></select>
+              <ul class="jd-items" aria-label="Paint range"></ul>
+            </div>
+            <div class="jd-out" aria-live="polite">
+              <div class="jd-rowv"><span>Subtotal</span><b data-k="sub">R0</b></div>
+              <div class="jd-rowv"><span>Delivery</span><b data-k="del">&mdash;</b></div>
+              <div class="jd-rowv tot"><span>Total</span><b data-k="tot">&mdash;</b></div>
+              <span class="jd-status" data-ok="">Choose a province.</span>
+            </div>
+          </div>
+          <div class="jd-pre"><span>Try</span>
+            <button type="button" data-pre="GP:2">Gauteng, 2 items</button>
+            <button type="button" data-pre="LP:1">Limpopo, 1 item</button>
+            <button type="button" data-pre="WC:5">Western Cape, 5 items</button>
+            <button type="button" data-pre="WC:6">Western Cape, 6 items</button>
+          </div>
         </div>
-        <ul class="cx-list">
-          <li><b>01</b><div><strong>Show real work</strong>Photographs from real sites, grouped by trade so a customer can find what matters to them.</div></li>
-          <li><b>02</b><div><strong>Make it easy to ask</strong>A quote form, phone numbers and WhatsApp on every screen, with a clear consent notice.</div></li>
-          <li><b>03</b><div><strong>Sell paint online</strong>An order page for a Fired Earth paint range, so customers can choose paint without visiting a shop.</div></li>
-        </ul>
+        <p class="cx-cap">Prices and delivery fees are the ones built into the order page at the time of writing.</p>
+        <div class="cx-table-wrap jd-zones"><table class="cx-table"><thead><tr><th>Zone</th><th>Provinces</th><th>Delivery</th><th>Minimum order</th></tr></thead><tbody>
+          <tr><td>Local</td><td>Gauteng, Limpopo</td><td>R200</td><td>None</td></tr>
+          <tr><td>Everywhere else</td><td>Eastern Cape, Free State, KwaZulu-Natal, Mpumalanga, Northern Cape, North West, Western Cape</td><td>R450</td><td>R5 000</td></tr>
+        </tbody></table></div>
+        <pre class="cx-code" tabindex="0" style="margin-top:var(--space-8);"><code>/* items: [{ price: number, qty: number }] */
+function quote(code, items) {
+  var fee = deliveryFee(code);
+  if (fee === null) return { ok: false, reason: &#x27;province&#x27;, message: &#x27;Choose a province.&#x27; };
+  var subtotal = 0;
+  (items || []).forEach(function (i) {
+    var q = Math.max(0, Math.floor(Number(i.qty) || 0));
+    subtotal += q * (Number(i.price) || 0);
+  });
+  if (subtotal === 0) return { ok: false, reason: &#x27;empty&#x27;, subtotal: 0, delivery: fee, message: &#x27;Add at least one item.&#x27; };
+  if (!LOCAL[code] &amp;&amp; subtotal &lt; MIN_FAR) {
+    var short = MIN_FAR - subtotal;
+    return { ok: false, reason: &#x27;minimum&#x27;, subtotal: subtotal, delivery: fee, short: short,
+      message: &#x27;Orders outside Gauteng and Limpopo start at R&#x27; + MIN_FAR.toLocaleString(&#x27;en-ZA&#x27;) +
+               &#x27;. Add R&#x27; + short.toLocaleString(&#x27;en-ZA&#x27;) + &#x27; more.&#x27; };
+  }
+  return { ok: true, subtotal: subtotal, delivery: fee, total: subtotal + fee, message: &#x27;Ready to confirm.&#x27; };
+}</code></pre>
+        <pre class="cx-code" tabindex="0"><code><span class="ok">✔</span> all nine provinces have a delivery rule
+<span class="ok">✔</span> Gauteng and Limpopo pay the lower fee
+<span class="ok">✔</span> every other province pays the higher fee
+<span class="ok">✔</span> unknown or empty province is refused
+<span class="ok">✔</span> an empty basket is refused
+<span class="ok">✔</span> Gauteng has no minimum order
+<span class="ok">✔</span> Limpopo has no minimum order
+<span class="ok">✔</span> outside the local zone, under the minimum is refused with the exact shortfall
+<span class="ok">✔</span> outside the local zone, over the minimum is accepted
+<span class="ok">✔</span> the minimum is inclusive at exactly R5 000
+<span class="ok">✔</span> one rand under the minimum is refused
+<span class="ok">✔</span> negative, fractional and junk quantities are clamped, never subtract
+<span class="ok">✔</span> mixed lines add up
+<span class="ok">✔</span> the quote never mutates its input
+
+<span class="dim">14 checks passed · pure functions · no page, no network</span></code></pre>
+      </div>
+    </section>
+
+    <section class="cx-section alt" aria-labelledby="site-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>On the screen</p>
+        <h2 id="site-h">The same rules, where customers use them.</h2>
+        <div class="jd-shots">
+          <figure><img src="../../assets/img/cases/construction/site-projects.jpg" alt="The Projects page with trade filters" width="2000" height="1250" loading="lazy" decoding="async"><figcaption>Projects: filter the gallery by trade.</figcaption></figure>
+          <figure class="ph"><img src="../../assets/img/cases/construction/shot-order-phone.png" alt="The order page on a phone with a worked example: three items from the Western Cape" width="1170" height="2532" loading="lazy" decoding="async"><figcaption>The order page on a phone. A worked example: six items to the Western Cape.</figcaption></figure>
+        </div>
       </div>
     </section>
 
     <section class="cx-section" aria-labelledby="work-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>The work on the site</p>
-        <h2 id="work-h">Real sites. Real crews. Real finishes.</h2>
-        <p class="cx-lead">Every photograph on the website comes from Juta Daco's own jobs. Customers see the standard before they pick up the phone.</p>
-        <div class="cx-mosaic">
-          <figure class="w7 h1"><img src="../../assets/img/cases/construction/work-site.jpg" alt="Building &amp; renovations" loading="lazy" decoding="async"><figcaption>Building &amp; renovations</figcaption></figure>
-          <figure class="w5 tall"><img src="../../assets/img/cases/construction/work-paving-crew.jpg" alt="Paving" loading="lazy" decoding="async"><figcaption>Paving</figcaption></figure>
-          <figure class="w4 h1"><img src="../../assets/img/cases/construction/work-deco.jpg" alt="Interior deco" loading="lazy" decoding="async"><figcaption>Interior deco</figcaption></figure>
-          <figure class="w3 h1"><img src="../../assets/img/cases/construction/work-ceiling.jpg" alt="Ceilings &amp; cornices" loading="lazy" decoding="async"><figcaption>Ceilings &amp; cornices</figcaption></figure>
-          <figure class="w4 h1"><img src="../../assets/img/cases/construction/work-building.jpg" alt="Face-brick build" loading="lazy" decoding="async"><figcaption>Face-brick build</figcaption></figure>
-          <figure class="w4 h1"><img src="../../assets/img/cases/construction/work-waterproof.jpg" alt="Waterproofing &amp; damp-proofing" loading="lazy" decoding="async"><figcaption>Waterproofing &amp; damp-proofing</figcaption></figure>
-          <figure class="w4 h1"><img src="../../assets/img/cases/construction/work-tiling.jpg" alt="Tiling" loading="lazy" decoding="async"><figcaption>Tiling</figcaption></figure>
-          <figure class="w6 h1"><img src="../../assets/img/cases/construction/work-painting.jpg" alt="Painting" loading="lazy" decoding="async"><figcaption>Painting</figcaption></figure>
-          <figure class="w6 h1"><img src="../../assets/img/cases/construction/work-estate.jpg" alt="Completed residential build" loading="lazy" decoding="async"><figcaption>Completed residential build</figcaption></figure>
-        </div>
-        <p class="cx-note">Photographs belong to Juta Daco Construction and are shown with the client's own site content.</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>The work</p>
+        <h2 id="work-h">Real sites, sorted by trade.</h2>
+        <p class="cx-lead">Every photograph comes from Juta Daco's own jobs. A customer who wants tiling taps Tiling and sees tiling, not a slideshow.</p>
+        <div class="jd-chips" role="group" aria-label="Filter by trade"><button type="button" class="jd-chip" data-trade="all" aria-pressed="true">All</button><button type="button" class="jd-chip" data-trade="building" aria-pressed="false">Building &amp; renovations</button><button type="button" class="jd-chip" data-trade="paving" aria-pressed="false">Paving</button><button type="button" class="jd-chip" data-trade="tiling" aria-pressed="false">Tiling</button><button type="button" class="jd-chip" data-trade="painting" aria-pressed="false">Painting</button><button type="button" class="jd-chip" data-trade="ceilings" aria-pressed="false">Ceilings &amp; cornices</button><button type="button" class="jd-chip" data-trade="deco" aria-pressed="false">Interior deco</button><button type="button" class="jd-chip" data-trade="water" aria-pressed="false">Waterproofing</button></div>
+        <div class="jd-gal"><figure data-trade="building"><img src="../../assets/img/cases/construction/work-site.jpg" alt="Building &amp; renovations" loading="lazy" decoding="async"><figcaption>Building &amp; renovations</figcaption></figure><figure data-trade="building"><img src="../../assets/img/cases/construction/work-building.jpg" alt="Face-brick build" loading="lazy" decoding="async"><figcaption>Face-brick build</figcaption></figure><figure data-trade="building"><img src="../../assets/img/cases/construction/work-estate.jpg" alt="Completed residential build" loading="lazy" decoding="async"><figcaption>Completed residential build</figcaption></figure><figure data-trade="paving"><img src="../../assets/img/cases/construction/work-paving-crew.jpg" alt="Paving" loading="lazy" decoding="async"><figcaption>Paving</figcaption></figure><figure data-trade="tiling"><img src="../../assets/img/cases/construction/work-tiling.jpg" alt="Tiling" loading="lazy" decoding="async"><figcaption>Tiling</figcaption></figure><figure data-trade="painting"><img src="../../assets/img/cases/construction/work-painting.jpg" alt="Painting" loading="lazy" decoding="async"><figcaption>Painting</figcaption></figure><figure data-trade="ceilings"><img src="../../assets/img/cases/construction/work-ceiling.jpg" alt="Ceilings &amp; cornices" loading="lazy" decoding="async"><figcaption>Ceilings &amp; cornices</figcaption></figure><figure data-trade="deco"><img src="../../assets/img/cases/construction/work-deco.jpg" alt="Interior deco" loading="lazy" decoding="async"><figcaption>Interior deco</figcaption></figure><figure data-trade="water"><img src="../../assets/img/cases/construction/work-waterproof.jpg" alt="Waterproofing &amp; damp-proofing" loading="lazy" decoding="async"><figcaption>Waterproofing &amp; damp-proofing</figcaption></figure></div>
+        <p class="cx-cap">Photographs belong to Juta Daco Construction.</p>
       </div>
     </section>
 
-    <section class="cx-section alt" aria-labelledby="how-h">
+    <section class="cx-section alt" aria-labelledby="map-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>How it works</p>
-        <h2 id="how-h">From first look to first quote, in three taps.</h2>
-        <div class="cx-split rev" style="margin-top:var(--space-10);">
-          <figure class="cx-browser"><div class="bar"><i></i><i></i><i></i><span>Juta Daco Construction</span></div><img src="../../assets/img/cases/construction/site-services.jpg" alt="1. Services. Seven trades, one clear list. Tap a trade for its details and common questions." loading="lazy" decoding="async"><figcaption>1. Services. Seven trades, one clear list. Tap a trade for its details and common questions.</figcaption></figure>
-          <div>
-            <ul class="cx-list">
-              <li><b>01</b><div><strong>Pick a trade</strong>Paving, tiling, painting, building &amp; renovations, ceilings &amp; cornices, waterproofing and interior deco.</div></li>
-              <li><b>02</b><div><strong>See it done</strong>Each trade has its own photographs and a short FAQ answering what customers ask most.</div></li>
-              <li><b>03</b><div><strong>Ask for a quote</strong>A form with name, email and message, a privacy consent tick-box and an optional marketing opt-in.</div></li>
-            </ul>
-          </div>
-        </div>
-        <div class="cx-trio" style="margin-top:var(--space-12);">
-          <figure class="cx-browser"><div class="bar"><i></i><i></i><i></i><span>Juta Daco Construction</span></div><img src="../../assets/img/cases/construction/site-projects.jpg" alt="2. Projects. Filter the gallery by trade." loading="lazy" decoding="async"><figcaption>2. Projects. Filter the gallery by trade.</figcaption></figure>
-          <figure class="cx-browser"><div class="bar"><i></i><i></i><i></i><span>Juta Daco Construction</span></div><img src="../../assets/img/cases/construction/site-faq.jpg" alt="3. FAQs. Short answers to what customers ask before they call." loading="lazy" decoding="async"><figcaption>3. FAQs. Short answers to what customers ask before they call.</figcaption></figure>
-          <figure class="cx-phone"><img src="../../assets/img/cases/construction/site-mobile.jpg" alt="The website on a phone" loading="lazy" decoding="async"><figcaption>4. The same site on a phone.</figcaption></figure>
-        </div>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>Three journeys</p>
+        <h2 id="map-h">Everything a visitor does fits one of three paths.</h2>
+        <div class="cx-scroll" tabindex="0"><svg class="cx-svg" viewBox="0 0 900 340" role="img" aria-label="Three journeys through the website: see the work, ask for a quote, price a paint order" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif"><g><rect x="10" y="141" width="170" height="58" fill="#0B0B0B" stroke="#3A3A3A"/><text x="24" y="166" fill="#F0F0F0" font-size="14" font-weight="600">Visitor</text><text x="24" y="185" fill="#8F8F8F" font-size="11" font-family="monospace">phone or desktop</text></g><path d="M180 170 H200 M200 59 V281" stroke="#555" fill="none"/><path d="M200 59 H220 M200 170 H220 M200 281 H220" stroke="#555" fill="none"/><g><rect x="220" y="30" width="170" height="58" fill="#0B0B0B" stroke="#3A3A3A"/><text x="234" y="55" fill="#F0F0F0" font-size="14" font-weight="600">Services</text><text x="234" y="74" fill="#8F8F8F" font-size="11" font-family="monospace">seven trades</text></g><path d="M390 59 H414" stroke="#555" fill="none"/><path d="M414 55 L420 59 L414 63" fill="#555"/><g><rect x="420" y="30" width="170" height="58" fill="#0B0B0B" stroke="#3A3A3A"/><text x="434" y="55" fill="#F0F0F0" font-size="14" font-weight="600">Projects</text><text x="434" y="74" fill="#8F8F8F" font-size="11" font-family="monospace">filter by trade</text></g><path d="M590 59 H614" stroke="#555" fill="none"/><path d="M614 55 L620 59 L614 63" fill="#555"/><g><rect x="620" y="30" width="170" height="58" fill="#0B0B0B" stroke="#3A3A3A"/><text x="634" y="55" fill="#F0F0F0" font-size="14" font-weight="600">FAQs</text><text x="634" y="74" fill="#8F8F8F" font-size="11" font-family="monospace">common questions</text></g><g><rect x="220" y="141" width="170" height="58" fill="#0B0B0B" stroke="#3A3A3A"/><text x="234" y="166" fill="#F0F0F0" font-size="14" font-weight="600">Quote form</text><text x="234" y="185" fill="#8F8F8F" font-size="11" font-family="monospace">consent tick-box</text></g><path d="M390 170 H414" stroke="#555" fill="none"/><path d="M414 166 L420 170 L414 174" fill="#555"/><g><rect x="420" y="141" width="170" height="58" fill="#0B0B0B" stroke="#3A3A3A"/><text x="434" y="166" fill="#F0F0F0" font-size="14" font-weight="600">WhatsApp</text><text x="434" y="185" fill="#8F8F8F" font-size="11" font-family="monospace">one tap</text></g><path d="M590 170 H614" stroke="#555" fill="none"/><path d="M614 166 L620 170 L614 174" fill="#555"/><g><rect x="620" y="141" width="170" height="58" fill="#0B0B0B" stroke="#3A3A3A"/><text x="634" y="166" fill="#F0F0F0" font-size="14" font-weight="600">Phone</text><text x="634" y="185" fill="#8F8F8F" font-size="11" font-family="monospace">one tap</text></g><g><rect x="220" y="252" width="170" height="58" fill="#0B0B0B" stroke="#FFC20E"/><text x="234" y="277" fill="#F0F0F0" font-size="14" font-weight="600">Order page</text><text x="234" y="296" fill="#8F8F8F" font-size="11" font-family="monospace">province, products</text></g><path d="M390 281 H414" stroke="#555" fill="none"/><path d="M414 277 L420 281 L414 285" fill="#555"/><g><rect x="420" y="252" width="170" height="58" fill="#0B0B0B" stroke="#FFC20E"/><text x="434" y="277" fill="#F0F0F0" font-size="14" font-weight="600">Summary</text><text x="434" y="296" fill="#8F8F8F" font-size="11" font-family="monospace">subtotal, delivery</text></g><path d="M590 281 H614" stroke="#555" fill="none"/><path d="M614 277 L620 281 L614 285" fill="#555"/><g><rect x="620" y="252" width="170" height="58" fill="#0B0B0B" stroke="#FFC20E"/><text x="634" y="277" fill="#F0F0F0" font-size="14" font-weight="600">Your details</text><text x="634" y="296" fill="#8F8F8F" font-size="11" font-family="monospace">name, phone, address</text></g><text x="810" y="64" fill="#9A9A9A" font-size="12">See the work</text><text x="810" y="175" fill="#9A9A9A" font-size="12">Ask</text><text x="810" y="286" fill="#FFC20E" font-size="12">Price paint</text></svg></div>
+        <p class="cx-cap">Each path is short on purpose. Asking is always one tap away, on every page.</p>
       </div>
     </section>
 
-    <section class="cx-section" aria-labelledby="shop-h">
-      <div class="container cx-split">
-        <div>
-          <p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>Paint shop</p>
-          <h2 id="shop-h">An online counter for paint.</h2>
-          <p class="cx-lead">Customers choose their province, browse the Fired Earth range and set quantities with simple plus and minus controls. It turns a phone-call errand into a few taps.</p>
-        </div>
-        <figure class="cx-browser"><div class="bar"><i></i><i></i><i></i><span>Juta Daco Construction</span></div><img src="../../assets/img/cases/construction/site-paint.jpg" alt="The paint ordering page." loading="lazy" decoding="async"><figcaption>The paint ordering page.</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="cx-section alt" aria-labelledby="inc-h">
+    <section class="cx-section" aria-labelledby="meas-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>What is on the site</p>
-        <h2 id="inc-h">Everything a contractor's customers look for.</h2>
-        <ul class="cs-feat-grid"><li><span>01</span>Seven service pages with photographs and FAQs</li><li><span>02</span>Projects gallery filtered by trade</li><li><span>03</span>Online paint ordering by province</li><li><span>04</span>Quote form with privacy consent</li><li><span>05</span>Phone, email and WhatsApp on every page</li><li><span>06</span>Blog, privacy, terms and cookie notice</li></ul>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Measured</p>
+        <h2 id="meas-h">Light enough for a prepaid phone.</h2>
+        <div class="cx-nums"><div><b>8</b><span>pages measured</span></div><div><b>0.13&ndash;0.36 MB</b><span>first load per page</span></div><div><b>14</b><span>rule checks, all passing</span></div><div><b>9</b><span>provinces handled</span></div></div>
+        <div class="cx-table-wrap" style="margin-top:var(--space-8);"><table class="cx-table"><thead><tr><th>Page</th><th>First load</th><th>Requests</th></tr></thead><tbody><tr><td>Home</td><td>0.15 MB</td><td>12</td></tr><tr><td>Our services</td><td>0.16 MB</td><td>11</td></tr><tr><td>Projects</td><td>0.36 MB</td><td>27</td></tr><tr><td>Order paint</td><td>0.17 MB</td><td>12</td></tr><tr><td>Blog</td><td>0.13 MB</td><td>9</td></tr><tr><td>Privacy policy</td><td>0.25 MB</td><td>5</td></tr><tr><td>Terms and conditions</td><td>0.18 MB</td><td>5</td></tr><tr><td>Cookie notice</td><td>0.28 MB</td><td>5</td></tr></tbody></table></div>
+        <p class="cx-cap">Each page was loaded at phone width in headless Chrome. Figures count the site's own HTML, CSS, JavaScript and images. Fonts and icon fonts from public CDNs are not included.</p>
+      </div>
+    </section>
+
+    <section class="cx-section alt" aria-labelledby="sa-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>Made for South Africa</p>
+        <h2 id="sa-h">Built for how people here actually reach a contractor.</h2>
+        <ul class="px-points">
+          <li><b>Rand pricing, nine provinces.</b> Two delivery zones, with the minimum order stated before the customer commits.</li>
+          <li><b>WhatsApp and phone on every page.</b> One tap, no form required.</li>
+          <li><b>Light pages.</b> Under 0.4 MB each, so they open on a patchy connection and do not burn prepaid data.</li>
+          <li><b>Privacy basics in place.</b> A privacy notice, terms, a cookie notice, and a consent tick-box on the quote form.</li>
+          <li><b>Plain language.</b> Seven trades, named the way customers name them.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cx-section" aria-labelledby="next-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>What comes next</p>
+        <h2 id="next-h">Where we would take it.</h2>
+        <ul class="px-points">
+          <li><b>Modern image formats.</b> Smaller photographs, with the first screen loading first.</li>
+          <li><b>One price list.</b> Prices and delivery fees in a single data file, so a change is a one-line edit.</li>
+          <li><b>Stock per product.</b> Show what is available before the customer orders.</li>
+        </ul>
       </div>
     </section>
 
     <section class="cs-tech" aria-labelledby="tech-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Built with</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">09</span>Built with</p>
         <h2 id="tech-h" class="sr-only">Technology</h2>
-        <ul class="svc-chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive layout</li></ul>
+        <ul class="svc-chips"><li>HTML5</li><li>CSS3</li><li>JavaScript, no framework</li><li>Structured data for search</li><li>Form service for quotes</li><li>Static hosting</li><li>Node test runner</li></ul>
       </div>
     </section>
 
@@ -141,7 +212,7 @@
       <div class="container">
         <div class="cs-build-grid">
           <div>
-            <p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>Your version</p>
+            <p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Your version</p>
             <h2 id="build-h">Want something like this for your business?</h2>
             <p class="svc-desc" style="margin-bottom:var(--space-8);">We can build something similar for your business, or something entirely your own, scoped around your workflow and delivered to the same standard.</p>
             <div class="svc-hero-actions" style="margin-top:0;">
@@ -171,5 +242,7 @@
 
   <footer id="site-footer"></footer>
   <script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/jd-rules.js" defer></script>
+  <script src="../../assets/js/jd-order.js" defer></script>
 </body>
 </html>
