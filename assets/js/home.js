@@ -217,6 +217,7 @@
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || !('IntersectionObserver' in window)) return;
+    if (document.documentElement.classList.contains('mx-back')) return;
 
     var groups = [
       ['.mx-hero-device', 0], ['.mx-capability .mx-section-head', 0], ['.mx-capability-item', 0.08], ['.mx-sectors', 0],
@@ -230,6 +231,8 @@
     var targets = [];
     groups.forEach(function (g) {
       Array.prototype.forEach.call(document.querySelectorAll(g[0]), function (el, i) {
+        // content already on screen is never hidden: no blank flash on arrival
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
         el.setAttribute('data-reveal', '');
         if (g[1]) el.style.setProperty('--rd', (i * g[1]).toFixed(2) + 's');
         targets.push(el);
