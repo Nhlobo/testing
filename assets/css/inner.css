@@ -271,3 +271,31 @@ body.mx-site.mx-dark:not(.mx-landing) [style*="background:linear-gradient(135deg
 body.mx-site.mx-dark:not(.mx-landing) [style*="border-bottom:1px solid #eef0f4" i] { border-bottom-color: var(--mx-border) !important; }
 body.mx-site.mx-dark:not(.mx-landing) tr[style*="background:#111111" i] { background: var(--mx-bg-raised-2) !important; }
 body.mx-site.mx-dark:not(.mx-landing) :is([style*="color:#555" i], [style*="color:#666" i], [style*="color:#444" i], [style*="color:#333" i], [style*="color:#4a4a4a" i], [style*="color:#374151" i]) { color: var(--mx-text-dim) !important; }
+
+/* ============================================================
+   RESPONSIVE SAFETY + INSTANT PAGES
+   ============================================================ */
+html, body { max-width: 100%; overflow-x: clip; }
+body.mx-site main, body.mx-site section, body.mx-site article, body.mx-site .container { min-width: 0; }
+body.mx-site img, body.mx-site video, body.mx-site canvas, body.mx-site iframe { max-width: 100%; }
+body.mx-site svg { max-width: 100%; }
+body.mx-site .btn { max-width: 100%; white-space: normal; text-align: center; }
+body.mx-site .article-hero-visual { max-width: 100%; overflow: hidden; }
+body.mx-site .article-hero-visual svg { width: 100%; height: auto; }
+body.mx-site pre, body.mx-site code { overflow-wrap: anywhere; }
+body.mx-site table { display: block; overflow-x: auto; max-width: 100%; }
+body.mx-site h1, body.mx-site h2, body.mx-site h3 { overflow-wrap: break-word; }
+
+/* inner pages: no hidden-until-scrolled content, so pages appear instantly */
+body.mx-site:not(.mx-landing) .reveal,
+body.mx-site:not(.mx-landing) .reveal-left,
+body.mx-site:not(.mx-landing) .reveal-right,
+body.mx-site:not(.mx-landing) .reveal-scale,
+body.mx-site:not(.mx-landing) .reveal-up,
+body.mx-site:not(.mx-landing) .stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+body.mx-site .share-btns, body.mx-site .article-share, body.mx-site .share-row { flex-wrap: wrap; }
+body.mx-site .reveal-left, body.mx-site .reveal-right { min-width: 0; max-width: 100%; }
+body.mx-site [style*="grid-template-columns"] > * { min-width: 0; }
+body.mx-site .share-buttons { flex-wrap: wrap; }
+body.mx-site .about-story { grid-template-columns: minmax(0,1fr); }
+@media (min-width: 900px) { body.mx-site .about-story { grid-template-columns: minmax(0,320px) minmax(0,1fr); } }

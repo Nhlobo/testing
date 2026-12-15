@@ -109,3 +109,6 @@ body.mx-site .cs-more-grid a:last-child { text-align: right; }
 }
 @media (prefers-reduced-motion: reduce) { body.mx-site .wk-card, body.mx-site .wk-card::before, body.mx-site .wk-card-vis svg { transition: none; } }
 body.mx-site .cs-back { display: block; }
+
+/* real screenshots inside case cards */
+body.mx-site .wk-card-vis img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; aspect-ratio: 600 / 340; }

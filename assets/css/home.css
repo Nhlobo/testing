@@ -2096,3 +2096,12 @@ body.mx-site .btn-primary:hover::before { left: 130%; }
 @media (min-width: 1600px) {
   body.mx-site .header-nav .nav-link { font-size: 0.8125rem; padding-inline: 18px; }
 }
+
+/* ── Very small phones: keep the menu button on screen ── */
+@media (max-width: 520px) {
+  body.mx-site .header-cta .btn { display: none !important; }
+}
+/* ── Back/forward: show everything at once, no entrance animation ── */
+html.mx-back [data-reveal],
+html.mx-back.mx-js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.mx-back .mx-hero-copy { opacity: 1 !important; animation: none !important; }
