@@ -278,3 +278,20 @@ body.mx-site .jd .cx-nums b { font-size: 1.5rem; }
   body.mx-site .cx-table th, body.mx-site .cx-table td { padding: 10px 10px; font-size: .76rem; overflow-wrap: break-word; word-break: normal; hyphens: manual; vertical-align: top; }
   body.mx-site .cx-table th { font-size: .66rem; letter-spacing: .04em; }
 }
+/* Salon case study */
+body.mx-site .sl-book { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--mx-border-bright); }
+body.mx-site .sl-ctl, body.mx-site .sl-out { padding: 24px; }
+body.mx-site .sl-ctl { border-right: 1px solid var(--mx-border); }
+body.mx-site .sl-ctl fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+body.mx-site .sl-ctl legend, body.mx-site .sl-k, body.mx-site .sl-f { font: 600 .66rem var(--mx-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mx-text-faint); }
+body.mx-site .sl-ctl fieldset label { display: block; padding: 8px 0; color: var(--mx-text); font-size: .9rem; }
+body.mx-site .sl-ctl small { color: var(--mx-text-faint); }
+body.mx-site .sl-f { display: block; margin-top: 14px; }
+body.mx-site .sl-f select, body.mx-site .sl-f input { display: block; width: 100%; margin-top: 6px; background: #0B0B0B; color: var(--mx-text); border: 1px solid var(--mx-border-bright); padding: 10px; font: inherit; color-scheme: dark; border-radius: 0; }
+body.mx-site .sl-times { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 22px; min-height: 40px; }
+body.mx-site .sl-times span { border: 1px solid #C9A66B; color: #E7D2A3; padding: 8px 12px; font: .8rem var(--mx-font-mono); }
+body.mx-site .sl-times em { color: var(--mx-text-dim); font-style: normal; }
+body.mx-site .sl-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin: 0; }
+body.mx-site .sl-sum div { border-top: 1px solid var(--mx-border); padding-top: 8px; }
+body.mx-site .sl-sum dt { font-size: .7rem; color: var(--mx-text-faint); } body.mx-site .sl-sum dd { margin: 2px 0 0; font: 600 1.1rem var(--mx-font-mono); color: var(--mx-text); }
+@media (max-width: 900px) { body.mx-site .sl-book { grid-template-columns: 1fr; } body.mx-site .sl-ctl { border-right: 0; border-bottom: 1px solid var(--mx-border); } }
