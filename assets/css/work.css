@@ -112,3 +112,8 @@ body.mx-site .cs-back { display: block; }
 
 /* real screenshots inside case cards */
 body.mx-site .wk-card-vis img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; aspect-ratio: 600 / 340; }
+
+body.mx-site .wk-card-logo { display: flex; align-items: center; justify-content: center; background: #050505; }
+body.mx-site .wk-card-logo img { width: 78%; height: auto; max-height: 78%; object-fit: contain; }
+body.mx-site .wk-card-vis.wk-card-logo { aspect-ratio: 600 / 340; }
+body.mx-site .wk-card-vis.wk-card-logo img { width: 62%; height: auto; max-height: 76%; aspect-ratio: auto; object-fit: contain; object-position: center; }
