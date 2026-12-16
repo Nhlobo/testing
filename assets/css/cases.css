@@ -253,3 +253,7 @@ body.mx-site .jd .jd-stage-pad { height: 36px; }
 body.mx-site .cx-table { display: table; }
 body.mx-site .jd-shots { grid-template-columns: minmax(0,1fr) 300px; }
 @media (max-width: 860px) { body.mx-site .jd-shots { grid-template-columns: 1fr; } }
+body.mx-site .cs-list { list-style: none; margin: var(--space-6) 0 0; padding: 0; max-width: 760px; }
+body.mx-site .cs-list li { padding: 14px 0 14px 28px; border-top: 1px solid var(--mx-border); color: var(--mx-text); position: relative; }
+body.mx-site .cs-list li:last-child { border-bottom: 1px solid var(--mx-border); }
+body.mx-site .cs-list li::before { content: ""; position: absolute; left: 0; top: 24px; width: 12px; height: 1px; background: var(--mx-text-dim); }
