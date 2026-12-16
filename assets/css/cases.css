@@ -259,3 +259,13 @@ body.mx-site .cs-list li:last-child { border-bottom: 1px solid var(--mx-border);
 body.mx-site .cs-list li::before { content: ""; position: absolute; left: 0; top: 24px; width: 12px; height: 1px; background: var(--mx-text-dim); }
 body.mx-site .kw-stage { display: flex; align-items: center; justify-content: center; border: 1px solid var(--mx-border); background: #050505; padding: clamp(32px, 7vw, 96px) clamp(20px, 6vw, 80px); }
 body.mx-site .kw-stage img { width: min(100%, 760px); height: auto; display: block; }
+body.mx-site a.kw-stage { text-decoration: none; transition: border-color .2s; }
+body.mx-site a.kw-stage:hover, body.mx-site a.kw-stage:focus-visible { border-color: var(--mx-border-bright); }
+body.mx-site .jd .cx-lead + .svc-chips { margin-top: var(--space-8); }
+body.mx-site .jd .cx-cap a { color: var(--mx-text); text-decoration: underline; text-underline-offset: 3px; }
+body.mx-site .cx-nums.k3t div:nth-child(3n) { border-right: 0; }
+body.mx-site .cx-nums.k3t div:nth-child(-n+3):not(:nth-last-child(-n+3)) { border-bottom: 1px solid var(--mx-border); }
+body.mx-site .cx-nums b span, body.mx-site .cx-nums span { display: block; margin-top: 6px; }
+body.mx-site .jd .cx-nums b { font-size: 1.5rem; }
+@media (max-width: 760px) { body.mx-site .cx-nums.k3t { grid-template-columns: repeat(2, 1fr); } body.mx-site .cx-nums.k3t div { border-right: 1px solid var(--mx-border); border-bottom: 1px solid var(--mx-border); } body.mx-site .cx-nums.k3t div:nth-child(2n) { border-right: 0; } body.mx-site .cx-nums.k3t div:nth-last-child(-n+2) { border-bottom: 0; } }
+@media (max-width: 420px) { body.mx-site .jd .cx-nums b { font-size: 1.2rem; overflow-wrap: anywhere; } }
