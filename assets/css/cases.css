@@ -257,3 +257,5 @@ body.mx-site .cs-list { list-style: none; margin: var(--space-6) 0 0; padding: 0
 body.mx-site .cs-list li { padding: 14px 0 14px 28px; border-top: 1px solid var(--mx-border); color: var(--mx-text); position: relative; }
 body.mx-site .cs-list li:last-child { border-bottom: 1px solid var(--mx-border); }
 body.mx-site .cs-list li::before { content: ""; position: absolute; left: 0; top: 24px; width: 12px; height: 1px; background: var(--mx-text-dim); }
+body.mx-site .kw-stage { display: flex; align-items: center; justify-content: center; border: 1px solid var(--mx-border); background: #050505; padding: clamp(32px, 7vw, 96px) clamp(20px, 6vw, 80px); }
+body.mx-site .kw-stage img { width: min(100%, 760px); height: auto; display: block; }
