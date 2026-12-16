@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velour Studio | Nails, hair and beauty</title>
+<meta name="description" content="Velour Studio: nails, hair, weaves, lashes and brows. See the work, choose your treatment and request your booking in a minute.">
+<meta name="theme-color" content="#14100E">
+<link rel="stylesheet" href="salon.css">
+</head>
+<body>
+<header class="hd"><a class="brand" href="#top" aria-label="Velour Studio"><span class="brand-mark" aria-hidden="true"></span>Velour <em>Studio</em></a>
+<nav aria-label="Main"><a href="#menu">Treatments</a><a href="#work">The work</a><a href="#team">Artists</a><a href="#visit">Visit</a></nav>
+<a class="btn" href="#book">Book now</a></header>
+
+<main id="top">
+<section class="hero">
+  <figure class="ph hero-ph" data-src="photos/hero.jpg" data-label="Hero photograph: a close, warm shot of finished nails"></figure>
+  <div class="hero-copy">
+    <p class="kicker">Johannesburg &middot; By appointment</p>
+    <h1>Beauty, <em>unhurried.</em></h1>
+    <p class="lead">Nails, hair, lashes and brows, in a calm private studio. Considered colour, a flawless finish, and time that is entirely yours.</p>
+    <div class="cta"><a class="btn btn-lg" href="#book">Reserve your time</a><a class="ghost" href="#menu">View treatments</a></div>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="menu-h">
+  <p class="kicker">Treatments</p><h2 id="menu-h">Four ways to feel looked after</h2>
+  <div id="rows"></div>
+  <p class="note">Prices in rand, including VAT. Nail art and removals are quoted on the day.</p>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-h">
+  <p class="kicker">The work</p><h2 id="work-h">Recent sets</h2>
+  <div class="mosaic" id="mosaic"></div>
+</section>
+
+<section class="book" id="book" aria-labelledby="book-h">
+  <div class="book-head"><p class="kicker">Reserve</p><h2 id="book-h">Choose your time</h2><p class="lead">Pick your treatments, your artist and a day. We will confirm on WhatsApp.</p></div>
+  <div class="book-grid">
+    <div class="panel"><h3>1. Treatments</h3><div id="pick"></div></div>
+    <div class="panel"><h3>2. Artist and day</h3>
+      <label class="lbl" for="who">Artist</label><select id="who"></select>
+      <label class="lbl" for="day">Day</label><input type="date" id="day">
+      <h3 class="sub">3. Time</h3><div id="times" class="times" role="group" aria-label="Available times"></div><p class="hint" id="hint"></p></div>
+    <aside class="panel sum" aria-live="polite"><h3>Your booking</h3><dl id="sum"></dl>
+      <button class="btn btn-lg wide" id="go" type="button" disabled>Request this booking</button>
+      <p class="fine">Nothing is charged online. A deposit secures your time once we confirm.</p></aside>
+  </div>
+  <div class="done" id="done" hidden><h3>Almost done</h3><p>Send this message on WhatsApp and we will confirm your time.</p><pre id="msg"></pre><div class="cta"><a class="btn" id="wa" target="_blank" rel="noopener noreferrer">Open WhatsApp</a><button class="ghost" id="copy" type="button">Copy message</button></div></div>
+</section>
+
+<section class="team" id="team" aria-labelledby="team-h">
+  <p class="kicker">Artists</p><h2 id="team-h">Your hands, in good hands</h2>
+  <div class="people" id="people"></div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visit-h">
+  <div><p class="kicker">Visit</p><h2 id="visit-h">Come as you are</h2><p class="lead">Private, calm and unhurried. Tea, sparkling water and a quiet chair.</p></div>
+  <dl class="hours"><div><dt>Monday to Wednesday</dt><dd>09:00 to 18:00</dd></div><div><dt>Thursday and Friday</dt><dd>09:00 to 19:00</dd></div><div><dt>Saturday</dt><dd>08:00 to 15:00</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl>
+</section>
+</main>
+<footer class="ft"><span class="brand"><span class="brand-mark" aria-hidden="true"></span>Velour <em>Studio</em></span><span>Placeholder brand, ready to carry your salon&rsquo;s name and your own photography. Built by Mapengo Innovations.</span></footer>
+<script src="booking-rules.js"></script><script src="salon.js"></script>
+</body></html>
