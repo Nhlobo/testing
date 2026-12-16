@@ -188,3 +188,72 @@ body.mx-site .cx-nums.k3t { grid-template-columns: repeat(3, minmax(0,1fr)); }
 body.mx-site .cx-nums.k3t b { font-size: 1.5rem; }
 body.mx-site .cx-nums.k3t span { font-size: .9375rem; line-height: 1.6; display: block; margin-top: 8px; }
 @media (max-width: 760px) { body.mx-site .cx-nums.k3t { grid-template-columns: minmax(0,1fr); } body.mx-site .cx-nums.k3t div { border-right: 0; border-bottom: 1px solid var(--mx-border); } }
+
+/* ═══ Juta Daco case study (.jd-*) ═══ */
+body.mx-site .jd { --jd: #FFC20E; }
+body.mx-site .jd-stage { position: relative; max-width: 1180px; margin: 0 auto; padding: var(--space-8) var(--space-6) 0; }
+body.mx-site .jd-browser { border: 1px solid var(--mx-border-bright); background: #0B0B0B; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+body.mx-site .jd-browser-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--mx-border); font: 0.6875rem/1 var(--mx-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mx-text-faint); }
+body.mx-site .jd-browser-bar i { width: 9px; height: 9px; border: 1px solid var(--mx-border-bright); display: block; }
+body.mx-site .jd-browser img { display: block; width: 100%; height: auto; }
+body.mx-site .jd-phone { position: absolute; right: calc(var(--space-6) + 12px); bottom: -48px; width: min(21%, 230px); border: 6px solid #1A1A1A; border-radius: 26px; background: #000; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 0 1px #333; }
+body.mx-site .jd-phone img { display: block; width: 100%; height: auto; }
+body.mx-site .jd-stage-pad { height: 72px; }
+@media (max-width: 760px) { body.mx-site .jd-phone { position: relative; right: auto; bottom: auto; width: 46%; margin: -60px 0 0 auto; border-width: 4px; border-radius: 20px; } body.mx-site .jd-stage-pad { height: 24px; } }
+
+body.mx-site .jd-calc { border: 1px solid var(--mx-border-bright); background: #0B0B0B; margin-top: var(--space-8); }
+body.mx-site .jd-calc-head { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--mx-border); font: 0.6875rem/1.4 var(--mx-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mx-text-faint); }
+body.mx-site .jd-calc-head b { color: var(--jd); font-weight: 600; }
+body.mx-site .jd-calc-grid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
+body.mx-site .jd-in, body.mx-site .jd-out { padding: 22px 20px; }
+body.mx-site .jd-in { border-right: 1px solid var(--mx-border); }
+body.mx-site .jd-lbl { display: block; font: 0.6875rem/1 var(--mx-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mx-text-faint); margin: 0 0 8px; }
+body.mx-site .jd-sel { width: 100%; padding: 12px 14px; background: #111; color: var(--mx-text); border: 1px solid var(--mx-border-bright); border-radius: 0; font: inherit; font-size: 1rem; }
+body.mx-site .jd-sel:focus-visible, body.mx-site .jd-step button:focus-visible, body.mx-site .jd-pre button:focus-visible, body.mx-site .jd-chip:focus-visible { outline: 2px solid var(--jd); outline-offset: 2px; }
+body.mx-site .jd-items { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--mx-border); }
+body.mx-site .jd-items li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--mx-border); }
+body.mx-site .jd-items .nm { font-size: .9375rem; color: var(--mx-text); }
+body.mx-site .jd-items .pr { display: block; font: 0.75rem/1.3 var(--mx-font-mono); color: var(--mx-text-faint); margin-top: 2px; }
+body.mx-site .jd-step { display: inline-flex; align-items: stretch; border: 1px solid var(--mx-border-bright); flex: none; }
+body.mx-site .jd-step button { width: 40px; height: 40px; background: #141414; color: var(--mx-text); border: 0; font-size: 1.125rem; cursor: pointer; }
+body.mx-site .jd-step button:hover { background: var(--jd); color: #000; }
+body.mx-site .jd-step output { min-width: 40px; display: grid; place-items: center; font: 600 .9375rem var(--mx-font-mono); border-left: 1px solid var(--mx-border); border-right: 1px solid var(--mx-border); }
+body.mx-site .jd-rowv { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--mx-border); font-size: .9375rem; color: var(--mx-text-dim); }
+body.mx-site .jd-rowv b { font: 500 1rem var(--mx-font-mono); color: var(--mx-text); }
+body.mx-site .jd-rowv.tot { border-bottom: 0; padding-top: 16px; color: var(--mx-text); }
+body.mx-site .jd-rowv.tot b { font-size: 1.75rem; letter-spacing: -.02em; }
+body.mx-site .jd-status { display: block; margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--mx-border-bright); font-size: .875rem; line-height: 1.5; color: var(--mx-text-dim); }
+body.mx-site .jd-status[data-ok="true"] { border-color: #2F7A4A; color: #9FE0B5; background: rgba(47,122,74,.12); }
+body.mx-site .jd-status[data-ok="false"] { border-color: #8A6A10; color: #F2CF6B; background: rgba(255,194,14,.07); }
+body.mx-site .jd-pre { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--mx-border); align-items: center; }
+body.mx-site .jd-pre span { font: 0.6875rem/1 var(--mx-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mx-text-faint); margin-right: 6px; }
+body.mx-site .jd-pre button, body.mx-site .jd-chip { padding: 9px 14px; background: transparent; color: var(--mx-text-dim); border: 1px solid var(--mx-border-bright); font: 500 .8125rem var(--mx-font-mono); cursor: pointer; border-radius: 0; }
+body.mx-site .jd-pre button:hover, body.mx-site .jd-chip:hover { color: var(--mx-text); border-color: var(--mx-text-dim); }
+body.mx-site .jd-chip[aria-pressed="true"] { background: var(--jd); color: #000; border-color: var(--jd); }
+@media (max-width: 860px) { body.mx-site .jd-calc-grid { grid-template-columns: 1fr; } body.mx-site .jd-in { border-right: 0; border-bottom: 1px solid var(--mx-border); } }
+
+body.mx-site .jd-zones { margin-top: var(--space-8); }
+body.mx-site .jd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--space-6) 0; }
+body.mx-site .jd-gal { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+body.mx-site .jd-gal figure { margin: 0; border: 1px solid var(--mx-border); background: #0B0B0B; }
+body.mx-site .jd-gal figure[hidden] { display: none; }
+body.mx-site .jd-gal img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+body.mx-site .jd-gal figcaption { padding: 10px 12px; font: 0.6875rem/1.3 var(--mx-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mx-text-faint); }
+@media (max-width: 760px) { body.mx-site .jd-gal { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 420px) { body.mx-site .jd-gal { grid-template-columns: 1fr; } }
+
+body.mx-site .jd-shots { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 20px; align-items: start; margin-top: var(--space-8); }
+body.mx-site .jd-shots figure { margin: 0; }
+body.mx-site .jd-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--mx-border-bright); }
+body.mx-site .jd-shots figcaption { margin-top: 10px; font-size: .8125rem; color: var(--mx-text-faint); }
+body.mx-site .jd-shots .ph img { border-radius: 22px; border-width: 4px; }
+@media (max-width: 860px) { body.mx-site .jd-shots { grid-template-columns: 1fr; } body.mx-site .jd-shots .ph { max-width: 320px; } }
+body.mx-site .jd .cx-table { width: 100%; }
+body.mx-site .jd .jd-stage-pad { height: 36px; }
+body.mx-site .cx-table { display: table; }
+body.mx-site .jd-shots { grid-template-columns: minmax(0,1fr) 300px; }
+@media (max-width: 860px) { body.mx-site .jd-shots { grid-template-columns: 1fr; } }
+body.mx-site .cs-list { list-style: none; margin: var(--space-6) 0 0; padding: 0; max-width: 760px; }
+body.mx-site .cs-list li { padding: 14px 0 14px 28px; border-top: 1px solid var(--mx-border); color: var(--mx-text); position: relative; }
+body.mx-site .cs-list li:last-child { border-bottom: 1px solid var(--mx-border); }
+body.mx-site .cs-list li::before { content: ""; position: absolute; left: 0; top: 24px; width: 12px; height: 1px; background: var(--mx-text-dim); }

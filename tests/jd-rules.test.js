@@ -1,0 +1,17 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const R=require(require('path').join(__dirname,'..','assets','js','jd-rules.js'));
+const P=850;
+test('all nine provinces have a delivery rule',()=>{ assert.equal(Object.keys(R.PROVINCES).length,9); for(const c of Object.keys(R.PROVINCES)) assert.ok([200,450].includes(R.deliveryFee(c)),c); });
+test('Gauteng and Limpopo pay the lower fee',()=>{ assert.equal(R.deliveryFee('GP'),200); assert.equal(R.deliveryFee('LP'),200); });
+test('every other province pays the higher fee',()=>{ for(const c of ['EC','FS','KZN','MP','NC','NW','WC']) assert.equal(R.deliveryFee(c),450,c); });
+test('unknown or empty province is refused',()=>{ for(const c of ['','XX',undefined,null]) assert.equal(R.quote(c,[{price:P,qty:1}]).reason,'province'); });
+test('an empty basket is refused',()=>{ assert.equal(R.quote('GP',[]).reason,'empty'); assert.equal(R.quote('GP',[{price:P,qty:0}]).reason,'empty'); });
+test('Gauteng has no minimum order',()=>{ const q=R.quote('GP',[{price:P,qty:1}]); assert.equal(q.ok,true); assert.equal(q.total,1050); });
+test('Limpopo has no minimum order',()=>{ const q=R.quote('LP',[{price:P,qty:2}]); assert.equal(q.ok,true); assert.equal(q.total,1900); });
+test('outside the local zone, under the minimum is refused with the exact shortfall',()=>{ const q=R.quote('WC',[{price:P,qty:5}]); assert.equal(q.ok,false); assert.equal(q.reason,'minimum'); assert.equal(q.short,750); });
+test('outside the local zone, over the minimum is accepted',()=>{ const q=R.quote('WC',[{price:P,qty:6}]); assert.equal(q.ok,true); assert.equal(q.subtotal,5100); assert.equal(q.total,5550); });
+test('the minimum is inclusive at exactly R5 000',()=>{ const q=R.quote('KZN',[{price:1000,qty:5}]); assert.equal(q.ok,true); assert.equal(q.total,5450); });
+test('one rand under the minimum is refused',()=>{ const q=R.quote('KZN',[{price:4999,qty:1}]); assert.equal(q.ok,false); assert.equal(q.short,1); });
+test('negative, fractional and junk quantities are clamped, never subtract',()=>{ const q=R.quote('GP',[{price:P,qty:-3},{price:P,qty:2.9},{price:P,qty:'x'}]); assert.equal(q.subtotal,1700); });
+test('mixed lines add up',()=>{ const q=R.quote('MP',[{price:850,qty:3},{price:850,qty:4}]); assert.equal(q.subtotal,5950); assert.equal(q.total,6400); });
+test('the quote never mutates its input',()=>{ const it=[{price:P,qty:2}]; const s=JSON.stringify(it); R.quote('GP',it); assert.equal(JSON.stringify(it),s); });
