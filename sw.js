@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mapengo-static-v8';
+const CACHE_NAME = 'mapengo-static-v9';
 const OFFLINE_URL = 'offline.html';
 
 const CORE_ASSETS = [
@@ -47,12 +47,16 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  // Let the browser handle media and partial (Range) requests itself so video plays and seeks
+  if (event.request.headers.has('range') || event.request.destination === 'video' || event.request.destination === 'audio') return;
 
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        if (response && response.status === 200 && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
+        }
         return response;
       })
       .catch(() => caches.match(event.request).then(cached => {

@@ -269,3 +269,12 @@ body.mx-site .cx-nums b span, body.mx-site .cx-nums span { display: block; margi
 body.mx-site .jd .cx-nums b { font-size: 1.5rem; }
 @media (max-width: 760px) { body.mx-site .cx-nums.k3t { grid-template-columns: repeat(2, 1fr); } body.mx-site .cx-nums.k3t div { border-right: 1px solid var(--mx-border); border-bottom: 1px solid var(--mx-border); } body.mx-site .cx-nums.k3t div:nth-child(2n) { border-right: 0; } body.mx-site .cx-nums.k3t div:nth-last-child(-n+2) { border-bottom: 0; } }
 @media (max-width: 420px) { body.mx-site .jd .cx-nums b { font-size: 1.2rem; overflow-wrap: anywhere; } }
+/* Phones and small tablets: code, checks and tables wrap to fit instead of scrolling sideways */
+@media (max-width: 900px) {
+  body.mx-site pre.cx-code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow-x: visible; font-size: .75rem; line-height: 1.6; padding: 16px; }
+  body.mx-site pre.cx-code code { white-space: inherit; overflow-wrap: inherit; }
+  body.mx-site .cx-table-wrap { overflow-x: visible; }
+  body.mx-site .cx-table, body.mx-site .cx-table[style] { min-width: 0 !important; width: 100%; table-layout: auto; }
+  body.mx-site .cx-table th, body.mx-site .cx-table td { padding: 10px 10px; font-size: .76rem; overflow-wrap: break-word; word-break: normal; hyphens: manual; vertical-align: top; }
+  body.mx-site .cx-table th { font-size: .66rem; letter-spacing: .04em; }
+}
