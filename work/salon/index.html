@@ -2,63 +2,97 @@
 <html lang="en-ZA">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Velour Studio | Nails, hair and beauty</title>
-<meta name="description" content="Velour Studio: nails, hair, weaves, lashes and brows. See the work, choose your treatment and request your booking in a minute.">
-<meta name="theme-color" content="#14100E">
+<title>Velour Studio | Nails, hair, lashes and brows</title>
+<meta name="description" content="Velour Studio: a private beauty studio for nails, hair, weaves, lashes and brows. Choose your finish, see the menu and request your booking in a minute.">
+<meta name="theme-color" content="#0d0a09">
+<link rel="preload" href="fonts/cardo-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="salon.css">
 </head>
 <body>
-<header class="hd"><a class="brand" href="#top" aria-label="Velour Studio"><span class="brand-mark" aria-hidden="true"></span>Velour <em>Studio</em></a>
-<nav aria-label="Main"><a href="#menu">Treatments</a><a href="#work">The work</a><a href="#team">Artists</a><a href="#visit">Visit</a></nav>
-<a class="btn" href="#book">Book now</a></header>
+<div class="cursor" aria-hidden="true"></div>
+<header class="hd" id="hd"><a class="brand" href="#top" aria-label="Velour Studio, home"><span class="gem" aria-hidden="true"></span><span>VELOUR</span><i>studio</i></a>
+<nav aria-label="Main"><a href="#finishes">Finishes</a><a href="#menu">Treatments</a><a href="#ritual">The ritual</a><a href="#visit">Visit</a></nav>
+<a class="btn mag" href="#book"><span>Book now</span></a></header>
 
 <main id="top">
-<section class="hero">
-  <figure class="ph hero-ph" data-src="photos/hero.jpg" data-label="Hero photograph: a close, warm shot of finished nails"></figure>
-  <div class="hero-copy">
-    <p class="kicker">Johannesburg &middot; By appointment</p>
-    <h1>Beauty, <em>unhurried.</em></h1>
-    <p class="lead">Nails, hair, lashes and brows, in a calm private studio. Considered colour, a flawless finish, and time that is entirely yours.</p>
-    <div class="cta"><a class="btn btn-lg" href="#book">Reserve your time</a><a class="ghost" href="#menu">View treatments</a></div>
+<section class="hero" aria-label="Welcome">
+  <div class="hero-bg" id="heroBg"><canvas id="gl" aria-hidden="true"></canvas></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="kicker rv">Johannesburg &middot; By appointment only</p>
+    <h1 class="split"><span class="ln"><span>The art of</span></span><span class="ln"><span><em>being admired.</em></span></span></h1>
+    <p class="lead rv d2">A private studio for nails, hair, lashes and brows. Considered colour, a flawless finish, and time that is entirely yours.</p>
+    <div class="cta rv d3"><a class="btn btn-lg mag" href="#book"><span>Reserve your time</span></a><a class="ghost mag" href="#finishes"><span>Choose your finish</span></a></div>
   </div>
+  <a class="scroll" href="#finishes" aria-label="Scroll to finishes"><span></span></a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq"><span>Nails</span><i></i><span>Weaves</span><i></i><span>Silk press</span><i></i><span>Lashes</span><i></i><span>Brows</span><i></i><span>Pedicure</span><i></i><span>Braids</span><i></i><span>Nails</span><i></i><span>Weaves</span><i></i><span>Silk press</span><i></i><span>Lashes</span><i></i><span>Brows</span><i></i><span>Pedicure</span><i></i><span>Braids</span><i></i></div></div>
+
+<section class="fin" id="finishes" aria-labelledby="fin-h">
+  <div class="wrap">
+    <p class="kicker rv">The signature finishes</p>
+    <h2 id="fin-h" class="rv d1">Choose a finish. <em>Watch the room change.</em></h2>
+    <p class="lead rv d2">Four finishes our artists are known for. Tap one and the whole studio takes its colour.</p>
+  </div>
+  <div class="fins" id="fins" role="radiogroup" aria-label="Signature finish"></div>
+  <div class="wrap fin-out"><p class="fin-now" id="finNow" aria-live="polite"></p><a class="btn mag" href="#book"><span>Book this finish</span></a></div>
 </section>
 
 <section class="menu" id="menu" aria-labelledby="menu-h">
-  <p class="kicker">Treatments</p><h2 id="menu-h">Four ways to feel looked after</h2>
-  <div id="rows"></div>
-  <p class="note">Prices in rand, including VAT. Nail art and removals are quoted on the day.</p>
+  <div class="wrap">
+    <p class="kicker rv">Treatments</p>
+    <h2 id="menu-h" class="rv d1">Four ways to feel <em>looked after.</em></h2>
+    <div class="acc" id="acc"></div>
+    <p class="note">Prices in rand, including VAT. Nail art and removals are quoted on the day.</p>
+  </div>
 </section>
 
-<section class="work" id="work" aria-labelledby="work-h">
-  <p class="kicker">The work</p><h2 id="work-h">Recent sets</h2>
-  <div class="mosaic" id="mosaic"></div>
+<section class="ritual" id="ritual" aria-labelledby="rit-h">
+  <div class="wrap">
+    <p class="kicker rv">The ritual</p>
+    <h2 id="rit-h" class="rv d1">Unhurried, <em>from the first minute.</em></h2>
+    <ol class="steps">
+      <li class="rv"><b>01</b><h3>We listen</h3><p>A short consultation to understand the look, the length and the life it has to live.</p></li>
+      <li class="rv d1"><b>02</b><h3>We craft</h3><p>Preparation, shaping and colour, applied by hand with patience and the right products.</p></li>
+      <li class="rv d2"><b>03</b><h3>We finish</h3><p>A final check under proper light, aftercare advice, and your next visit booked before you leave.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="gal" id="work" aria-labelledby="work-h" hidden>
+  <div class="wrap"><p class="kicker rv">The work</p><h2 id="work-h" class="rv d1">Recent <em>sets.</em></h2><div class="mosaic" id="mosaic"></div></div>
 </section>
 
 <section class="book" id="book" aria-labelledby="book-h">
-  <div class="book-head"><p class="kicker">Reserve</p><h2 id="book-h">Choose your time</h2><p class="lead">Pick your treatments, your artist and a day. We will confirm on WhatsApp.</p></div>
-  <div class="book-grid">
-    <div class="panel"><h3>1. Treatments</h3><div id="pick"></div></div>
-    <div class="panel"><h3>2. Artist and day</h3>
-      <label class="lbl" for="who">Artist</label><select id="who"></select>
-      <label class="lbl" for="day">Day</label><input type="date" id="day">
-      <h3 class="sub">3. Time</h3><div id="times" class="times" role="group" aria-label="Available times"></div><p class="hint" id="hint"></p></div>
-    <aside class="panel sum" aria-live="polite"><h3>Your booking</h3><dl id="sum"></dl>
-      <button class="btn btn-lg wide" id="go" type="button" disabled>Request this booking</button>
-      <p class="fine">Nothing is charged online. A deposit secures your time once we confirm.</p></aside>
+  <div class="wrap">
+    <p class="kicker rv">Reserve</p><h2 id="book-h" class="rv d1">Choose your <em>time.</em></h2>
+    <p class="lead rv d2">Pick your treatments, your artist and a day. We confirm on WhatsApp.</p>
+    <div class="book-grid">
+      <div class="panel"><h3>1 &middot; Treatments</h3><div id="pick"></div></div>
+      <div class="panel"><h3>2 &middot; Artist and day</h3>
+        <label class="lbl" for="who">Artist</label><select id="who"></select>
+        <label class="lbl" for="day">Day</label><input type="date" id="day">
+        <h3 class="sub">3 &middot; Time</h3><div id="times" class="times" role="group" aria-label="Available times"></div><p class="hint" id="hint"></p></div>
+      <aside class="panel sum" aria-live="polite"><h3>Your booking</h3><dl id="sum"></dl>
+        <button class="btn btn-lg wide" id="go" type="button" disabled><span>Request this booking</span></button>
+        <p class="fine">Nothing is charged online. A deposit secures your time once we confirm.</p></aside>
+    </div>
+    <div class="done" id="done" hidden><h3>Almost done</h3><p>Send this message on WhatsApp and we will confirm your time.</p><pre id="msg"></pre><div class="cta"><a class="btn" id="wa" target="_blank" rel="noopener noreferrer"><span>Open WhatsApp</span></a><button class="ghost" id="copy" type="button"><span>Copy message</span></button></div></div>
   </div>
-  <div class="done" id="done" hidden><h3>Almost done</h3><p>Send this message on WhatsApp and we will confirm your time.</p><pre id="msg"></pre><div class="cta"><a class="btn" id="wa" target="_blank" rel="noopener noreferrer">Open WhatsApp</a><button class="ghost" id="copy" type="button">Copy message</button></div></div>
 </section>
 
 <section class="team" id="team" aria-labelledby="team-h">
-  <p class="kicker">Artists</p><h2 id="team-h">Your hands, in good hands</h2>
-  <div class="people" id="people"></div>
+  <div class="wrap"><p class="kicker rv">Artists</p><h2 id="team-h" class="rv d1">Your hands, <em>in good hands.</em></h2><div class="people" id="people"></div></div>
 </section>
 
 <section class="visit" id="visit" aria-labelledby="visit-h">
-  <div><p class="kicker">Visit</p><h2 id="visit-h">Come as you are</h2><p class="lead">Private, calm and unhurried. Tea, sparkling water and a quiet chair.</p></div>
-  <dl class="hours"><div><dt>Monday to Wednesday</dt><dd>09:00 to 18:00</dd></div><div><dt>Thursday and Friday</dt><dd>09:00 to 19:00</dd></div><div><dt>Saturday</dt><dd>08:00 to 15:00</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl>
+  <div class="wrap visit-in">
+    <div><p class="kicker rv">Visit</p><h2 id="visit-h" class="rv d1">Come <em>as you are.</em></h2><p class="lead rv d2">Private, calm and unhurried. Tea, sparkling water and a quiet chair.</p></div>
+    <dl class="hours rv d2"><div><dt>Monday to Wednesday</dt><dd>09:00 to 18:00</dd></div><div><dt>Thursday and Friday</dt><dd>09:00 to 19:00</dd></div><div><dt>Saturday</dt><dd>08:00 to 15:00</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl>
+  </div>
 </section>
 </main>
-<footer class="ft"><span class="brand"><span class="brand-mark" aria-hidden="true"></span>Velour <em>Studio</em></span><span>Placeholder brand, ready to carry your salon&rsquo;s name and your own photography. Built by Mapengo Innovations.</span></footer>
+<footer class="ft"><span class="brand"><span class="gem" aria-hidden="true"></span><span>VELOUR</span><i>studio</i></span><span>Placeholder brand, ready to carry your salon&rsquo;s name and photography. Built by Mapengo Innovations.</span></footer>
 <script src="booking-rules.js"></script><script src="salon.js"></script>
 </body></html>
