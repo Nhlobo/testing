@@ -1,0 +1,68 @@
+import json
+from pathlib import Path
+R=Path(__file__).resolve().parent.parent
+f=R/'work/data/products.json';D=json.loads(f.read_text())
+D['statuses']['concept']={"label":"Product concept","note":"The interface shown is an illustrative design with synthetic data. No live application is linked yet."}
+X={
+"ai-automation-platform":dict(accent="#7aa2ff",
+ users=["Finance and operations teams that process invoices, contracts and forms","Managers who approve work","Administrators who define workflows and access","Technology leads who connect other systems"],
+ features_d=[["Document intake","Accepts PDFs, scans and emails and sorts them by type."],["Information extraction","Reads the fields a process needs and flags low-confidence values for a person to check."],["Workflow builder","Defines steps, conditions and approvers without code."],["Defined AI agents","Agents are limited to named tasks, with their permissions and actions logged."],["Human approval","Nothing consequential happens until a person signs off."],["Activity and analytics","Shows volume, turnaround time and where work waits."]],
+ integrations=["Email and shared mailboxes","Accounting and ERP systems through APIs","Cloud storage","Messaging and notification services","Identity providers for single sign-on"],
+ security=["Role-based access to documents and workflows","Every extraction, edit and approval recorded in an audit trail","Sensitive fields masked for roles that do not need them","Clear separation between what an agent can read and what it can change"],
+ value=["Less retyping and fewer transcription errors","Faster turnaround on approvals","Visibility of where work is stuck","People stay in control of decisions"],
+ architecture=[["Interface","Web application with a review queue and workflow designer"],["Processing","Queue-based services for extraction and workflow steps"],["Data","Relational database for records and audit trail; object storage for documents"],["AI layer","Model access behind a service boundary so providers can be replaced"]]),
+"erp-operations-platform":dict(accent="#e0a84a",
+ users=["Business owners and general managers","Procurement and finance staff","Department heads who raise and approve requests","Warehouse and HR administrators"],
+ features_d=[["Procurement","Requisitions, quotes, purchase orders and goods received."],["Supplier management","Supplier records, documents and performance history."],["Inventory","Stock levels, locations and reorder points."],["Financial operations","Budgets, invoices and payment approvals."],["Employee management","Staff records, leave and departmental structure."],["Approval workflows","Rules that route each request by value and department."]],
+ integrations=["Accounting packages","Banking and payment providers","Payroll services","E-commerce and point-of-sale systems","Document signing"],
+ security=["Role-based access control by department and module","Approval limits enforced by the system","Change history on financial and stock records","Separation of duties between request, approval and payment"],
+ value=["One set of records across departments","Approvals that follow written rules","Fewer stock-outs and duplicate orders","Management reporting without manual consolidation"],
+ architecture=[["Interface","Modular web application with a shared navigation and permission model"],["Services","Domain modules for procurement, inventory, finance and HR sharing one data model"],["Data","Relational database with enforced constraints"],["Reporting","Read-optimised views for dashboards and exports"]]),
+"security-digital-trust-platform":dict(accent="#e5645a",
+ users=["Security and IT administrators","Compliance officers","Department managers reviewing access","Auditors needing a trustworthy record"],
+ features_d=[["Identity management","Central user records, onboarding and offboarding."],["Roles and permissions","Defines who can do what, and shows who has what."],["Authentication workflows","Multi-factor sign-in and recovery flows."],["Event monitoring","Collects sign-in and change events in one timeline."],["Audit trails","Tamper-evident record of who changed what and when."],["Alerts and reporting","Flags unusual activity and produces access reviews."]],
+ integrations=["Identity providers and single sign-on","Email and messaging for alerts","Log sources from business applications","Ticketing systems"],
+ security=["Least-privilege roles for the platform itself","Audit entries that cannot be edited by their subjects","Secrets kept out of source code and logs","This is a software design. It is not a certified security product and does not replace professional security services"],
+ value=["Answers to who had access and what changed","Faster access reviews","Earlier sight of unusual sign-ins","A clear record for audits"],
+ architecture=[["Interface","Administrative console with timeline, role matrix and alert views"],["Event pipeline","Ingestion service with validation and append-only storage"],["Rules","Configurable detection rules with explanations for each alert"],["Data","Relational store for identities and roles; append-only event store"]]),
+"business-intelligence-platform":dict(accent="#5ad0b4",
+ users=["Executives and managers","Finance and operations analysts","Sales and marketing leads","Anyone receiving scheduled reports"],
+ features_d=[["Data import","Files and connected sources, with validation and cleaning."],["Interactive dashboards","Filter by period, region or product and drill into detail."],["Trend analysis","Compare periods and spot seasonality."],["Forecasting","Projections with the method and a range, not a single number."],["Operational insights","Highlights changes worth a manager's attention."],["Automated reports","Scheduled summaries sent as PDF or link."]],
+ integrations=["Spreadsheets and CSV exports","Accounting and sales systems","Databases through read-only connections","Email for report delivery"],
+ security=["Row-level access by role and region","Read-only connections to source systems","Export controls and logging","Clear lineage from a number back to its source"],
+ value=["Decisions made on current data","Less time assembling monthly reports","One agreed definition of each measure","Earlier warning of trends"],
+ architecture=[["Interface","Dashboard application with reusable chart components"],["Pipeline","Scheduled imports, validation and transformation"],["Warehouse","Analytical store separate from source systems"],["Forecasting","Documented statistical methods with stated assumptions"]]),
+"industrial-supply-chain-platform":dict(accent="#f08a3c",
+ users=["Maintenance planners and engineers","Procurement and stores staff","Fleet and logistics controllers","Site and operations managers"],
+ features_d=[["Asset register","Equipment records, location, history and documents."],["Maintenance scheduling","Planned and breakdown work orders with parts and labour."],["Inventory and warehouse","Stock, bins, receipts and issues."],["Supplier and procurement","Requests, orders and supplier performance."],["Fleet and logistics","Vehicles, trips, service dates and drivers."],["Operational reporting","Downtime, backlog and stock cover by site."]],
+ integrations=["Telematics and GPS providers","Equipment sensors and SCADA data feeds","Accounting and ERP systems","Barcode and RFID scanners","Mobile devices for field staff"],
+ security=["Site-based access so users see their own operations","Approval limits on purchases","Offline-tolerant mobile capture with conflict handling","Full history on safety-relevant maintenance records"],
+ value=["Fewer unplanned stoppages through scheduled work","Stock where it is needed","One view across sites","Records that stand up in an audit"],
+ architecture=[["Interface","Web application for planners and a mobile view for field staff"],["Services","Asset, work-order, stock and fleet modules"],["Integration","Adapters for sensor and telematics feeds"],["Data","Relational database with time-series storage for readings"]]),
+"fintech-payment-platform":dict(accent="#6fcf8a",
+ users=["Finance teams issuing and tracking invoices","Merchants and branch managers","Reconciliation and risk analysts","Administrators setting limits and rules"],
+ features_d=[["Transaction management","Searchable ledger of payments, refunds and status."],["Invoicing","Create, send and track invoices."],["Payment integration","Connects to authorised payment providers."],["Reconciliation","Matches payments to invoices and highlights exceptions."],["Risk indicators","Flags unusual patterns for human review."],["Administrative controls","Limits, approvals and merchant settings."]],
+ integrations=["Authorised payment gateways, in test mode first","Banks and statement feeds","Accounting packages","Email and SMS notifications"],
+ security=["Card data handled only by the payment provider, never stored by the platform","Approval and limit controls on payouts","Full audit trail of financial actions","Mapengo Innovations is not a licensed financial institution or payment provider. Live payments require an authorised provider and approval"],
+ value=["Less manual matching of payments","Faster follow-up on unpaid invoices","Exceptions visible the same day","Clear financial reporting"],
+ architecture=[["Interface","Finance console and merchant portal"],["Payments","Provider adapters behind one internal interface"],["Ledger","Double-entry style records with immutable postings"],["Reconciliation","Rule-based matching with manual review queue"]]),
+"healthcare-administration-platform":dict(accent="#5bc0de",
+ users=["Reception and administrative staff","Practice managers","Clinicians viewing the schedule and notes they are permitted to see","Billing and records administrators"],
+ features_d=[["Patient administration","Registration, contact details and consent records."],["Appointment scheduling","Calendars by clinician and room with reminders."],["Workflows","Intake, referral and follow-up steps."],["Documentation","Structured forms and notes with versioning."],["Staff management","Rosters, roles and permissions."],["Reporting","Bookings, no-shows and workload."]],
+ integrations=["SMS and email reminders","Laboratory and imaging systems","Medical aid and billing services","Calendar systems"],
+ security=["Strict role-based access to patient information","All access to a record is logged","Data minimisation and consent capture, designed with POPIA in mind","Demonstrations use synthetic data only. No real patient records are used or shown"],
+ value=["Less time spent on scheduling and paperwork","Fewer missed appointments through reminders","Staff see only what their role needs","Records with a clear history"],
+ architecture=[["Interface","Web application with schedule, patient and admin views"],["Services","Scheduling, records and notification services"],["Data","Encrypted relational database with field-level protection for sensitive data"],["Access","Role and purpose-based permission model with access logging"]]),
+"agriculture-energy-infrastructure-platform":dict(accent="#a3d65c",
+ users=["Farm and estate managers","Facilities and energy managers","Maintenance teams","Operations managers across several sites"],
+ features_d=[["Site monitoring","Readings from fields, tanks, pumps and meters on one map."],["Production tracking","Planting, harvest and output records."],["Equipment monitoring","Status, runtime and fault history."],["Energy analytics","Usage by site and time, with spikes highlighted."],["Maintenance","Tasks triggered by readings or schedules."],["Alerts","Threshold and trend notifications to the right person."]],
+ integrations=["Sensors and data loggers","Solar and energy meters","Weather data services","SMS and messaging for alerts","Mapping services"],
+ security=["Device authentication for incoming readings","Site-level permissions","Alert escalation rules","Audit trail on configuration changes"],
+ value=["Faults found sooner","Water and energy use made visible","Maintenance planned from data","Reports for owners and funders"],
+ architecture=[["Interface","Web dashboard with map, trends and alerts"],["Ingestion","Message-based intake for device readings"],["Data","Time-series database plus relational records"],["Rules","Threshold and trend rules with per-site settings"]]),
+}
+for p in D['products']:
+    p.update(X[p['slug']]);p['status']='concept';p['screenshots']=[];p['stack']=None;p['caseStudy']=None
+    p['links']={k:None for k in ['github','live','demo','video','docs']}
+f.write_text(json.dumps(D,indent=1,ensure_ascii=False))
+print('ok')
