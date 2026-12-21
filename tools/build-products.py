@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Generate work/products/*.html and the pipeline section of work/index.html from work/data/products.json.
 Run from the repo root: python3 tools/build-products.py"""
-import json, re, html
+import json, re, html, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mockups as MK
 R = Path(__file__).resolve().parent.parent
 D = json.loads((R/'work/data/products.json').read_text())
 ST = D['statuses']; P = D['products']
@@ -15,7 +17,7 @@ TAIL = '''  <footer id="site-footer"></footer>
 </html>
 '''
 LINKS = [('github','Source repository'),('live','Launch live demo'),('demo','Open demo environment'),('video','Watch demo video'),('docs','Read documentation')]
-STAGES = ['planned','in-development','prototype','demo','live']
+
 
 def head(p):
     h = HEAD
@@ -36,78 +38,116 @@ def badge(s): return '<span class="wk-st wk-st-%s">%s</span>' % (s, e(ST[s]['lab
 def detail(p, i):
     prev, nxt = P[i-1], P[(i+1) % len(P)]
     lis = lambda a: ''.join('<li>%s</li>' % e(x) for x in a)
+    feats = ''.join('<article><h3>%s</h3><p>%s</p></article>' % (e(t), e(d)) for t, d in p['features_d'])
+    arch = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(t), e(d)) for t, d in p['architecture'])
     steps = ''.join('<li><span class="wk-step-n">%d</span><span>%s</span></li>' % (n+1, e(x)) for n, x in enumerate(p['how']))
-    cur = STAGES.index(p['status'])
-    track = ''.join('<li class="%s"><b>%s</b><span>%s</span></li>' % ('is-now' if n == cur else ('is-done' if n < cur else ''), e(ST[s]['label']), 'Current stage' if n == cur else ('Complete' if n < cur else 'Not reached')) for n, s in enumerate(STAGES))
-    avail = [(k, l) for k, l in LINKS if p['links'].get(k)]
-    if avail:
-        btns = ''.join('<a class="btn btn-outline-accent" href="%s" rel="noopener">%s</a>' % (e(p['links'][k]), l) for k, l in avail)
-        linkblock = '<div class="svc-hero-actions">%s</div>' % btns
-    else:
-        linkblock = '<p class="wk-none">No repository, demo or documentation is available yet. Links appear here only when a real, verified destination exists.</p>'
     tags = ''.join('<span>%s</span>' % e(t) for t in p['tags'])
-    body = '''<main id="main-content" class="jd">
+    if p.get('screenshots'):
+        vis = '<div class="wk-shots">%s</div>' % ''.join('<figure><img src="../../%s" alt="%s" loading="lazy"></figure>' % (e(x['src']), e(x['alt'])) for x in p['screenshots'])
+        vcap = 'Screenshots of the application.'
+    else:
+        vis = MK.M[p['slug']]()
+        vcap = 'Illustrative interface mockup with synthetic data. It shows the intended design, not a running application.'
+    stack = p.get('stack')
+    stackblock = ('<h3 class="wk-sub">Technology stack</h3><p class="wk-tags">%s</p>' % ''.join('<span>%s</span>' % e(t) for t in stack)) if stack else ''
+    avail = [(k, l) for k, l in LINKS if p['links'].get(k)]
+    if p.get('caseStudy'): avail.append(('caseStudy', 'Read the case study'))
+    src = dict(p['links']); src['caseStudy'] = p.get('caseStudy')
+    if avail:
+        linkblock = '<div class="svc-hero-actions">%s</div>' % ''.join('<a class="btn btn-outline-accent btn-lg" href="%s" rel="noopener">%s</a>' % (e(src[k]), l) for k, l in avail)
+    else:
+        linkblock = '<p class="wk-none">There is no live application, repository or documentation to link yet. This section lists them as soon as a verified destination exists.</p>'
+    ref = e(p['title']).replace(' ', '%20').replace('&amp;', '%26')
+    return '''<main id="main-content" class="jd" style="--pa:%(accent)s">
     <section class="svc-hero" aria-label="Product hero">
       <div class="container">
-        <a class="cs-back" href="../index.html#pipeline">&larr; All work</a>
+        <a class="cs-back" href="../index.html#solutions">&larr; All work</a>
         <p class="mx-eyebrow"><span class="mx-eyebrow-i">01</span>%(cat)s &middot; %(typ)s</p>
         <h1>%(title)s</h1>
         <p class="svc-lead">%(short)s</p>
         <p class="wk-status-line">%(badge)s <span>%(note)s</span></p>
         <div class="svc-hero-actions">
-          <a class="btn btn-primary btn-lg" href="../../contact/?ref=%(ref)s">Discuss a similar system <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-outline-accent btn-lg" href="#status-h">See project status <span aria-hidden="true">&darr;</span></a>
+          <a class="btn btn-primary btn-lg" href="../../contact/?ref=%(ref)s">Discuss a similar solution <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-outline-accent btn-lg" href="#interface-h">See the interface <span aria-hidden="true">&darr;</span></a>
         </div>
         <dl class="svc-facts">
           <div><dt>Type</dt><dd>%(typ)s</dd></div>
-          <div><dt>Status</dt><dd>%(label)s</dd></div>
-          <div><dt>Client</dt><dd>None. Built by Mapengo</dd></div>
-          <div><dt>Demo</dt><dd>%(demo)s</dd></div>
+          <div><dt>Built for</dt><dd>%(user0)s</dd></div>
+          <div><dt>Live application</dt><dd>%(demo)s</dd></div>
+          <div><dt>Enquiries</dt><dd>Open</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="cx-section" aria-labelledby="prob-h">
+    <section class="cx-section" aria-labelledby="interface-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>The problem</p>
-        <h2 id="prob-h">What this addresses</h2>
-        <p class="cx-lead">%(problem)s</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>Product interface</p>
+        <h2 id="interface-h">What it looks like</h2>
+        <figure class="wk-mock">%(vis)s<figcaption>%(vcap)s</figcaption></figure>
       </div>
     </section>
 
-    <section class="cx-section alt" aria-labelledby="sol-h">
-      <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>The proposed solution</p>
-        <h2 id="sol-h">What we intend to build</h2>
-        <p class="cx-lead">%(solution)s</p>
-        <ul class="px-points">%(features)s</ul>
+    <section class="cx-section alt" aria-labelledby="prob-h">
+      <div class="container wk-two">
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>The problem</p><h2 id="prob-h">What it addresses</h2><p class="cx-lead">%(problem)s</p></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>The solution</p><h2>How we approach it</h2><p class="cx-lead">%(solution)s</p></div>
       </div>
     </section>
 
-    <section class="cx-section" aria-labelledby="how-h">
-      <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>How it will work</p>
-        <h2 id="how-h">The intended flow</h2>
-        <ol class="wk-steps">%(steps)s</ol>
-        <p class="wk-tags">%(tags)s</p>
+    <section class="cx-section" aria-labelledby="users-h">
+      <div class="container wk-two">
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>Intended users</p><h2 id="users-h">Who uses it</h2><ul class="px-points">%(users)s</ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>How it works</p><h2>The core flow</h2><ol class="wk-steps">%(steps)s</ol></div>
       </div>
     </section>
 
-    <section class="cx-section alt" aria-labelledby="status-h">
+    <section class="cx-section alt" aria-labelledby="feat-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>Project status</p>
-        <h2 id="status-h">Where this stands today</h2>
-        <ol class="wk-track">%(track)s</ol>
-        <p class="cx-lead">%(note)s</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>Core functionality</p>
+        <h2 id="feat-h">What it does</h2>
+        <div class="wk-feats">%(feats)s</div>
+      </div>
+    </section>
+
+    <section class="cx-section" aria-labelledby="arch-h">
+      <div class="container wk-two">
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Architecture direction</p><h2 id="arch-h">How it is put together</h2><dl class="wk-arch">%(arch)s</dl>%(stackblock)s</div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">09</span>Potential integrations</p><h2>What it connects to</h2><ul class="px-points">%(integ)s</ul></div>
+      </div>
+    </section>
+
+    <section class="cx-section alt" aria-labelledby="sec-h">
+      <div class="container wk-two">
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Security considerations</p><h2 id="sec-h">Protecting the data</h2><ul class="px-points">%(sec)s</ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">11</span>Business value</p><h2>Why it matters</h2><ul class="px-points">%(value)s</ul>
+        <p class="wk-tags">%(tags)s</p></div>
+      </div>
+    </section>
+
+    <section class="cx-section" aria-labelledby="limits-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">12</span>Scope and limits</p>
+        <h2 id="limits-h">What to know</h2>
         <ul class="px-points">%(cons)s</ul>
       </div>
     </section>
 
-    <section class="cx-section" aria-labelledby="links-h">
+    <section class="cx-section alt" aria-labelledby="links-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Demonstration and source</p>
-        <h2 id="links-h">Try it or read the code</h2>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>Application and source</p>
+        <h2 id="links-h">Demonstration, code and documentation</h2>
         %(links)s
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-h">
+      <div class="container" style="text-align:center;">
+        <h2 id="cta-h">Need something like this?</h2>
+        <p class="lead" style="max-width:56ch;margin-inline:auto;">Tell us how your organisation works today. We will respond with a scoped proposal.</p>
+        <div class="svc-hero-actions" style="justify-content:center;margin-top:var(--space-8);">
+          <a class="btn btn-primary btn-lg" href="../../contact/?ref=%(ref)s">Discuss a similar solution <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-outline-accent btn-lg" href="../index.html#solutions">More solutions <span aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
     </section>
 
@@ -120,12 +160,11 @@ def detail(p, i):
       </div>
     </section>
   </main>
-''' % dict(cat=e(p['category']), typ=e(p['type']), title=e(p['title']), short=e(p['short']), badge=badge(p['status']), note=e(ST[p['status']]['note']),
-           ref=e(p['title']).replace(' ', '%20').replace('&amp;', '%26'), label=e(ST[p['status']]['label']),
-           demo='Available' if p['links'].get('live') or p['links'].get('demo') else 'Not available yet', problem=e(p['problem']), solution=e(p['solution']),
-           features=lis(p['features']), steps=steps, tags=tags, track=track, cons=lis(p['constraints']), links=linkblock,
+''' % dict(accent=p['accent'], cat=e(p['category']), typ=e(p['type']), title=e(p['title']), short=e(p['short']), badge=badge(p['status']), note=e(ST[p['status']]['note']),
+           ref=ref, user0=e(p['users'][0].split(' that ')[0].split(' who ')[0]), demo='Available' if (p['links'].get('live') or p['links'].get('demo')) else 'Not linked yet',
+           vis=vis, vcap=vcap, problem=e(p['problem']), solution=e(p['solution']), users=lis(p['users']), steps=steps, feats=feats, arch=arch, stackblock=stackblock,
+           integ=lis(p['integrations']), sec=lis(p['security']), value=lis(p['value']), tags=tags, cons=lis(p['constraints']), links=linkblock,
            ps=prev['slug'], pt=e(prev['title']), ns=nxt['slug'], nt=e(nxt['title']))
-    return body
 
 def page(p, i):
     h = head(p)
@@ -138,25 +177,24 @@ def page(p, i):
     return h + full + '\n' + TAIL
 
 def card(p):
-    return ('<a class="wk-card wk-pipe-card" href="products/%s.html" data-status="%s">'
-            '<div class="wk-pipe-vis" aria-hidden="true"><span>%s</span></div>'
+    return ('<a class="wk-card wk-pipe-card" href="products/%s.html" data-status="%s" style="--pa:%s">'
+            '<div class="wk-pipe-vis" aria-hidden="true"><div class="wk-mini">%s</div></div>'
             '<div class="wk-card-body"><p class="wk-card-meta">%s<span>%s</span></p><h3>%s</h3><p>%s</p>'
-            '<p class="wk-tags">%s</p><span class="wk-card-more">View the plan <span aria-hidden="true">&rarr;</span></span></div></a>') % (
-        p['slug'], p['status'], p['id'], badge(p['status']), e(p['type']), e(p['title']), e(p['short']), ''.join('<span>%s</span>' % e(t) for t in p['tags']))
+            '<p class="wk-tags">%s</p><span class="wk-card-more">Explore the solution <span aria-hidden="true">&rarr;</span></span></div></a>') % (
+        p['slug'], p['status'], p['accent'], MK.M[p['slug']](), badge(p['status']), e(p['type']), e(p['title']), e(p['short']), ''.join('<span>%s</span>' % e(t) for t in p['tags']))
 
 def section():
-    n = len(P)
     return '''<!-- products:start (generated by tools/build-products.py) -->
-    <section class="wk-pipe-sec" id="pipeline" aria-labelledby="pipe-h">
+    <section class="wk-pipe-sec" id="solutions" data-group="solutions" aria-labelledby="pipe-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>Company products</p>
-        <h2 id="pipe-h">What we are building next</h2>
-        <p class="cx-lead">%d original platforms we are developing ourselves to show what our team can engineer. They are not client projects and none is live yet. Each page states its real status, and demo links appear only once a working, tested application exists.</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>Company solutions</p>
+        <h2 id="pipe-h">Software we engineer, end to end</h2>
+        <p class="cx-lead">Eight product showcases covering AI, operations, security, analytics, industry, finance, healthcare and agriculture. Each page sets out the problem, the interface, the functionality, the architecture direction and the security approach. Interfaces are illustrative designs with synthetic data. None is presented as a live or client-deployed system.</p>
         <div class="wk-grid wk-pipe-grid">%s</div>
-        <p class="wk-pipe-note">Statuses used: Planned, In development, Prototype, Demonstration available, Live demonstration. A project only moves up when the work exists.</p>
+        <p class="wk-pipe-note">Own a similar problem? <a href="../contact/">Tell us about it</a>.</p>
       </div>
     </section>
-    <!-- products:end -->''' % (n, ''.join(card(p) for p in P))
+    <!-- products:end -->''' % ''.join(card(p) for p in P)
 
 for i, p in enumerate(P):
     (R/'work/products'/('%s.html' % p['slug'])).write_text(page(p, i))
@@ -167,7 +205,7 @@ else:
     k = idx.index('<section class="wk-ind-sec"')
     idx = idx[:k] + section() + '\n\n    ' + idx[k:]
 ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"Work | Mapengo Innovations","url":"https://www.mapengoinnovations.co.za/work/",
-      "mainEntity":{"@type":"ItemList","name":"Company products (planned)","itemListElement":[{"@type":"ListItem","position":n+1,"url":"https://www.mapengoinnovations.co.za/work/products/%s.html"%p['slug'],"name":p['title']} for n,p in enumerate(P)]}}
+      "mainEntity":{"@type":"ItemList","name":"Company solutions","itemListElement":[{"@type":"ListItem","position":n+1,"url":"https://www.mapengoinnovations.co.za/work/products/%s.html"%p['slug'],"name":p['title']} for n,p in enumerate(P)]}}
 block = '<!-- ld:start --><script type="application/ld+json">%s</script><!-- ld:end -->' % json.dumps(ld)
 if '<!-- ld:start' in idx: idx = re.sub(r'<!-- ld:start.*?<!-- ld:end -->', lambda m: block, idx, flags=re.S)
 else: idx = idx.replace('</head>', '  ' + block + '\n</head>', 1)

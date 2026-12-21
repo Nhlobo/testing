@@ -1,67 +1,959 @@
 {
  "statuses": {
-  "planned": {"label": "Planned", "note": "Scoped but not started. No demo exists yet."},
-  "in-development": {"label": "In development", "note": "Being built. Not yet available to try."},
-  "prototype": {"label": "Prototype", "note": "A working prototype exists. It is not production software."},
-  "demo": {"label": "Demonstration available", "note": "A demonstration environment exists with synthetic data."},
-  "live": {"label": "Live demonstration", "note": "Deployed and verified."}
+  "planned": {
+   "label": "Planned",
+   "note": "Scoped but not started. No demo exists yet."
+  },
+  "in-development": {
+   "label": "In development",
+   "note": "Being built. Not yet available to try."
+  },
+  "prototype": {
+   "label": "Prototype",
+   "note": "A working prototype exists. It is not production software."
+  },
+  "demo": {
+   "label": "Demonstration available",
+   "note": "A demonstration environment exists with synthetic data."
+  },
+  "live": {
+   "label": "Live demonstration",
+   "note": "Deployed and verified."
+  },
+  "concept": {
+   "label": "Product concept",
+   "note": "The interface shown is an illustrative design with synthetic data. No live application is linked yet."
+  }
  },
  "products": [
-  {"id":"P1","slug":"ai-automation-platform","title":"Enterprise AI & Intelligent Automation Platform","short":"Practical AI for business operations: documents read, workflows routed and decisions approved by people.","category":"Company product","type":"Technology demonstration","status":"planned","featured":true,"tags":["AI","Automation","Workflow"],
-   "problem":"Many organisations still move documents, approvals and updates by hand. Teams retype invoices, chase sign-offs by email and cannot see where work is stuck. A chatbot does not fix that.",
-   "solution":"A platform where AI reads incoming documents, extracts the fields that matter, and starts a defined workflow. People approve what needs approval, and every step is recorded.",
-   "features":["Document intake and information extraction","Workflows with approval steps and human oversight","AI agents limited to clearly defined tasks","Automated notifications","Connections to external business applications","Activity tracking, reporting and analytics","Administration and access management"],
-   "how":["A document or request arrives","The system extracts and checks the information","A workflow routes it to the right person","A person approves, rejects or corrects it","The outcome is recorded and the next system is notified"],
-   "constraints":["Demonstration data will be synthetic.","AI output will be shown with a person able to review it before it takes effect."],
-   "links":{"github":null,"live":null,"demo":null,"video":null,"docs":null}},
-  {"id":"P2","slug":"erp-operations-platform","title":"ERP & Business Operations Platform","short":"One integrated system for procurement, inventory, people, finance and approvals.","category":"Company product","type":"Technology demonstration","status":"planned","featured":true,"tags":["ERP","Operations","Role-based access"],
-   "problem":"Growing businesses often run procurement in one spreadsheet, stock in another and approvals over WhatsApp. Nobody has one reliable view of what is happening.",
-   "solution":"An integrated platform where departments work from the same records, approvals follow defined rules and management sees operations in one place.",
-   "features":["Business administration","Procurement and supplier management","Inventory","Financial operations","Employee management","Departmental workflows and approvals","Role-based access control","Operational reporting and management dashboards"],
-   "how":["A department raises a request","The workflow applies the approval rules","Procurement, stock and finance records update together","Managers see the result on their dashboard"],
-   "constraints":["Demonstration data will be synthetic.","It will be a demonstration of an integrated design, not a finished replacement for an accounting package."],
-   "links":{"github":null,"live":null,"demo":null,"video":null,"docs":null}},
-  {"id":"P3","slug":"security-digital-trust-platform","title":"Cybersecurity & Digital Trust Platform","short":"Identity, permissions, audit trails and security events in one administrative view.","category":"Company product","type":"Technology demonstration","status":"planned","featured":false,"tags":["Security","Identity","Audit"],
-   "problem":"Organisations struggle to answer basic questions: who has access to what, who changed this record, and was that sign-in normal?",
-   "solution":"A security management demonstration that brings identity, permissions, event monitoring and audit trails together, with alerts for unusual activity.",
-   "features":["User identity management","Role-based permissions and access management","Authentication workflows","Security event monitoring","Audit trails","Suspicious activity alerts","Security reporting","Administrative security controls"],
-   "how":["A user signs in through a defined authentication flow","Events are recorded in the audit trail","Rules flag unusual activity","An administrator reviews and acts"],
-   "constraints":["This is a software demonstration. It is not a certified security product and does not replace professional security services.","No security claim will be made without independent verification."],
-   "links":{"github":null,"live":null,"demo":null,"video":null,"docs":null}},
-  {"id":"P4","slug":"business-intelligence-platform","title":"Business Intelligence & Predictive Analytics Platform","short":"Turn imported business data into dashboards, trends and forecasts managers can act on.","category":"Company product","type":"Technology demonstration","status":"planned","featured":false,"tags":["Analytics","Forecasting","Reporting"],
-   "problem":"The data exists, but it sits in exports and spreadsheets. Managers get a report weeks late and cannot see trends while they can still act.",
-   "solution":"A platform that imports business data, presents it in interactive dashboards, shows trends and produces forecasts, with reports that run automatically.",
-   "features":["Interactive dashboards","Data visualisation","Data imports","Business performance reporting","Trend analysis and forecasting","Operational insights","Automated and management reports"],
-   "how":["Data is imported from files or connected systems","It is cleaned and checked","Dashboards and trend views update","Scheduled reports go to the right managers"],
-   "constraints":["Demonstration data will be synthetic.","Forecasts will state the method used and their limits."],
-   "links":{"github":null,"live":null,"demo":null,"video":null,"docs":null}},
-  {"id":"P5","slug":"industrial-supply-chain-platform","title":"Industrial, Mining & Supply Chain Management Platform","short":"Assets, stock, suppliers, fleet and maintenance for complex operational environments.","category":"Company product","type":"Technology demonstration","status":"planned","featured":false,"tags":["Logistics","Assets","Maintenance"],
-   "problem":"Mines, factories and logistics firms depend on equipment, stock and suppliers that are spread across sites. Breakdowns and stock-outs are expensive, and paper records hide them.",
-   "solution":"An operations platform that tracks assets and inventory, schedules maintenance, manages suppliers and procurement, and reports on performance.",
-   "features":["Equipment and asset management","Inventory and warehouse operations","Supplier management and procurement","Fleet and logistics management","Maintenance scheduling","Operational monitoring","Performance reporting and workflow automation"],
-   "how":["Assets and stock are registered","Maintenance and replenishment are scheduled","Work orders and purchase requests move through approval","Performance reports show what needs attention"],
-   "constraints":["Demonstration data will be synthetic.","It will show how we approach complex operations, not a deployment at a named mine or factory."],
-   "links":{"github":null,"live":null,"demo":null,"video":null,"docs":null}},
-  {"id":"P6","slug":"fintech-payment-platform","title":"Financial Technology & Payment Management Platform","short":"Transactions, invoices, reconciliation and merchant management, built on test environments.","category":"Company product","type":"Technology demonstration","status":"planned","featured":false,"tags":["Fintech","Payments","Reconciliation"],
-   "problem":"Businesses lose time matching payments to invoices and spotting problem transactions by hand.",
-   "solution":"A payment management demonstration covering transactions, invoices, merchants, reconciliation and risk indicators, with administrative controls.",
-   "features":["Transaction management","Payment integration through authorised providers","Merchant management","Invoice management and payment tracking","Transaction reconciliation","Financial reporting","Fraud-risk indicators","Administrative controls"],
-   "how":["An invoice is issued","A payment is made through a test payment provider","The transaction is matched to the invoice","Exceptions are flagged for review"],
-   "constraints":["Mapengo Innovations is not a licensed financial institution, payment provider or regulated financial services operator.","Payments will run only in provider test environments until properly approved for live use."],
-   "links":{"github":null,"live":null,"demo":null,"video":null,"docs":null}},
-  {"id":"P7","slug":"healthcare-administration-platform","title":"Healthcare & Medical Technology Platform","short":"Patient administration, appointments and clinic workflows, shown with synthetic data only.","category":"Company product","type":"Technology demonstration","status":"planned","featured":false,"tags":["Healthcare","Scheduling","Access control"],
-   "problem":"Clinics and medical practices spend large amounts of staff time on scheduling, paperwork and follow-up, while the information involved is highly sensitive.",
-   "solution":"A healthcare administration demonstration covering patient administration, appointments, documentation and staff workflows behind strict access controls.",
-   "features":["Patient administration","Appointment scheduling","Medical administration workflows","Healthcare documentation","Staff management","Secure access controls","Notifications","Administrative dashboards and reporting"],
-   "how":["A patient is registered","An appointment is scheduled and confirmed by notification","Staff complete the documentation they are permitted to see","Administrators review reporting"],
-   "constraints":["Synthetic demonstration data only. No real patient records will be used or shown.","It is an administration demonstration, not clinical decision software."],
-   "links":{"github":null,"live":null,"demo":null,"video":null,"docs":null}},
-  {"id":"P8","slug":"agriculture-energy-infrastructure-platform","title":"Smart Agriculture, Energy & Infrastructure Platform","short":"Monitoring, production tracking and maintenance for farms, energy and infrastructure.","category":"Company product","type":"Technology demonstration","status":"planned","featured":false,"tags":["IoT data","Monitoring","Energy"],
-   "problem":"Farms, utilities and infrastructure owners need to know about equipment faults, resource use and production early, often across distant sites.",
-   "solution":"A monitoring and management demonstration that tracks resources, production and equipment, analyses energy use, and alerts people when something needs attention.",
-   "features":["Agricultural monitoring","Resource management and production tracking","Equipment monitoring","Energy usage analytics","Infrastructure maintenance","Alerts and notifications","Operational reporting and data visualisation"],
-   "how":["Readings arrive from sites and equipment","Thresholds and trends are checked","Alerts go to the responsible person","Maintenance and reports follow"],
-   "constraints":["Demonstration data will be simulated.","It shows our approach to operational data beyond office software, not live farm or utility deployments."],
-   "links":{"github":null,"live":null,"demo":null,"video":null,"docs":null}}
+  {
+   "id": "P1",
+   "slug": "ai-automation-platform",
+   "title": "Enterprise AI & Intelligent Automation Platform",
+   "short": "Practical AI for business operations: documents read, workflows routed and decisions approved by people.",
+   "category": "Company product",
+   "type": "Technology demonstration",
+   "status": "concept",
+   "featured": true,
+   "tags": [
+    "AI",
+    "Automation",
+    "Workflow"
+   ],
+   "problem": "Many organisations still move documents, approvals and updates by hand. Teams retype invoices, chase sign-offs by email and cannot see where work is stuck. A chatbot does not fix that.",
+   "solution": "A platform where AI reads incoming documents, extracts the fields that matter, and starts a defined workflow. People approve what needs approval, and every step is recorded.",
+   "features": [
+    "Document intake and information extraction",
+    "Workflows with approval steps and human oversight",
+    "AI agents limited to clearly defined tasks",
+    "Automated notifications",
+    "Connections to external business applications",
+    "Activity tracking, reporting and analytics",
+    "Administration and access management"
+   ],
+   "how": [
+    "A document or request arrives",
+    "The system extracts and checks the information",
+    "A workflow routes it to the right person",
+    "A person approves, rejects or corrects it",
+    "The outcome is recorded and the next system is notified"
+   ],
+   "constraints": [
+    "Demonstration data will be synthetic.",
+    "AI output will be shown with a person able to review it before it takes effect."
+   ],
+   "links": {
+    "github": null,
+    "live": null,
+    "demo": null,
+    "video": null,
+    "docs": null
+   },
+   "accent": "#7aa2ff",
+   "users": [
+    "Finance and operations teams that process invoices, contracts and forms",
+    "Managers who approve work",
+    "Administrators who define workflows and access",
+    "Technology leads who connect other systems"
+   ],
+   "features_d": [
+    [
+     "Document intake",
+     "Accepts PDFs, scans and emails and sorts them by type."
+    ],
+    [
+     "Information extraction",
+     "Reads the fields a process needs and flags low-confidence values for a person to check."
+    ],
+    [
+     "Workflow builder",
+     "Defines steps, conditions and approvers without code."
+    ],
+    [
+     "Defined AI agents",
+     "Agents are limited to named tasks, with their permissions and actions logged."
+    ],
+    [
+     "Human approval",
+     "Nothing consequential happens until a person signs off."
+    ],
+    [
+     "Activity and analytics",
+     "Shows volume, turnaround time and where work waits."
+    ]
+   ],
+   "integrations": [
+    "Email and shared mailboxes",
+    "Accounting and ERP systems through APIs",
+    "Cloud storage",
+    "Messaging and notification services",
+    "Identity providers for single sign-on"
+   ],
+   "security": [
+    "Role-based access to documents and workflows",
+    "Every extraction, edit and approval recorded in an audit trail",
+    "Sensitive fields masked for roles that do not need them",
+    "Clear separation between what an agent can read and what it can change"
+   ],
+   "value": [
+    "Less retyping and fewer transcription errors",
+    "Faster turnaround on approvals",
+    "Visibility of where work is stuck",
+    "People stay in control of decisions"
+   ],
+   "architecture": [
+    [
+     "Interface",
+     "Web application with a review queue and workflow designer"
+    ],
+    [
+     "Processing",
+     "Queue-based services for extraction and workflow steps"
+    ],
+    [
+     "Data",
+     "Relational database for records and audit trail; object storage for documents"
+    ],
+    [
+     "AI layer",
+     "Model access behind a service boundary so providers can be replaced"
+    ]
+   ],
+   "screenshots": [],
+   "stack": null,
+   "caseStudy": null
+  },
+  {
+   "id": "P2",
+   "slug": "erp-operations-platform",
+   "title": "ERP & Business Operations Platform",
+   "short": "One integrated system for procurement, inventory, people, finance and approvals.",
+   "category": "Company product",
+   "type": "Technology demonstration",
+   "status": "concept",
+   "featured": true,
+   "tags": [
+    "ERP",
+    "Operations",
+    "Role-based access"
+   ],
+   "problem": "Growing businesses often run procurement in one spreadsheet, stock in another and approvals over WhatsApp. Nobody has one reliable view of what is happening.",
+   "solution": "An integrated platform where departments work from the same records, approvals follow defined rules and management sees operations in one place.",
+   "features": [
+    "Business administration",
+    "Procurement and supplier management",
+    "Inventory",
+    "Financial operations",
+    "Employee management",
+    "Departmental workflows and approvals",
+    "Role-based access control",
+    "Operational reporting and management dashboards"
+   ],
+   "how": [
+    "A department raises a request",
+    "The workflow applies the approval rules",
+    "Procurement, stock and finance records update together",
+    "Managers see the result on their dashboard"
+   ],
+   "constraints": [
+    "Demonstration data will be synthetic.",
+    "It will be a demonstration of an integrated design, not a finished replacement for an accounting package."
+   ],
+   "links": {
+    "github": null,
+    "live": null,
+    "demo": null,
+    "video": null,
+    "docs": null
+   },
+   "accent": "#e0a84a",
+   "users": [
+    "Business owners and general managers",
+    "Procurement and finance staff",
+    "Department heads who raise and approve requests",
+    "Warehouse and HR administrators"
+   ],
+   "features_d": [
+    [
+     "Procurement",
+     "Requisitions, quotes, purchase orders and goods received."
+    ],
+    [
+     "Supplier management",
+     "Supplier records, documents and performance history."
+    ],
+    [
+     "Inventory",
+     "Stock levels, locations and reorder points."
+    ],
+    [
+     "Financial operations",
+     "Budgets, invoices and payment approvals."
+    ],
+    [
+     "Employee management",
+     "Staff records, leave and departmental structure."
+    ],
+    [
+     "Approval workflows",
+     "Rules that route each request by value and department."
+    ]
+   ],
+   "integrations": [
+    "Accounting packages",
+    "Banking and payment providers",
+    "Payroll services",
+    "E-commerce and point-of-sale systems",
+    "Document signing"
+   ],
+   "security": [
+    "Role-based access control by department and module",
+    "Approval limits enforced by the system",
+    "Change history on financial and stock records",
+    "Separation of duties between request, approval and payment"
+   ],
+   "value": [
+    "One set of records across departments",
+    "Approvals that follow written rules",
+    "Fewer stock-outs and duplicate orders",
+    "Management reporting without manual consolidation"
+   ],
+   "architecture": [
+    [
+     "Interface",
+     "Modular web application with a shared navigation and permission model"
+    ],
+    [
+     "Services",
+     "Domain modules for procurement, inventory, finance and HR sharing one data model"
+    ],
+    [
+     "Data",
+     "Relational database with enforced constraints"
+    ],
+    [
+     "Reporting",
+     "Read-optimised views for dashboards and exports"
+    ]
+   ],
+   "screenshots": [],
+   "stack": null,
+   "caseStudy": null
+  },
+  {
+   "id": "P3",
+   "slug": "security-digital-trust-platform",
+   "title": "Cybersecurity & Digital Trust Platform",
+   "short": "Identity, permissions, audit trails and security events in one administrative view.",
+   "category": "Company product",
+   "type": "Technology demonstration",
+   "status": "concept",
+   "featured": false,
+   "tags": [
+    "Security",
+    "Identity",
+    "Audit"
+   ],
+   "problem": "Organisations struggle to answer basic questions: who has access to what, who changed this record, and was that sign-in normal?",
+   "solution": "A security management demonstration that brings identity, permissions, event monitoring and audit trails together, with alerts for unusual activity.",
+   "features": [
+    "User identity management",
+    "Role-based permissions and access management",
+    "Authentication workflows",
+    "Security event monitoring",
+    "Audit trails",
+    "Suspicious activity alerts",
+    "Security reporting",
+    "Administrative security controls"
+   ],
+   "how": [
+    "A user signs in through a defined authentication flow",
+    "Events are recorded in the audit trail",
+    "Rules flag unusual activity",
+    "An administrator reviews and acts"
+   ],
+   "constraints": [
+    "This is a software demonstration. It is not a certified security product and does not replace professional security services.",
+    "No security claim will be made without independent verification."
+   ],
+   "links": {
+    "github": null,
+    "live": null,
+    "demo": null,
+    "video": null,
+    "docs": null
+   },
+   "accent": "#e5645a",
+   "users": [
+    "Security and IT administrators",
+    "Compliance officers",
+    "Department managers reviewing access",
+    "Auditors needing a trustworthy record"
+   ],
+   "features_d": [
+    [
+     "Identity management",
+     "Central user records, onboarding and offboarding."
+    ],
+    [
+     "Roles and permissions",
+     "Defines who can do what, and shows who has what."
+    ],
+    [
+     "Authentication workflows",
+     "Multi-factor sign-in and recovery flows."
+    ],
+    [
+     "Event monitoring",
+     "Collects sign-in and change events in one timeline."
+    ],
+    [
+     "Audit trails",
+     "Tamper-evident record of who changed what and when."
+    ],
+    [
+     "Alerts and reporting",
+     "Flags unusual activity and produces access reviews."
+    ]
+   ],
+   "integrations": [
+    "Identity providers and single sign-on",
+    "Email and messaging for alerts",
+    "Log sources from business applications",
+    "Ticketing systems"
+   ],
+   "security": [
+    "Least-privilege roles for the platform itself",
+    "Audit entries that cannot be edited by their subjects",
+    "Secrets kept out of source code and logs",
+    "This is a software design. It is not a certified security product and does not replace professional security services"
+   ],
+   "value": [
+    "Answers to who had access and what changed",
+    "Faster access reviews",
+    "Earlier sight of unusual sign-ins",
+    "A clear record for audits"
+   ],
+   "architecture": [
+    [
+     "Interface",
+     "Administrative console with timeline, role matrix and alert views"
+    ],
+    [
+     "Event pipeline",
+     "Ingestion service with validation and append-only storage"
+    ],
+    [
+     "Rules",
+     "Configurable detection rules with explanations for each alert"
+    ],
+    [
+     "Data",
+     "Relational store for identities and roles; append-only event store"
+    ]
+   ],
+   "screenshots": [],
+   "stack": null,
+   "caseStudy": null
+  },
+  {
+   "id": "P4",
+   "slug": "business-intelligence-platform",
+   "title": "Business Intelligence & Predictive Analytics Platform",
+   "short": "Turn imported business data into dashboards, trends and forecasts managers can act on.",
+   "category": "Company product",
+   "type": "Technology demonstration",
+   "status": "concept",
+   "featured": false,
+   "tags": [
+    "Analytics",
+    "Forecasting",
+    "Reporting"
+   ],
+   "problem": "The data exists, but it sits in exports and spreadsheets. Managers get a report weeks late and cannot see trends while they can still act.",
+   "solution": "A platform that imports business data, presents it in interactive dashboards, shows trends and produces forecasts, with reports that run automatically.",
+   "features": [
+    "Interactive dashboards",
+    "Data visualisation",
+    "Data imports",
+    "Business performance reporting",
+    "Trend analysis and forecasting",
+    "Operational insights",
+    "Automated and management reports"
+   ],
+   "how": [
+    "Data is imported from files or connected systems",
+    "It is cleaned and checked",
+    "Dashboards and trend views update",
+    "Scheduled reports go to the right managers"
+   ],
+   "constraints": [
+    "Demonstration data will be synthetic.",
+    "Forecasts will state the method used and their limits."
+   ],
+   "links": {
+    "github": null,
+    "live": null,
+    "demo": null,
+    "video": null,
+    "docs": null
+   },
+   "accent": "#5ad0b4",
+   "users": [
+    "Executives and managers",
+    "Finance and operations analysts",
+    "Sales and marketing leads",
+    "Anyone receiving scheduled reports"
+   ],
+   "features_d": [
+    [
+     "Data import",
+     "Files and connected sources, with validation and cleaning."
+    ],
+    [
+     "Interactive dashboards",
+     "Filter by period, region or product and drill into detail."
+    ],
+    [
+     "Trend analysis",
+     "Compare periods and spot seasonality."
+    ],
+    [
+     "Forecasting",
+     "Projections with the method and a range, not a single number."
+    ],
+    [
+     "Operational insights",
+     "Highlights changes worth a manager's attention."
+    ],
+    [
+     "Automated reports",
+     "Scheduled summaries sent as PDF or link."
+    ]
+   ],
+   "integrations": [
+    "Spreadsheets and CSV exports",
+    "Accounting and sales systems",
+    "Databases through read-only connections",
+    "Email for report delivery"
+   ],
+   "security": [
+    "Row-level access by role and region",
+    "Read-only connections to source systems",
+    "Export controls and logging",
+    "Clear lineage from a number back to its source"
+   ],
+   "value": [
+    "Decisions made on current data",
+    "Less time assembling monthly reports",
+    "One agreed definition of each measure",
+    "Earlier warning of trends"
+   ],
+   "architecture": [
+    [
+     "Interface",
+     "Dashboard application with reusable chart components"
+    ],
+    [
+     "Pipeline",
+     "Scheduled imports, validation and transformation"
+    ],
+    [
+     "Warehouse",
+     "Analytical store separate from source systems"
+    ],
+    [
+     "Forecasting",
+     "Documented statistical methods with stated assumptions"
+    ]
+   ],
+   "screenshots": [],
+   "stack": null,
+   "caseStudy": null
+  },
+  {
+   "id": "P5",
+   "slug": "industrial-supply-chain-platform",
+   "title": "Industrial, Mining & Supply Chain Management Platform",
+   "short": "Assets, stock, suppliers, fleet and maintenance for complex operational environments.",
+   "category": "Company product",
+   "type": "Technology demonstration",
+   "status": "concept",
+   "featured": false,
+   "tags": [
+    "Logistics",
+    "Assets",
+    "Maintenance"
+   ],
+   "problem": "Mines, factories and logistics firms depend on equipment, stock and suppliers that are spread across sites. Breakdowns and stock-outs are expensive, and paper records hide them.",
+   "solution": "An operations platform that tracks assets and inventory, schedules maintenance, manages suppliers and procurement, and reports on performance.",
+   "features": [
+    "Equipment and asset management",
+    "Inventory and warehouse operations",
+    "Supplier management and procurement",
+    "Fleet and logistics management",
+    "Maintenance scheduling",
+    "Operational monitoring",
+    "Performance reporting and workflow automation"
+   ],
+   "how": [
+    "Assets and stock are registered",
+    "Maintenance and replenishment are scheduled",
+    "Work orders and purchase requests move through approval",
+    "Performance reports show what needs attention"
+   ],
+   "constraints": [
+    "Demonstration data will be synthetic.",
+    "It will show how we approach complex operations, not a deployment at a named mine or factory."
+   ],
+   "links": {
+    "github": null,
+    "live": null,
+    "demo": null,
+    "video": null,
+    "docs": null
+   },
+   "accent": "#f08a3c",
+   "users": [
+    "Maintenance planners and engineers",
+    "Procurement and stores staff",
+    "Fleet and logistics controllers",
+    "Site and operations managers"
+   ],
+   "features_d": [
+    [
+     "Asset register",
+     "Equipment records, location, history and documents."
+    ],
+    [
+     "Maintenance scheduling",
+     "Planned and breakdown work orders with parts and labour."
+    ],
+    [
+     "Inventory and warehouse",
+     "Stock, bins, receipts and issues."
+    ],
+    [
+     "Supplier and procurement",
+     "Requests, orders and supplier performance."
+    ],
+    [
+     "Fleet and logistics",
+     "Vehicles, trips, service dates and drivers."
+    ],
+    [
+     "Operational reporting",
+     "Downtime, backlog and stock cover by site."
+    ]
+   ],
+   "integrations": [
+    "Telematics and GPS providers",
+    "Equipment sensors and SCADA data feeds",
+    "Accounting and ERP systems",
+    "Barcode and RFID scanners",
+    "Mobile devices for field staff"
+   ],
+   "security": [
+    "Site-based access so users see their own operations",
+    "Approval limits on purchases",
+    "Offline-tolerant mobile capture with conflict handling",
+    "Full history on safety-relevant maintenance records"
+   ],
+   "value": [
+    "Fewer unplanned stoppages through scheduled work",
+    "Stock where it is needed",
+    "One view across sites",
+    "Records that stand up in an audit"
+   ],
+   "architecture": [
+    [
+     "Interface",
+     "Web application for planners and a mobile view for field staff"
+    ],
+    [
+     "Services",
+     "Asset, work-order, stock and fleet modules"
+    ],
+    [
+     "Integration",
+     "Adapters for sensor and telematics feeds"
+    ],
+    [
+     "Data",
+     "Relational database with time-series storage for readings"
+    ]
+   ],
+   "screenshots": [],
+   "stack": null,
+   "caseStudy": null
+  },
+  {
+   "id": "P6",
+   "slug": "fintech-payment-platform",
+   "title": "Financial Technology & Payment Management Platform",
+   "short": "Transactions, invoices, reconciliation and merchant management, built on test environments.",
+   "category": "Company product",
+   "type": "Technology demonstration",
+   "status": "concept",
+   "featured": false,
+   "tags": [
+    "Fintech",
+    "Payments",
+    "Reconciliation"
+   ],
+   "problem": "Businesses lose time matching payments to invoices and spotting problem transactions by hand.",
+   "solution": "A payment management demonstration covering transactions, invoices, merchants, reconciliation and risk indicators, with administrative controls.",
+   "features": [
+    "Transaction management",
+    "Payment integration through authorised providers",
+    "Merchant management",
+    "Invoice management and payment tracking",
+    "Transaction reconciliation",
+    "Financial reporting",
+    "Fraud-risk indicators",
+    "Administrative controls"
+   ],
+   "how": [
+    "An invoice is issued",
+    "A payment is made through a test payment provider",
+    "The transaction is matched to the invoice",
+    "Exceptions are flagged for review"
+   ],
+   "constraints": [
+    "Mapengo Innovations is not a licensed financial institution, payment provider or regulated financial services operator.",
+    "Payments will run only in provider test environments until properly approved for live use."
+   ],
+   "links": {
+    "github": null,
+    "live": null,
+    "demo": null,
+    "video": null,
+    "docs": null
+   },
+   "accent": "#6fcf8a",
+   "users": [
+    "Finance teams issuing and tracking invoices",
+    "Merchants and branch managers",
+    "Reconciliation and risk analysts",
+    "Administrators setting limits and rules"
+   ],
+   "features_d": [
+    [
+     "Transaction management",
+     "Searchable ledger of payments, refunds and status."
+    ],
+    [
+     "Invoicing",
+     "Create, send and track invoices."
+    ],
+    [
+     "Payment integration",
+     "Connects to authorised payment providers."
+    ],
+    [
+     "Reconciliation",
+     "Matches payments to invoices and highlights exceptions."
+    ],
+    [
+     "Risk indicators",
+     "Flags unusual patterns for human review."
+    ],
+    [
+     "Administrative controls",
+     "Limits, approvals and merchant settings."
+    ]
+   ],
+   "integrations": [
+    "Authorised payment gateways, in test mode first",
+    "Banks and statement feeds",
+    "Accounting packages",
+    "Email and SMS notifications"
+   ],
+   "security": [
+    "Card data handled only by the payment provider, never stored by the platform",
+    "Approval and limit controls on payouts",
+    "Full audit trail of financial actions",
+    "Mapengo Innovations is not a licensed financial institution or payment provider. Live payments require an authorised provider and approval"
+   ],
+   "value": [
+    "Less manual matching of payments",
+    "Faster follow-up on unpaid invoices",
+    "Exceptions visible the same day",
+    "Clear financial reporting"
+   ],
+   "architecture": [
+    [
+     "Interface",
+     "Finance console and merchant portal"
+    ],
+    [
+     "Payments",
+     "Provider adapters behind one internal interface"
+    ],
+    [
+     "Ledger",
+     "Double-entry style records with immutable postings"
+    ],
+    [
+     "Reconciliation",
+     "Rule-based matching with manual review queue"
+    ]
+   ],
+   "screenshots": [],
+   "stack": null,
+   "caseStudy": null
+  },
+  {
+   "id": "P7",
+   "slug": "healthcare-administration-platform",
+   "title": "Healthcare & Medical Technology Platform",
+   "short": "Patient administration, appointments and clinic workflows, shown with synthetic data only.",
+   "category": "Company product",
+   "type": "Technology demonstration",
+   "status": "concept",
+   "featured": false,
+   "tags": [
+    "Healthcare",
+    "Scheduling",
+    "Access control"
+   ],
+   "problem": "Clinics and medical practices spend large amounts of staff time on scheduling, paperwork and follow-up, while the information involved is highly sensitive.",
+   "solution": "A healthcare administration demonstration covering patient administration, appointments, documentation and staff workflows behind strict access controls.",
+   "features": [
+    "Patient administration",
+    "Appointment scheduling",
+    "Medical administration workflows",
+    "Healthcare documentation",
+    "Staff management",
+    "Secure access controls",
+    "Notifications",
+    "Administrative dashboards and reporting"
+   ],
+   "how": [
+    "A patient is registered",
+    "An appointment is scheduled and confirmed by notification",
+    "Staff complete the documentation they are permitted to see",
+    "Administrators review reporting"
+   ],
+   "constraints": [
+    "Synthetic demonstration data only. No real patient records will be used or shown.",
+    "It is an administration demonstration, not clinical decision software."
+   ],
+   "links": {
+    "github": null,
+    "live": null,
+    "demo": null,
+    "video": null,
+    "docs": null
+   },
+   "accent": "#5bc0de",
+   "users": [
+    "Reception and administrative staff",
+    "Practice managers",
+    "Clinicians viewing the schedule and notes they are permitted to see",
+    "Billing and records administrators"
+   ],
+   "features_d": [
+    [
+     "Patient administration",
+     "Registration, contact details and consent records."
+    ],
+    [
+     "Appointment scheduling",
+     "Calendars by clinician and room with reminders."
+    ],
+    [
+     "Workflows",
+     "Intake, referral and follow-up steps."
+    ],
+    [
+     "Documentation",
+     "Structured forms and notes with versioning."
+    ],
+    [
+     "Staff management",
+     "Rosters, roles and permissions."
+    ],
+    [
+     "Reporting",
+     "Bookings, no-shows and workload."
+    ]
+   ],
+   "integrations": [
+    "SMS and email reminders",
+    "Laboratory and imaging systems",
+    "Medical aid and billing services",
+    "Calendar systems"
+   ],
+   "security": [
+    "Strict role-based access to patient information",
+    "All access to a record is logged",
+    "Data minimisation and consent capture, designed with POPIA in mind",
+    "Demonstrations use synthetic data only. No real patient records are used or shown"
+   ],
+   "value": [
+    "Less time spent on scheduling and paperwork",
+    "Fewer missed appointments through reminders",
+    "Staff see only what their role needs",
+    "Records with a clear history"
+   ],
+   "architecture": [
+    [
+     "Interface",
+     "Web application with schedule, patient and admin views"
+    ],
+    [
+     "Services",
+     "Scheduling, records and notification services"
+    ],
+    [
+     "Data",
+     "Encrypted relational database with field-level protection for sensitive data"
+    ],
+    [
+     "Access",
+     "Role and purpose-based permission model with access logging"
+    ]
+   ],
+   "screenshots": [],
+   "stack": null,
+   "caseStudy": null
+  },
+  {
+   "id": "P8",
+   "slug": "agriculture-energy-infrastructure-platform",
+   "title": "Smart Agriculture, Energy & Infrastructure Platform",
+   "short": "Monitoring, production tracking and maintenance for farms, energy and infrastructure.",
+   "category": "Company product",
+   "type": "Technology demonstration",
+   "status": "concept",
+   "featured": false,
+   "tags": [
+    "IoT data",
+    "Monitoring",
+    "Energy"
+   ],
+   "problem": "Farms, utilities and infrastructure owners need to know about equipment faults, resource use and production early, often across distant sites.",
+   "solution": "A monitoring and management demonstration that tracks resources, production and equipment, analyses energy use, and alerts people when something needs attention.",
+   "features": [
+    "Agricultural monitoring",
+    "Resource management and production tracking",
+    "Equipment monitoring",
+    "Energy usage analytics",
+    "Infrastructure maintenance",
+    "Alerts and notifications",
+    "Operational reporting and data visualisation"
+   ],
+   "how": [
+    "Readings arrive from sites and equipment",
+    "Thresholds and trends are checked",
+    "Alerts go to the responsible person",
+    "Maintenance and reports follow"
+   ],
+   "constraints": [
+    "Demonstration data will be simulated.",
+    "It shows our approach to operational data beyond office software, not live farm or utility deployments."
+   ],
+   "links": {
+    "github": null,
+    "live": null,
+    "demo": null,
+    "video": null,
+    "docs": null
+   },
+   "accent": "#a3d65c",
+   "users": [
+    "Farm and estate managers",
+    "Facilities and energy managers",
+    "Maintenance teams",
+    "Operations managers across several sites"
+   ],
+   "features_d": [
+    [
+     "Site monitoring",
+     "Readings from fields, tanks, pumps and meters on one map."
+    ],
+    [
+     "Production tracking",
+     "Planting, harvest and output records."
+    ],
+    [
+     "Equipment monitoring",
+     "Status, runtime and fault history."
+    ],
+    [
+     "Energy analytics",
+     "Usage by site and time, with spikes highlighted."
+    ],
+    [
+     "Maintenance",
+     "Tasks triggered by readings or schedules."
+    ],
+    [
+     "Alerts",
+     "Threshold and trend notifications to the right person."
+    ]
+   ],
+   "integrations": [
+    "Sensors and data loggers",
+    "Solar and energy meters",
+    "Weather data services",
+    "SMS and messaging for alerts",
+    "Mapping services"
+   ],
+   "security": [
+    "Device authentication for incoming readings",
+    "Site-level permissions",
+    "Alert escalation rules",
+    "Audit trail on configuration changes"
+   ],
+   "value": [
+    "Faults found sooner",
+    "Water and energy use made visible",
+    "Maintenance planned from data",
+    "Reports for owners and funders"
+   ],
+   "architecture": [
+    [
+     "Interface",
+     "Web dashboard with map, trends and alerts"
+    ],
+    [
+     "Ingestion",
+     "Message-based intake for device readings"
+    ],
+    [
+     "Data",
+     "Time-series database plus relational records"
+    ],
+    [
+     "Rules",
+     "Threshold and trend rules with per-site settings"
+    ]
+   ],
+   "screenshots": [],
+   "stack": null,
+   "caseStudy": null
+  }
  ]
 }
