@@ -166,6 +166,11 @@ if '<!-- products:start' in idx:
 else:
     k = idx.index('<section class="wk-ind-sec"')
     idx = idx[:k] + section() + '\n\n    ' + idx[k:]
+ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"Work | Mapengo Innovations","url":"https://www.mapengoinnovations.co.za/work/",
+      "mainEntity":{"@type":"ItemList","name":"Company products (planned)","itemListElement":[{"@type":"ListItem","position":n+1,"url":"https://www.mapengoinnovations.co.za/work/products/%s.html"%p['slug'],"name":p['title']} for n,p in enumerate(P)]}}
+block = '<!-- ld:start --><script type="application/ld+json">%s</script><!-- ld:end -->' % json.dumps(ld)
+if '<!-- ld:start' in idx: idx = re.sub(r'<!-- ld:start.*?<!-- ld:end -->', lambda m: block, idx, flags=re.S)
+else: idx = idx.replace('</head>', '  ' + block + '\n</head>', 1)
 (R/'work/index.html').write_text(idx)
 sm = (R/'sitemap.xml').read_text()
 for p in P:
