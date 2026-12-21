@@ -117,3 +117,34 @@ body.mx-site .wk-card-logo { display: flex; align-items: center; justify-content
 body.mx-site .wk-card-logo img { width: 78%; height: auto; max-height: 78%; object-fit: contain; }
 body.mx-site .wk-card-vis.wk-card-logo { aspect-ratio: 600 / 340; }
 body.mx-site .wk-card-vis.wk-card-logo img { width: 62%; height: auto; max-height: 76%; aspect-ratio: auto; object-fit: contain; object-position: center; }
+
+/* Company products pipeline + status */
+body.mx-site .wk-st { display: inline-block; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border: 1px solid var(--mx-border-bright); color: var(--mx-text); background: transparent; white-space: nowrap; }
+body.mx-site .wk-st-planned { border-style: dashed; color: var(--mx-text-dim); }
+body.mx-site .wk-st-in-development, body.mx-site .wk-st-prototype { border-color: #d9a441; color: #d9a441; }
+body.mx-site .wk-st-demo, body.mx-site .wk-st-live { border-color: #4cc38a; color: #4cc38a; }
+body.mx-site .wk-status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 var(--space-8); color: var(--mx-text-dim); }
+body.mx-site .wk-pipe-sec { padding: 112px 0; background: var(--mx-bg); border-bottom: 1px solid var(--mx-border); scroll-margin-top: 90px; }
+body.mx-site .wk-pipe-grid { grid-template-columns: repeat(4, 1fr); margin-top: var(--space-8); }
+body.mx-site .wk-pipe-vis { aspect-ratio: 16 / 7; display: flex; align-items: flex-end; padding: 16px 20px; border-bottom: 1px solid var(--mx-border); background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,.03) 14px 15px); }
+body.mx-site .wk-pipe-vis span { font-family: var(--font-mono, monospace); font-size: 2rem; color: var(--mx-text-dim); letter-spacing: .05em; }
+body.mx-site .wk-pipe-card .wk-card-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+body.mx-site .wk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+body.mx-site .wk-tags span { font-size: .72rem; letter-spacing: .06em; padding: 3px 8px; border: 1px solid var(--mx-border); color: var(--mx-text-dim); }
+body.mx-site .wk-card-more { margin-top: auto; padding-top: 16px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+body.mx-site .wk-pipe-note { margin-top: var(--space-6); color: var(--mx-text-dim); font-size: .9rem; max-width: 70ch; }
+body.mx-site .wk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+body.mx-site .wk-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 16px 0; border-top: 1px solid var(--mx-border); }
+body.mx-site .wk-steps li:last-child { border-bottom: 1px solid var(--mx-border); }
+body.mx-site .wk-step-n { font-family: var(--font-mono, monospace); color: var(--mx-text-dim); }
+body.mx-site .wk-track { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--mx-border-bright); }
+body.mx-site .wk-track li { padding: 18px 16px; border-right: 1px solid var(--mx-border-bright); display: flex; flex-direction: column; gap: 6px; color: var(--mx-text-dim); }
+body.mx-site .wk-track li:last-child { border-right: 0; }
+body.mx-site .wk-track li span { font-size: .78rem; }
+body.mx-site .wk-track li.is-now { background: #fff; color: #0A0A0A; }
+body.mx-site .wk-track li.is-done { color: var(--mx-text); }
+body.mx-site .wk-none { color: var(--mx-text-dim); max-width: 62ch; }
+@media (max-width: 1100px) { body.mx-site .wk-pipe-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { body.mx-site .wk-pipe-grid { grid-template-columns: 1fr; } body.mx-site .wk-track { grid-template-columns: 1fr; } body.mx-site .wk-track li { border-right: 0; border-bottom: 1px solid var(--mx-border-bright); } body.mx-site .wk-track li:last-child { border-bottom: 0; } body.mx-site .wk-pipe-sec { padding: 72px 0; } }
+body.mx-site .wk-tags { align-items: flex-start; }
+body.mx-site .wk-status-line { margin-top: var(--space-6); }
