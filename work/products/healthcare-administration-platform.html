@@ -73,16 +73,24 @@
       </div>
     </section>
 
+    <section class="cx-section" aria-labelledby="sa-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>South African context</p>
+        <h2 id="sa-h">Designed for local conditions</h2>
+        <p class="cx-lead">Private practices and clinics in South Africa manage bookings, medical aid details and consent while handling health information, which POPIA treats as special personal information. The design builds in consent records, minimal data and access logging from the start.</p>
+      </div>
+    </section>
+
     <section class="cx-section" aria-labelledby="users-h">
       <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>Intended users</p><h2 id="users-h">Who uses it</h2><ul class="px-points"><li>Reception and administrative staff</li><li>Practice managers</li><li>Clinicians viewing the schedule and notes they are permitted to see</li><li>Billing and records administrators</li></ul></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>How it works</p><h2>The core flow</h2><ol class="wk-steps"><li><span class="wk-step-n">1</span><span>A patient is registered</span></li><li><span class="wk-step-n">2</span><span>An appointment is scheduled and confirmed by notification</span></li><li><span class="wk-step-n">3</span><span>Staff complete the documentation they are permitted to see</span></li><li><span class="wk-step-n">4</span><span>Administrators review reporting</span></li></ol></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Intended users</p><h2 id="users-h">Who uses it</h2><ul class="px-points"><li>Reception and administrative staff</li><li>Practice managers</li><li>Clinicians viewing the schedule and notes they are permitted to see</li><li>Billing and records administrators</li></ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>How it works</p><h2>The core flow</h2><ol class="wk-steps"><li><span class="wk-step-n">1</span><span>A patient is registered</span></li><li><span class="wk-step-n">2</span><span>An appointment is scheduled and confirmed by notification</span></li><li><span class="wk-step-n">3</span><span>Staff complete the documentation they are permitted to see</span></li><li><span class="wk-step-n">4</span><span>Administrators review reporting</span></li></ol></div>
       </div>
     </section>
 
     <section class="cx-section alt" aria-labelledby="feat-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>Core functionality</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Core functionality</p>
         <h2 id="feat-h">What it does</h2>
         <div class="wk-feats"><article><h3>Patient administration</h3><p>Registration, contact details and consent records.</p></article><article><h3>Appointment scheduling</h3><p>Calendars by clinician and room with reminders.</p></article><article><h3>Workflows</h3><p>Intake, referral and follow-up steps.</p></article><article><h3>Documentation</h3><p>Structured forms and notes with versioning.</p></article><article><h3>Staff management</h3><p>Rosters, roles and permissions.</p></article><article><h3>Reporting</h3><p>Bookings, no-shows and workload.</p></article></div>
       </div>
@@ -90,22 +98,22 @@
 
     <section class="cx-section" aria-labelledby="arch-h">
       <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Architecture direction</p><h2 id="arch-h">How it is put together</h2><dl class="wk-arch"><div><dt>Interface</dt><dd>Web application with schedule, patient and admin views</dd></div><div><dt>Services</dt><dd>Scheduling, records and notification services</dd></div><div><dt>Data</dt><dd>Encrypted relational database with field-level protection for sensitive data</dd></div><div><dt>Access</dt><dd>Role and purpose-based permission model with access logging</dd></div></dl></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">09</span>Potential integrations</p><h2>What it connects to</h2><ul class="px-points"><li>SMS and email reminders</li><li>Laboratory and imaging systems</li><li>Medical aid and billing services</li><li>Calendar systems</li></ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">09</span>Architecture direction</p><h2 id="arch-h">How it is put together</h2><dl class="wk-arch"><div><dt>Interface</dt><dd>Web application with schedule, patient and admin views</dd></div><div><dt>Services</dt><dd>Scheduling, records and notification services</dd></div><div><dt>Data</dt><dd>Encrypted relational database with field-level protection for sensitive data</dd></div><div><dt>Access</dt><dd>Role and purpose-based permission model with access logging</dd></div></dl><h3 class="wk-sub">Technology direction</h3><p class="wk-tags"><span>TypeScript</span><span>PostgreSQL</span><span>Encrypted fields</span><span>SMS / email gateways</span><span>Role and purpose-based access</span><span>Audit logging</span></p></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Potential integrations</p><h2>What it connects to</h2><ul class="px-points"><li>SMS and email reminders</li><li>Laboratory and imaging systems</li><li>Medical aid and billing services</li><li>Calendar systems</li></ul></div>
       </div>
     </section>
 
     <section class="cx-section alt" aria-labelledby="sec-h">
       <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Security considerations</p><h2 id="sec-h">Protecting the data</h2><ul class="px-points"><li>Strict role-based access to patient information</li><li>All access to a record is logged</li><li>Data minimisation and consent capture, designed with POPIA in mind</li><li>Demonstrations use synthetic data only. No real patient records are used or shown</li></ul></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">11</span>Business value</p><h2>Why it matters</h2><ul class="px-points"><li>Less time spent on scheduling and paperwork</li><li>Fewer missed appointments through reminders</li><li>Staff see only what their role needs</li><li>Records with a clear history</li></ul>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">11</span>Security considerations</p><h2 id="sec-h">Protecting the data</h2><ul class="px-points"><li>Strict role-based access to patient information</li><li>All access to a record is logged</li><li>Data minimisation and consent capture, designed with POPIA in mind</li><li>Demonstrations use synthetic data only. No real patient records are used or shown</li></ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">12</span>Business value</p><h2>Why it matters</h2><ul class="px-points"><li>Less time spent on scheduling and paperwork</li><li>Fewer missed appointments through reminders</li><li>Staff see only what their role needs</li><li>Records with a clear history</li></ul>
         <p class="wk-tags"><span>Healthcare</span><span>Scheduling</span><span>Access control</span></p></div>
       </div>
     </section>
 
     <section class="cx-section" aria-labelledby="limits-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">12</span>Scope and limits</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>Scope and limits</p>
         <h2 id="limits-h">What to know</h2>
         <ul class="px-points"><li>Synthetic demonstration data only. No real patient records will be used or shown.</li><li>It is an administration demonstration, not clinical decision software.</li></ul>
       </div>
@@ -113,7 +121,7 @@
 
     <section class="cx-section alt" aria-labelledby="links-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>Application and source</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">14</span>Application and source</p>
         <h2 id="links-h">Demonstration, code and documentation</h2>
         <p class="wk-none">There is no live application, repository or documentation to link yet. This section lists them as soon as a verified destination exists.</p>
       </div>

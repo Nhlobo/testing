@@ -72,16 +72,24 @@
       </div>
     </section>
 
+    <section class="cx-section" aria-labelledby="sa-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>South African context</p>
+        <h2 id="sa-h">Designed for local conditions</h2>
+        <p class="cx-lead">South African businesses rely on EFT, card and instant payments, and reconcile against several bank statements. The design handles rand amounts, bank statement formats and local payment providers, and is built for provider test environments first.</p>
+      </div>
+    </section>
+
     <section class="cx-section" aria-labelledby="users-h">
       <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>Intended users</p><h2 id="users-h">Who uses it</h2><ul class="px-points"><li>Finance teams issuing and tracking invoices</li><li>Merchants and branch managers</li><li>Reconciliation and risk analysts</li><li>Administrators setting limits and rules</li></ul></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>How it works</p><h2>The core flow</h2><ol class="wk-steps"><li><span class="wk-step-n">1</span><span>An invoice is issued</span></li><li><span class="wk-step-n">2</span><span>A payment is made through a test payment provider</span></li><li><span class="wk-step-n">3</span><span>The transaction is matched to the invoice</span></li><li><span class="wk-step-n">4</span><span>Exceptions are flagged for review</span></li></ol></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Intended users</p><h2 id="users-h">Who uses it</h2><ul class="px-points"><li>Finance teams issuing and tracking invoices</li><li>Merchants and branch managers</li><li>Reconciliation and risk analysts</li><li>Administrators setting limits and rules</li></ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>How it works</p><h2>The core flow</h2><ol class="wk-steps"><li><span class="wk-step-n">1</span><span>An invoice is issued</span></li><li><span class="wk-step-n">2</span><span>A payment is made through a test payment provider</span></li><li><span class="wk-step-n">3</span><span>The transaction is matched to the invoice</span></li><li><span class="wk-step-n">4</span><span>Exceptions are flagged for review</span></li></ol></div>
       </div>
     </section>
 
     <section class="cx-section alt" aria-labelledby="feat-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>Core functionality</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Core functionality</p>
         <h2 id="feat-h">What it does</h2>
         <div class="wk-feats"><article><h3>Transaction management</h3><p>Searchable ledger of payments, refunds and status.</p></article><article><h3>Invoicing</h3><p>Create, send and track invoices.</p></article><article><h3>Payment integration</h3><p>Connects to authorised payment providers.</p></article><article><h3>Reconciliation</h3><p>Matches payments to invoices and highlights exceptions.</p></article><article><h3>Risk indicators</h3><p>Flags unusual patterns for human review.</p></article><article><h3>Administrative controls</h3><p>Limits, approvals and merchant settings.</p></article></div>
       </div>
@@ -89,22 +97,22 @@
 
     <section class="cx-section" aria-labelledby="arch-h">
       <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Architecture direction</p><h2 id="arch-h">How it is put together</h2><dl class="wk-arch"><div><dt>Interface</dt><dd>Finance console and merchant portal</dd></div><div><dt>Payments</dt><dd>Provider adapters behind one internal interface</dd></div><div><dt>Ledger</dt><dd>Double-entry style records with immutable postings</dd></div><div><dt>Reconciliation</dt><dd>Rule-based matching with manual review queue</dd></div></dl></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">09</span>Potential integrations</p><h2>What it connects to</h2><ul class="px-points"><li>Authorised payment gateways, in test mode first</li><li>Banks and statement feeds</li><li>Accounting packages</li><li>Email and SMS notifications</li></ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">09</span>Architecture direction</p><h2 id="arch-h">How it is put together</h2><dl class="wk-arch"><div><dt>Interface</dt><dd>Finance console and merchant portal</dd></div><div><dt>Payments</dt><dd>Provider adapters behind one internal interface</dd></div><div><dt>Ledger</dt><dd>Double-entry style records with immutable postings</dd></div><div><dt>Reconciliation</dt><dd>Rule-based matching with manual review queue</dd></div></dl><h3 class="wk-sub">Technology direction</h3><p class="wk-tags"><span>TypeScript</span><span>PostgreSQL</span><span>Ledger-style data model</span><span>Provider adapters</span><span>Webhooks</span><span>Reconciliation rules</span></p></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Potential integrations</p><h2>What it connects to</h2><ul class="px-points"><li>Authorised payment gateways, in test mode first</li><li>Banks and statement feeds</li><li>Accounting packages</li><li>Email and SMS notifications</li></ul></div>
       </div>
     </section>
 
     <section class="cx-section alt" aria-labelledby="sec-h">
       <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Security considerations</p><h2 id="sec-h">Protecting the data</h2><ul class="px-points"><li>Card data handled only by the payment provider, never stored by the platform</li><li>Approval and limit controls on payouts</li><li>Full audit trail of financial actions</li><li>Mapengo Innovations is not a licensed financial institution or payment provider. Live payments require an authorised provider and approval</li></ul></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">11</span>Business value</p><h2>Why it matters</h2><ul class="px-points"><li>Less manual matching of payments</li><li>Faster follow-up on unpaid invoices</li><li>Exceptions visible the same day</li><li>Clear financial reporting</li></ul>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">11</span>Security considerations</p><h2 id="sec-h">Protecting the data</h2><ul class="px-points"><li>Card data handled only by the payment provider, never stored by the platform</li><li>Approval and limit controls on payouts</li><li>Full audit trail of financial actions</li><li>Mapengo Innovations is not a licensed financial institution or payment provider. Live payments require an authorised provider and approval</li></ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">12</span>Business value</p><h2>Why it matters</h2><ul class="px-points"><li>Less manual matching of payments</li><li>Faster follow-up on unpaid invoices</li><li>Exceptions visible the same day</li><li>Clear financial reporting</li></ul>
         <p class="wk-tags"><span>Fintech</span><span>Payments</span><span>Reconciliation</span></p></div>
       </div>
     </section>
 
     <section class="cx-section" aria-labelledby="limits-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">12</span>Scope and limits</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>Scope and limits</p>
         <h2 id="limits-h">What to know</h2>
         <ul class="px-points"><li>Mapengo Innovations is not a licensed financial institution, payment provider or regulated financial services operator.</li><li>Payments will run only in provider test environments until properly approved for live use.</li></ul>
       </div>
@@ -112,7 +120,7 @@
 
     <section class="cx-section alt" aria-labelledby="links-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>Application and source</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">14</span>Application and source</p>
         <h2 id="links-h">Demonstration, code and documentation</h2>
         <p class="wk-none">There is no live application, repository or documentation to link yet. This section lists them as soon as a verified destination exists.</p>
       </div>

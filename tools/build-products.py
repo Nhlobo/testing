@@ -49,7 +49,7 @@ def detail(p, i):
         vis = MK.M[p['slug']]()
         vcap = 'Illustrative interface mockup with synthetic data. It shows the intended design, not a running application.'
     stack = p.get('stack')
-    stackblock = ('<h3 class="wk-sub">Technology stack</h3><p class="wk-tags">%s</p>' % ''.join('<span>%s</span>' % e(t) for t in stack)) if stack else ''
+    stackblock = ('<h3 class="wk-sub">Technology stack</h3><p class="wk-tags">%s</p>' % ''.join('<span>%s</span>' % e(t) for t in stack)) if stack else ('<h3 class="wk-sub">Technology direction</h3><p class="wk-tags">%s</p>' % ''.join('<span>%s</span>' % e(t) for t in p.get('tech', [])))
     avail = [(k, l) for k, l in LINKS if p['links'].get(k)]
     if p.get('caseStudy'): avail.append(('caseStudy', 'Read the case study'))
     src = dict(p['links']); src['caseStudy'] = p.get('caseStudy')
@@ -91,6 +91,14 @@ def detail(p, i):
       <div class="container wk-two">
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>The problem</p><h2 id="prob-h">What it addresses</h2><p class="cx-lead">%(problem)s</p></div>
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>The solution</p><h2>How we approach it</h2><p class="cx-lead">%(solution)s</p></div>
+      </div>
+    </section>
+
+    <section class="cx-section" aria-labelledby="sa-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">04b</span>South African context</p>
+        <h2 id="sa-h">Designed for local conditions</h2>
+        <p class="cx-lead">%(sa)s</p>
       </div>
     </section>
 
@@ -162,7 +170,7 @@ def detail(p, i):
   </main>
 ''' % dict(accent=p['accent'], cat=e(p['category']), typ=e(p['type']), title=e(p['title']), short=e(p['short']), badge=badge(p['status']), note=e(ST[p['status']]['note']),
            ref=ref, user0=e(p['users'][0].split(' that ')[0].split(' who ')[0]), demo='Available' if (p['links'].get('live') or p['links'].get('demo')) else 'Not linked yet',
-           vis=vis, vcap=vcap, problem=e(p['problem']), solution=e(p['solution']), users=lis(p['users']), steps=steps, feats=feats, arch=arch, stackblock=stackblock,
+           vis=vis, vcap=vcap, sa=e(p['sa']), problem=e(p['problem']), solution=e(p['solution']), users=lis(p['users']), steps=steps, feats=feats, arch=arch, stackblock=stackblock,
            integ=lis(p['integrations']), sec=lis(p['security']), value=lis(p['value']), tags=tags, cons=lis(p['constraints']), links=linkblock,
            ps=prev['slug'], pt=e(prev['title']), ns=nxt['slug'], nt=e(nxt['title']))
 
@@ -174,6 +182,11 @@ def page(p, i):
           "isPartOf": {"@type": "WebSite", "name": "Mapengo Innovations", "url": "https://www.mapengoinnovations.co.za/"}}
     h = h.replace('</head>', '  <script type="application/ld+json">%s</script>\n</head>' % json.dumps(ld), 1)
     full = detail(p, i)
+    _n = [0]
+    def _r(m):
+        _n[0] += 1
+        return 'mx-eyebrow-i">%02d</span>' % _n[0]
+    full = re.sub(r'mx-eyebrow-i">[0-9a-z]+</span>', _r, full)
     return h + full + '\n' + TAIL
 
 def card(p):
