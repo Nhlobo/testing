@@ -229,3 +229,15 @@ body.mx-site .wk-mini { width: 720px; transform: scale(.4); }
 body.mx-site .wk-pipe-vis .mk-3, body.mx-site .wk-pipe-vis .mk-2 { grid-template-columns: 1fr 1fr; }
 body.mx-site .wk-pipe-vis .mk-3 { grid-template-columns: 1fr 1.3fr 1fr; }
 body.mx-site .wk-mock .mk { max-width: 1000px; }
+
+/* What we build + card type label */
+body.mx-site .wk-cap { padding: 96px 0 72px; border-bottom: 1px solid var(--mx-border); }
+body.mx-site .wk-cap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--mx-border-bright); border: 1px solid var(--mx-border-bright); margin-top: var(--space-8); }
+body.mx-site .wk-cap-grid article { background: var(--mx-bg); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+body.mx-site .wk-cap-grid h3 { margin: 0; font-size: 1.05rem; }
+body.mx-site .wk-cap-grid p { margin: 0 0 8px; color: var(--mx-text-dim); font-size: .92rem; line-height: 1.55; }
+body.mx-site .wk-cap-grid a { font-size: .85rem; color: var(--mx-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--mx-border-bright); }
+body.mx-site .wk-cap-grid a:hover { text-decoration-color: var(--mx-text); }
+body.mx-site .wk-type { border: 1px solid var(--mx-border-bright); padding: 1px 8px; }
+@media (max-width: 1000px) { body.mx-site .wk-cap-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { body.mx-site .wk-cap-grid { grid-template-columns: 1fr; } body.mx-site .wk-cap { padding: 64px 0 48px; } }

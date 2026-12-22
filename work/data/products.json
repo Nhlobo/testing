@@ -141,7 +141,16 @@
    ],
    "screenshots": [],
    "stack": null,
-   "caseStudy": null
+   "caseStudy": null,
+   "sa": "Many South African finance and admin teams still process invoices, claims and forms by hand across email and WhatsApp. Documents arrive in many formats, in English and other languages, and often as phone photos. The design accepts that reality and keeps rand amounts, VAT and local document types first-class.",
+   "tech": [
+    "TypeScript",
+    "Python",
+    "PostgreSQL",
+    "Queue workers",
+    "Object storage",
+    "Model providers behind an interface"
+   ]
   },
   {
    "id": "P2",
@@ -258,7 +267,16 @@
    ],
    "screenshots": [],
    "stack": null,
-   "caseStudy": null
+   "caseStudy": null,
+   "sa": "Small and medium businesses here often run on spreadsheets and an accounting package. The platform is designed around South African needs: VAT-aware purchasing, supplier details such as CIPC and tax numbers, BBBEE documentation on supplier records, and approval flows that match how owner-managed firms actually sign off.",
+   "tech": [
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL",
+    "REST APIs",
+    "Role-based access",
+    "Scheduled reporting jobs"
+   ]
   },
   {
    "id": "P3",
@@ -374,7 +392,16 @@
    ],
    "screenshots": [],
    "stack": null,
-   "caseStudy": null
+   "caseStudy": null,
+   "sa": "POPIA places clear duties on organisations that hold personal information. The platform is designed to help answer the practical questions that follow: who can see personal data, who changed it, and how quickly an unusual access is noticed.",
+   "tech": [
+    "TypeScript",
+    "PostgreSQL",
+    "Append-only event store",
+    "OIDC / SAML sign-in",
+    "Rule engine",
+    "Alerting channels"
+   ]
   },
   {
    "id": "P4",
@@ -489,7 +516,16 @@
    ],
    "screenshots": [],
    "stack": null,
-   "caseStudy": null
+   "caseStudy": null,
+   "sa": "Many South African businesses report in rand, across provinces, with seasonal swings such as December trading and school terms. The design treats rand values, regional splits and local calendars as standard, and states the limits of any forecast.",
+   "tech": [
+    "Python",
+    "SQL",
+    "PostgreSQL",
+    "Scheduled pipelines",
+    "Charting library",
+    "PDF report generation"
+   ]
   },
   {
    "id": "P5",
@@ -605,7 +641,16 @@
    ],
    "screenshots": [],
    "stack": null,
-   "caseStudy": null
+   "caseStudy": null,
+   "sa": "Mining, manufacturing and logistics operators here work across remote sites with patchy connectivity, long supply routes and strict safety and compliance duties. The design favours offline-tolerant capture on mobile devices and complete maintenance history.",
+   "tech": [
+    "TypeScript",
+    "PostgreSQL",
+    "Time-series storage",
+    "Mobile web / PWA",
+    "Telematics adapters",
+    "Message queue"
+   ]
   },
   {
    "id": "P6",
@@ -721,7 +766,16 @@
    ],
    "screenshots": [],
    "stack": null,
-   "caseStudy": null
+   "caseStudy": null,
+   "sa": "South African businesses rely on EFT, card and instant payments, and reconcile against several bank statements. The design handles rand amounts, bank statement formats and local payment providers, and is built for provider test environments first.",
+   "tech": [
+    "TypeScript",
+    "PostgreSQL",
+    "Ledger-style data model",
+    "Provider adapters",
+    "Webhooks",
+    "Reconciliation rules"
+   ]
   },
   {
    "id": "P7",
@@ -837,7 +891,16 @@
    ],
    "screenshots": [],
    "stack": null,
-   "caseStudy": null
+   "caseStudy": null,
+   "sa": "Private practices and clinics in South Africa manage bookings, medical aid details and consent while handling health information, which POPIA treats as special personal information. The design builds in consent records, minimal data and access logging from the start.",
+   "tech": [
+    "TypeScript",
+    "PostgreSQL",
+    "Encrypted fields",
+    "SMS / email gateways",
+    "Role and purpose-based access",
+    "Audit logging"
+   ]
   },
   {
    "id": "P8",
@@ -953,7 +1016,16 @@
    ],
    "screenshots": [],
    "stack": null,
-   "caseStudy": null
+   "caseStudy": null,
+   "sa": "Farms and facilities face load-shedding, drought and water pressure, often far from reliable connectivity. The design brings pump, borehole, tank and solar or generator readings together, and keeps working with intermittent connections.",
+   "tech": [
+    "Python",
+    "TypeScript",
+    "Time-series database",
+    "MQTT / HTTP ingestion",
+    "Map components",
+    "SMS alerting"
+   ]
   }
  ]
 }
