@@ -5,6 +5,7 @@ import json, re, html, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mockups as MK
+import cardvis as CV
 R = Path(__file__).resolve().parent.parent
 D = json.loads((R/'work/data/products.json').read_text())
 ST = D['statuses']; P = D['products']
@@ -16,6 +17,7 @@ TAIL = '''  <footer id="site-footer"></footer>
 </body>
 </html>
 '''
+PVMAP = {'ai-automation-platform':'ai','erp-operations-platform':'erp','security-digital-trust-platform':'security','business-intelligence-platform':'bi','industrial-supply-chain-platform':'industrial','fintech-payment-platform':'fintech','healthcare-administration-platform':'health','agriculture-energy-infrastructure-platform':'agri'}
 LINKS = [('github','Source repository'),('live','Launch live demo'),('demo','Open demo environment'),('video','Watch demo video'),('docs','Read documentation')]
 
 
@@ -35,6 +37,16 @@ def head(p):
 
 def badge(s): return '<span class="wk-st wk-st-%s">%s</span>' % (s, e(ST[s]['label']))
 
+TRY = {
+ 'ai-automation-platform': ['Open the review queue and select an invoice. Correct a low-confidence field and watch the VAT check update.', 'Approve, send back or reject. The queue and audit history change with each decision.', 'In Workflows, change the approval threshold in rand and see where documents route.', 'Open Exceptions to assign and resolve items that need a person.'],
+ 'erp-operations-platform': ['Open a requisition and check it against the department budget and approval limit.', 'Approve it, create the purchase order, then receive goods to move stock.', 'In Inventory, issue stock and watch the reorder flag and movement history.', 'Open a supplier to see its tax clearance status.'],
+ 'security-digital-trust-platform': ['Open the incident and work through the response actions. It can only be closed after both are done.', 'Select an identity to change a role, require MFA or disable the account.', 'Tick permissions in the role matrix.', 'Keep or revoke access in the access review.'],
+ 'business-intelligence-platform': ['Change the period, region or business unit and watch every figure and chart recalculate.', 'Drill down from a region into its branches.', 'Compare actual, forecast and last year, with the method and range stated.', 'Refresh a stale data source, then download the CSV report.'],
+ 'industrial-supply-chain-platform': ['Select a site, then an asset, to see its condition and maintenance history.', 'Raise a work order from the asset and move it from open to completed.', 'Complete or defer a preventive maintenance task and see the next due date.', 'Issue a part from the warehouse and acknowledge an alert.'],
+ 'fintech-payment-platform': ['Open a payment to see its event history. Release, decline or refund it.', 'In Reconciliation, pick a bank line and a ledger entry, then match them. A difference creates an exception.', 'Record a payment against an invoice or send a reminder.', 'Download the daily summary as CSV.'],
+ 'healthcare-administration-platform': ['Book a free slot in the schedule, then check the patient in or cancel.', 'Open a synthetic patient record. Tabs change with the role you preview under Access.', 'Move a referral through received, booked and completed.', 'Queue appointment reminders and see them in the communication history.'],
+ 'agriculture-energy-infrastructure-platform': ['Select a site and change the reading range between 24 hours, 7 days and 30 days.', 'In Energy, change the load-shedding scenario and see fuel and backup demand change.', 'Acknowledge and resolve an incident.', 'Schedule maintenance from an asset and mark it done.']}
+
 def detail(p, i):
     prev, nxt = P[i-1], P[(i+1) % len(P)]
     lis = lambda a: ''.join('<li>%s</li>' % e(x) for x in a)
@@ -44,10 +56,17 @@ def detail(p, i):
     tags = ''.join('<span>%s</span>' % e(t) for t in p['tags'])
     if p.get('screenshots'):
         vis = '<div class="wk-shots">%s</div>' % ''.join('<figure><img src="../../%s" alt="%s" loading="lazy"></figure>' % (e(x['src']), e(x['alt'])) for x in p['screenshots'])
+        tryl = ''
         vcap = 'Screenshots of the application.'
     else:
-        vis = MK.M[p['slug']]()
-        vcap = 'Illustrative interface mockup with synthetic data. It shows the intended design, not a running application.'
+        mod = R/('assets/js/pv/%s.js' % PVMAP[p['slug']])
+        if mod.exists():
+            vis = '<div class="wk-frame-wrap"><iframe class="wk-frame" src="preview/%s.html" title="Interactive preview of %s, using synthetic data" loading="lazy"></iframe></div><p class="wk-frame-open"><a href="preview/%s.html" target="_blank" rel="noopener">Open the preview full screen</a></p>' % (p['slug'], e(p['title']), p['slug'])
+            vcap = 'Interactive concept preview. Every record is synthetic demonstration data, and nothing here connects to a real service.'
+            tryl = '<div class="wk-try"><h3 class="wk-sub">Try it in the preview</h3><ul>' + ''.join('<li>%s</li>' % e(t) for t in TRY[p['slug']]) + '</ul></div>'
+        else:
+            vis = MK.M[p['slug']]()
+            vcap = 'Illustrative interface mockup with synthetic data.'
     stack = p.get('stack')
     stackblock = ('<h3 class="wk-sub">Technology stack</h3><p class="wk-tags">%s</p>' % ''.join('<span>%s</span>' % e(t) for t in stack)) if stack else ('<h3 class="wk-sub">Technology direction</h3><p class="wk-tags">%s</p>' % ''.join('<span>%s</span>' % e(t) for t in p.get('tech', [])))
     avail = [(k, l) for k, l in LINKS if p['links'].get(k)]
@@ -56,7 +75,7 @@ def detail(p, i):
     if avail:
         linkblock = '<div class="svc-hero-actions">%s</div>' % ''.join('<a class="btn btn-outline-accent btn-lg" href="%s" rel="noopener">%s</a>' % (e(src[k]), l) for k, l in avail)
     else:
-        linkblock = '<p class="wk-none">There is no live application, repository or documentation to link yet. This section lists them as soon as a verified destination exists.</p>'
+        linkblock = '<p class="wk-none">The interactive preview above is the current demonstration. A verified live demonstration, repository and documentation will be linked here when they exist.</p>'
     ref = e(p['title']).replace(' ', '%20').replace('&amp;', '%26')
     return '''<main id="main-content" class="jd" style="--pa:%(accent)s">
     <section class="svc-hero" aria-label="Product hero">
@@ -83,7 +102,7 @@ def detail(p, i):
       <div class="container">
         <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>Product interface</p>
         <h2 id="interface-h">What it looks like</h2>
-        <figure class="wk-mock">%(vis)s<figcaption>%(vcap)s</figcaption></figure>
+        <figure class="wk-mock">%(vis)s<figcaption>%(vcap)s</figcaption></figure>%(tryl)s
       </div>
     </section>
 
@@ -170,7 +189,7 @@ def detail(p, i):
   </main>
 ''' % dict(accent=p['accent'], cat=e(p['category']), typ=e(p['type']), title=e(p['title']), short=e(p['short']), badge=badge(p['status']), note=e(ST[p['status']]['note']),
            ref=ref, user0=e(p['users'][0].split(' that ')[0].split(' who ')[0]), demo='Available' if (p['links'].get('live') or p['links'].get('demo')) else 'Not linked yet',
-           vis=vis, vcap=vcap, sa=e(p['sa']), problem=e(p['problem']), solution=e(p['solution']), users=lis(p['users']), steps=steps, feats=feats, arch=arch, stackblock=stackblock,
+           vis=vis, vcap=vcap, tryl=tryl, sa=e(p['sa']), problem=e(p['problem']), solution=e(p['solution']), users=lis(p['users']), steps=steps, feats=feats, arch=arch, stackblock=stackblock,
            integ=lis(p['integrations']), sec=lis(p['security']), value=lis(p['value']), tags=tags, cons=lis(p['constraints']), links=linkblock,
            ps=prev['slug'], pt=e(prev['title']), ns=nxt['slug'], nt=e(nxt['title']))
 
@@ -191,10 +210,10 @@ def page(p, i):
 
 def card(p):
     return ('<a class="wk-card wk-pipe-card" href="products/%s.html" data-status="%s" style="--pa:%s">'
-            '<div class="wk-pipe-vis" aria-hidden="true"><div class="wk-mini">%s</div></div>'
+            '<div class="wk-pipe-vis" aria-hidden="true">%s</div>'
             '<div class="wk-card-body"><p class="wk-card-meta">%s<span>%s</span></p><h3>%s</h3><p>%s</p>'
             '<p class="wk-tags">%s</p><span class="wk-card-more">Explore the solution <span aria-hidden="true">&rarr;</span></span></div></a>') % (
-        p['slug'], p['status'], p['accent'], MK.M[p['slug']](), badge(p['status']), e(p['type']), e(p['title']), e(p['short']), ''.join('<span>%s</span>' % e(t) for t in p['tags']))
+        p['slug'], p['status'], p['accent'], CV.V[p['slug']](), badge(p['status']), e(p['type']), e(p['title']), e(p['short']), ''.join('<span>%s</span>' % e(t) for t in p['tags']))
 
 def section():
     return '''<!-- products:start (generated by tools/build-products.py) -->
@@ -209,6 +228,17 @@ def section():
     </section>
     <!-- products:end -->''' % ''.join(card(p) for p in P)
 
+(R/'work/products/preview').mkdir(exist_ok=True)
+for p in P:
+    mod = PVMAP[p['slug']]
+    if (R/('assets/js/pv/%s.js' % mod)).exists():
+        (R/'work/products/preview'/('%s.html' % p['slug'])).write_text('''<!doctype html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>%s | Interactive preview | Mapengo Innovations</title><link rel="stylesheet" href="../../../assets/css/pv.css">
+<style>html,body{height:100%%;margin:0;background:#101216}.pv{height:100%%;min-height:0;border:0}.pv-body{min-height:0}noscript{color:#ccc;font:14px system-ui;padding:24px;display:block}</style></head>
+<body><div id="pv-root" aria-label="Interactive preview"></div><noscript>The interactive preview needs JavaScript.</noscript>
+<script src="../../../assets/js/pv/core.js"></script><script src="../../../assets/js/pv/%s.js"></script></body></html>
+''' % (e(p['title']), mod))
 for i, p in enumerate(P):
     (R/'work/products'/('%s.html' % p['slug'])).write_text(page(p, i))
 idx = (R/'work/index.html').read_text()
