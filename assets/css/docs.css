@@ -31,3 +31,13 @@ body.mx-site .dx-cta { border: 1px solid var(--mx-border); padding: 28px; displa
 body.mx-site .dx-empty { color: var(--mx-text-dim); padding: 24px 0; }
 @media (max-width: 960px) { body.mx-site .dx-wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } body.mx-site .dx-toc { position: static; max-height: none; } body.mx-site .dx-toc nav { max-height: 180px; overflow: auto; border: 1px solid var(--mx-border); } body.mx-site .dx-top { padding-top: 96px; } body.mx-site .dx-flow { grid-template-columns: minmax(0, 1fr); } body.mx-site .dx-dl { grid-template-columns: minmax(0, 1fr); } body.mx-site .dx-dl dt { border-bottom: 0; padding-bottom: 0; } }
 body.mx-site .dx-top h1 { font-size: clamp(2rem, 3.6vw, 3rem); max-width: 28ch; line-height: 1.12; }
+
+body.mx-site .dx-tag { display: inline-block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border: 1px solid var(--mx-border); color: var(--mx-text-dim); margin-bottom: 14px; }
+body.mx-site .dx-tag.a { color: #6cb2ff; border-color: #2c4a6e; } body.mx-site .dx-tag.b { color: #e0a84a; border-color: #5b4520; } body.mx-site .dx-tag.c { color: #4cc38a; border-color: #1f5a3f; } body.mx-site .dx-tag.d { color: #8b95a6; }
+body.mx-site .dx-ev { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; } body.mx-site .dx-ev > div { border: 1px solid var(--mx-border); padding: 14px; background: #0d0f13; } body.mx-site .dx-ev p { font-size: .88rem; margin: 6px 0 0; }
+body.mx-site .dx-sec h3 { font-size: 1.05rem; margin: 26px 0 10px; color: var(--mx-text); }
+body.mx-site .dx-dg { max-width: 1000px; }
+body.mx-site .dx-pn { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; padding-top: 16px; border-top: 1px dashed var(--mx-border); } body.mx-site .dx-pn a { color: var(--mx-text-dim); text-decoration: none; font-size: .9rem; } body.mx-site .dx-pn a:hover { color: var(--pa); }
+body.mx-site .dx-nav > summary { display: none; list-style: none; cursor: pointer; padding: 10px 12px; border: 1px solid var(--mx-border); color: var(--mx-text); }
+@media (max-width: 960px) { body.mx-site .dx-nav > summary { display: block; } body.mx-site .dx-ev { grid-template-columns: repeat(2, minmax(0, 1fr)); } body.mx-site .dx-toc nav { max-height: none; border: 0; } }
+@media (max-width: 520px) { body.mx-site .dx-ev { grid-template-columns: minmax(0, 1fr); } }

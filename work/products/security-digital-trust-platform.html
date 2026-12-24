@@ -36,7 +36,7 @@
 <body class="mx-site mx-dark">
   <header id="site-header"></header>
   <script src="../../assets/js/components.js"></script>
-  <main id="main-content" class="jd" style="--pa:#e5645a">
+  <main id="main-content" class="jd" data-hero="center" style="--pa:#e5645a;--fh:820px">
     <section class="svc-hero" aria-label="Product hero">
       <div class="container">
         <a class="cs-back" href="../index.html#solutions">&larr; All work</a>
@@ -59,50 +59,43 @@
 
     <section class="cx-section" aria-labelledby="interface-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>Product interface</p>
-        <h2 id="interface-h">What it looks like</h2>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>An investigation, start to finish</p>
+        <h2 id="interface-h">Events, identities and the response, in one case</h2>
         <figure class="wk-mock"><div class="wk-frame-wrap"><iframe class="wk-frame" src="preview/security-digital-trust-platform.html" title="Interactive preview of Cybersecurity &amp; Digital Trust Platform, using synthetic data" loading="lazy"></iframe></div><p class="wk-frame-open"><a href="preview/security-digital-trust-platform.html" target="_blank" rel="noopener">Open the preview full screen</a></p><figcaption>Interactive concept preview. Every record is synthetic demonstration data, and nothing here connects to a real service.</figcaption></figure><div class="wk-try"><h3 class="wk-sub">Try it in the preview</h3><ul><li>Open the incident and work through the response actions. It can only be closed after both are done.</li><li>Select an identity to change a role, require MFA or disable the account.</li><li>Tick permissions in the role matrix.</li><li>Keep or revoke access in the access review.</li></ul></div>
       </div>
     </section>
 
     <section class="cx-section alt" aria-labelledby="prob-h">
-      <div class="container wk-two">
+      <div class="container wk-two v-quote">
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>The problem</p><h2 id="prob-h">What it addresses</h2><p class="cx-lead">Organisations struggle to answer basic questions: who has access to what, who changed this record, and was that sign-in normal?</p></div>
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>The solution</p><h2>How we approach it</h2><p class="cx-lead">A security management demonstration that brings identity, permissions, event monitoring and audit trails together, with alerts for unusual activity.</p></div>
       </div>
     </section>
 
-    <section class="cx-section" aria-labelledby="sa-h">
+<section class="cx-section px-sigsec" aria-labelledby="sig-h"><div class="container"><p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>Permissions</p><h2 id="sig-h">Who can do what, in plain view</h2><div class="dx-tw px-mx"><table class="dx-t"><thead><tr><th>Role</th><th>View events</th><th>Open case</th><th>Isolate account</th><th>Close case</th></tr></thead><tbody><tr><th scope="row">Analyst</th><td>Yes</td><td>Yes</td><td>Request</td><td>No</td></tr><tr><th scope="row">Responder</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Request</td></tr><tr><th scope="row">Lead</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Auditor</th><td>Read only</td><td>Read only</td><td>No</td><td>No</td></tr></tbody></table></div><p class="px-note">Illustrative role design. Every action is written to an audit record.</p></div></section>
+    <section class="cx-section alt" aria-labelledby="feat-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>South African context</p>
-        <h2 id="sa-h">Designed for local conditions</h2>
-        <p class="cx-lead">POPIA places clear duties on organisations that hold personal information. The platform is designed to help answer the practical questions that follow: who can see personal data, who changed it, and how quickly an unusual access is noticed.</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Core functionality</p>
+        <h2 id="feat-h">What it does</h2>
+        <div class="wk-feats f-cols2"><article><h3>Identity management</h3><p>Central user records, onboarding and offboarding.</p></article><article><h3>Roles and permissions</h3><p>Defines who can do what, and shows who has what.</p></article><article><h3>Authentication workflows</h3><p>Multi-factor sign-in and recovery flows.</p></article><article><h3>Event monitoring</h3><p>Collects sign-in and change events in one timeline.</p></article><article><h3>Audit trails</h3><p>Tamper-evident record of who changed what and when.</p></article><article><h3>Alerts and reporting</h3><p>Flags unusual activity and produces access reviews.</p></article></div>
       </div>
     </section>
 
     <section class="cx-section" aria-labelledby="users-h">
       <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Intended users</p><h2 id="users-h">Who uses it</h2><ul class="px-points"><li>Security and IT administrators</li><li>Compliance officers</li><li>Department managers reviewing access</li><li>Auditors needing a trustworthy record</li></ul></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>How it works</p><h2>The core flow</h2><ol class="wk-steps"><li><span class="wk-step-n">1</span><span>A user signs in through a defined authentication flow</span></li><li><span class="wk-step-n">2</span><span>Events are recorded in the audit trail</span></li><li><span class="wk-step-n">3</span><span>Rules flag unusual activity</span></li><li><span class="wk-step-n">4</span><span>An administrator reviews and acts</span></li></ol></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>Intended users</p><h2 id="users-h">Who uses it</h2><ul class="px-points"><li>Security and IT administrators</li><li>Compliance officers</li><li>Department managers reviewing access</li><li>Auditors needing a trustworthy record</li></ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>How it works</p><h2>The core flow</h2><ol class="wk-steps"><li><span class="wk-step-n">1</span><span>A user signs in through a defined authentication flow</span></li><li><span class="wk-step-n">2</span><span>Events are recorded in the audit trail</span></li><li><span class="wk-step-n">3</span><span>Rules flag unusual activity</span></li><li><span class="wk-step-n">4</span><span>An administrator reviews and acts</span></li></ol></div>
       </div>
     </section>
 
-    <section class="cx-section alt" aria-labelledby="feat-h">
-      <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Core functionality</p>
-        <h2 id="feat-h">What it does</h2>
-        <div class="wk-feats"><article><h3>Identity management</h3><p>Central user records, onboarding and offboarding.</p></article><article><h3>Roles and permissions</h3><p>Defines who can do what, and shows who has what.</p></article><article><h3>Authentication workflows</h3><p>Multi-factor sign-in and recovery flows.</p></article><article><h3>Event monitoring</h3><p>Collects sign-in and change events in one timeline.</p></article><article><h3>Audit trails</h3><p>Tamper-evident record of who changed what and when.</p></article><article><h3>Alerts and reporting</h3><p>Flags unusual activity and produces access reviews.</p></article></div>
-      </div>
-    </section>
-
-    <section class="cx-section" aria-labelledby="arch-h">
+    <section class="cx-section alt" aria-labelledby="arch-h">
       <div class="container wk-two">
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">09</span>Architecture direction</p><h2 id="arch-h">How it is put together</h2><dl class="wk-arch"><div><dt>Interface</dt><dd>Administrative console with timeline, role matrix and alert views</dd></div><div><dt>Event pipeline</dt><dd>Ingestion service with validation and append-only storage</dd></div><div><dt>Rules</dt><dd>Configurable detection rules with explanations for each alert</dd></div><div><dt>Data</dt><dd>Relational store for identities and roles; append-only event store</dd></div></dl><h3 class="wk-sub">Technology direction</h3><p class="wk-tags"><span>TypeScript</span><span>PostgreSQL</span><span>Append-only event store</span><span>OIDC / SAML sign-in</span><span>Rule engine</span><span>Alerting channels</span></p></div>
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Potential integrations</p><h2>What it connects to</h2><ul class="px-points"><li>Identity providers and single sign-on</li><li>Email and messaging for alerts</li><li>Log sources from business applications</li><li>Ticketing systems</li></ul></div>
       </div>
     </section>
 
-    <section class="cx-section alt" aria-labelledby="sec-h">
+    <section class="cx-section" aria-labelledby="sec-h">
       <div class="container wk-two">
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">11</span>Security considerations</p><h2 id="sec-h">Protecting the data</h2><ul class="px-points"><li>Least-privilege roles for the platform itself</li><li>Audit entries that cannot be edited by their subjects</li><li>Secrets kept out of source code and logs</li><li>This is a software design. It is not a certified security product and does not replace professional security services</li></ul></div>
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">12</span>Business value</p><h2>Why it matters</h2><ul class="px-points"><li>Answers to who had access and what changed</li><li>Faster access reviews</li><li>Earlier sight of unusual sign-ins</li><li>A clear record for audits</li></ul>
@@ -110,9 +103,17 @@
       </div>
     </section>
 
+    <section class="cx-section alt" aria-labelledby="sa-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>South African context</p>
+        <h2 id="sa-h">Designed for local conditions</h2>
+        <p class="cx-lead">POPIA places clear duties on organisations that hold personal information. The platform is designed to help answer the practical questions that follow: who can see personal data, who changed it, and how quickly an unusual access is noticed.</p>
+      </div>
+    </section>
+
     <section class="cx-section" aria-labelledby="limits-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>Scope and limits</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">14</span>Scope and limits</p>
         <h2 id="limits-h">What to know</h2>
         <ul class="px-points"><li>This is a software demonstration. It is not a certified security product and does not replace professional security services.</li><li>No security claim will be made without independent verification.</li></ul>
       </div>
@@ -120,7 +121,7 @@
 
     <section class="cx-section alt" aria-labelledby="links-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">14</span>Application and source</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">15</span>Application and source</p>
         <h2 id="links-h">Demonstration, code and documentation</h2>
         <p class="wk-none">The interactive preview above is the current demonstration. Read the <a href="security-digital-trust-platform-docs.html">technical documentation</a> for the reference architecture, data model and API design. A verified live demonstration, repository and documentation will be linked here when they exist.</p>
       </div>
