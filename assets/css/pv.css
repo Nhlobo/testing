@@ -198,3 +198,4 @@
 .gx-side { display: grid; gap: 14px; align-content: start; }
 .pv-grid > *, .pv-card > * { min-width: 0; } .er-head { min-width: 0; }
 @media (max-width: 860px) { .px-pane, .px-split { overflow: visible; min-height: 0; } .px-split { height: auto !important; } }
+@media (max-width: 860px) { .px-pane { overflow-x: auto; } .gx-bg { padding: 8px; } }
