@@ -36,7 +36,7 @@
 <body class="mx-site mx-dark">
   <header id="site-header"></header>
   <script src="../../assets/js/components.js"></script>
-  <main id="main-content" class="jd" style="--pa:#e0a84a">
+  <main id="main-content" class="jd" data-hero="split" style="--pa:#e0a84a;--fh:780px">
     <section class="svc-hero" aria-label="Product hero">
       <div class="container">
         <a class="cs-back" href="../index.html#solutions">&larr; All work</a>
@@ -59,60 +59,61 @@
 
     <section class="cx-section" aria-labelledby="interface-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>Product interface</p>
-        <h2 id="interface-h">What it looks like</h2>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>One purchase order, end to end</p>
+        <h2 id="interface-h">From requisition to approval, purchasing and goods receipt</h2>
         <figure class="wk-mock"><div class="wk-frame-wrap"><iframe class="wk-frame" src="preview/erp-operations-platform.html" title="Interactive preview of ERP &amp; Business Operations Platform, using synthetic data" loading="lazy"></iframe></div><p class="wk-frame-open"><a href="preview/erp-operations-platform.html" target="_blank" rel="noopener">Open the preview full screen</a></p><figcaption>Interactive concept preview. Every record is synthetic demonstration data, and nothing here connects to a real service.</figcaption></figure><div class="wk-try"><h3 class="wk-sub">Try it in the preview</h3><ul><li>Open a requisition and check it against the department budget and approval limit.</li><li>Approve it, create the purchase order, then receive goods to move stock.</li><li>In Inventory, issue stock and watch the reorder flag and movement history.</li><li>Open a supplier to see its tax clearance status.</li></ul></div>
       </div>
     </section>
 
-    <section class="cx-section alt" aria-labelledby="prob-h">
-      <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>The problem</p><h2 id="prob-h">What it addresses</h2><p class="cx-lead">Growing businesses often run procurement in one spreadsheet, stock in another and approvals over WhatsApp. Nobody has one reliable view of what is happening.</p></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>The solution</p><h2>How we approach it</h2><p class="cx-lead">An integrated platform where departments work from the same records, approvals follow defined rules and management sees operations in one place.</p></div>
+<section class="cx-section px-sigsec" aria-labelledby="sig-h"><div class="container"><p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>Lifecycle</p><h2 id="sig-h">Six stages, one record</h2><ol class="px-strip"><li><b>Requisition</b><span>Raised by a department</span></li><li><b>Approval</b><span>By value and budget</span></li><li><b>Order</b><span>Sent to supplier</span></li><li><b>Goods received</b><span>Checked against the order</span></li><li><b>Invoice match</b><span>Three-way check</span></li><li><b>Closed</b><span>Audit trail kept</span></li></ol></div></section>
+    <section class="cx-section" aria-labelledby="prob-h">
+      <div class="container wk-two v-r37">
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>The problem</p><h2 id="prob-h">What it addresses</h2><p class="cx-lead">Growing businesses often run procurement in one spreadsheet, stock in another and approvals over WhatsApp. Nobody has one reliable view of what is happening.</p></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>The solution</p><h2>How we approach it</h2><p class="cx-lead">An integrated platform where departments work from the same records, approvals follow defined rules and management sees operations in one place.</p></div>
       </div>
     </section>
 
-    <section class="cx-section" aria-labelledby="sa-h">
-      <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>South African context</p>
-        <h2 id="sa-h">Designed for local conditions</h2>
-        <p class="cx-lead">Small and medium businesses here often run on spreadsheets and an accounting package. The platform is designed around South African needs: VAT-aware purchasing, supplier details such as CIPC and tax numbers, BBBEE documentation on supplier records, and approval flows that match how owner-managed firms actually sign off.</p>
-      </div>
-    </section>
-
-    <section class="cx-section" aria-labelledby="users-h">
+    <section class="cx-section alt" aria-labelledby="users-h">
       <div class="container wk-two">
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Intended users</p><h2 id="users-h">Who uses it</h2><ul class="px-points"><li>Business owners and general managers</li><li>Procurement and finance staff</li><li>Department heads who raise and approve requests</li><li>Warehouse and HR administrators</li></ul></div>
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>How it works</p><h2>The core flow</h2><ol class="wk-steps"><li><span class="wk-step-n">1</span><span>A department raises a request</span></li><li><span class="wk-step-n">2</span><span>The workflow applies the approval rules</span></li><li><span class="wk-step-n">3</span><span>Procurement, stock and finance records update together</span></li><li><span class="wk-step-n">4</span><span>Managers see the result on their dashboard</span></li></ol></div>
       </div>
     </section>
 
-    <section class="cx-section alt" aria-labelledby="feat-h">
+    <section class="cx-section" aria-labelledby="feat-h">
       <div class="container">
         <p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Core functionality</p>
         <h2 id="feat-h">What it does</h2>
-        <div class="wk-feats"><article><h3>Procurement</h3><p>Requisitions, quotes, purchase orders and goods received.</p></article><article><h3>Supplier management</h3><p>Supplier records, documents and performance history.</p></article><article><h3>Inventory</h3><p>Stock levels, locations and reorder points.</p></article><article><h3>Financial operations</h3><p>Budgets, invoices and payment approvals.</p></article><article><h3>Employee management</h3><p>Staff records, leave and departmental structure.</p></article><article><h3>Approval workflows</h3><p>Rules that route each request by value and department.</p></article></div>
+        <div class="wk-feats f-num"><article><h3>Procurement</h3><p>Requisitions, quotes, purchase orders and goods received.</p></article><article><h3>Supplier management</h3><p>Supplier records, documents and performance history.</p></article><article><h3>Inventory</h3><p>Stock levels, locations and reorder points.</p></article><article><h3>Financial operations</h3><p>Budgets, invoices and payment approvals.</p></article><article><h3>Employee management</h3><p>Staff records, leave and departmental structure.</p></article><article><h3>Approval workflows</h3><p>Rules that route each request by value and department.</p></article></div>
+      </div>
+    </section>
+
+    <section class="cx-section alt" aria-labelledby="sa-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">09</span>South African context</p>
+        <h2 id="sa-h">Designed for local conditions</h2>
+        <p class="cx-lead">Small and medium businesses here often run on spreadsheets and an accounting package. The platform is designed around South African needs: VAT-aware purchasing, supplier details such as CIPC and tax numbers, BBBEE documentation on supplier records, and approval flows that match how owner-managed firms actually sign off.</p>
       </div>
     </section>
 
     <section class="cx-section" aria-labelledby="arch-h">
       <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">09</span>Architecture direction</p><h2 id="arch-h">How it is put together</h2><dl class="wk-arch"><div><dt>Interface</dt><dd>Modular web application with a shared navigation and permission model</dd></div><div><dt>Services</dt><dd>Domain modules for procurement, inventory, finance and HR sharing one data model</dd></div><div><dt>Data</dt><dd>Relational database with enforced constraints</dd></div><div><dt>Reporting</dt><dd>Read-optimised views for dashboards and exports</dd></div></dl><h3 class="wk-sub">Technology direction</h3><p class="wk-tags"><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>REST APIs</span><span>Role-based access</span><span>Scheduled reporting jobs</span></p></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Potential integrations</p><h2>What it connects to</h2><ul class="px-points"><li>Accounting packages</li><li>Banking and payment providers</li><li>Payroll services</li><li>E-commerce and point-of-sale systems</li><li>Document signing</li></ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Architecture direction</p><h2 id="arch-h">How it is put together</h2><dl class="wk-arch"><div><dt>Interface</dt><dd>Modular web application with a shared navigation and permission model</dd></div><div><dt>Services</dt><dd>Domain modules for procurement, inventory, finance and HR sharing one data model</dd></div><div><dt>Data</dt><dd>Relational database with enforced constraints</dd></div><div><dt>Reporting</dt><dd>Read-optimised views for dashboards and exports</dd></div></dl><h3 class="wk-sub">Technology direction</h3><p class="wk-tags"><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>REST APIs</span><span>Role-based access</span><span>Scheduled reporting jobs</span></p></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">11</span>Potential integrations</p><h2>What it connects to</h2><ul class="px-points"><li>Accounting packages</li><li>Banking and payment providers</li><li>Payroll services</li><li>E-commerce and point-of-sale systems</li><li>Document signing</li></ul></div>
       </div>
     </section>
 
     <section class="cx-section alt" aria-labelledby="sec-h">
       <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">11</span>Security considerations</p><h2 id="sec-h">Protecting the data</h2><ul class="px-points"><li>Role-based access control by department and module</li><li>Approval limits enforced by the system</li><li>Change history on financial and stock records</li><li>Separation of duties between request, approval and payment</li></ul></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">12</span>Business value</p><h2>Why it matters</h2><ul class="px-points"><li>One set of records across departments</li><li>Approvals that follow written rules</li><li>Fewer stock-outs and duplicate orders</li><li>Management reporting without manual consolidation</li></ul>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">12</span>Security considerations</p><h2 id="sec-h">Protecting the data</h2><ul class="px-points"><li>Role-based access control by department and module</li><li>Approval limits enforced by the system</li><li>Change history on financial and stock records</li><li>Separation of duties between request, approval and payment</li></ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>Business value</p><h2>Why it matters</h2><ul class="px-points"><li>One set of records across departments</li><li>Approvals that follow written rules</li><li>Fewer stock-outs and duplicate orders</li><li>Management reporting without manual consolidation</li></ul>
         <p class="wk-tags"><span>ERP</span><span>Operations</span><span>Role-based access</span></p></div>
       </div>
     </section>
 
     <section class="cx-section" aria-labelledby="limits-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>Scope and limits</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">14</span>Scope and limits</p>
         <h2 id="limits-h">What to know</h2>
         <ul class="px-points"><li>Demonstration data will be synthetic.</li><li>It will be a demonstration of an integrated design, not a finished replacement for an accounting package.</li></ul>
       </div>
@@ -120,7 +121,7 @@
 
     <section class="cx-section alt" aria-labelledby="links-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">14</span>Application and source</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">15</span>Application and source</p>
         <h2 id="links-h">Demonstration, code and documentation</h2>
         <p class="wk-none">The interactive preview above is the current demonstration. Read the <a href="erp-operations-platform-docs.html">technical documentation</a> for the reference architecture, data model and API design. A verified live demonstration, repository and documentation will be linked here when they exist.</p>
       </div>

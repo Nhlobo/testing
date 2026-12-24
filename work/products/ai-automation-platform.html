@@ -36,7 +36,7 @@
 <body class="mx-site mx-dark">
   <header id="site-header"></header>
   <script src="../../assets/js/components.js"></script>
-  <main id="main-content" class="jd" style="--pa:#7aa2ff">
+  <main id="main-content" class="jd" data-hero="inline" style="--pa:#7aa2ff;--fh:800px">
     <section class="svc-hero" aria-label="Product hero">
       <div class="container">
         <a class="cs-back" href="../index.html#solutions">&larr; All work</a>
@@ -59,50 +59,43 @@
 
     <section class="cx-section" aria-labelledby="interface-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>Product interface</p>
-        <h2 id="interface-h">What it looks like</h2>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>The review workspace</p>
+        <h2 id="interface-h">A document, its extracted fields and the decision, side by side</h2>
         <figure class="wk-mock"><div class="wk-frame-wrap"><iframe class="wk-frame" src="preview/ai-automation-platform.html" title="Interactive preview of Enterprise AI &amp; Intelligent Automation Platform, using synthetic data" loading="lazy"></iframe></div><p class="wk-frame-open"><a href="preview/ai-automation-platform.html" target="_blank" rel="noopener">Open the preview full screen</a></p><figcaption>Interactive concept preview. Every record is synthetic demonstration data, and nothing here connects to a real service.</figcaption></figure><div class="wk-try"><h3 class="wk-sub">Try it in the preview</h3><ul><li>Open the review queue and select an invoice. Correct a low-confidence field and watch the VAT check update.</li><li>Approve, send back or reject. The queue and audit history change with each decision.</li><li>In Workflows, change the approval threshold in rand and see where documents route.</li><li>Open Exceptions to assign and resolve items that need a person.</li></ul></div>
       </div>
     </section>
 
-    <section class="cx-section alt" aria-labelledby="prob-h">
-      <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>The problem</p><h2 id="prob-h">What it addresses</h2><p class="cx-lead">Many organisations still move documents, approvals and updates by hand. Teams retype invoices, chase sign-offs by email and cannot see where work is stuck. A chatbot does not fix that.</p></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>The solution</p><h2>How we approach it</h2><p class="cx-lead">A platform where AI reads incoming documents, extracts the fields that matter, and starts a defined workflow. People approve what needs approval, and every step is recorded.</p></div>
-      </div>
-    </section>
-
-    <section class="cx-section" aria-labelledby="sa-h">
-      <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>South African context</p>
-        <h2 id="sa-h">Designed for local conditions</h2>
-        <p class="cx-lead">Many South African finance and admin teams still process invoices, claims and forms by hand across email and WhatsApp. Documents arrive in many formats, in English and other languages, and often as phone photos. The design accepts that reality and keeps rand amounts, VAT and local document types first-class.</p>
-      </div>
-    </section>
-
+<section class="cx-section px-sigsec" aria-labelledby="sig-h"><div class="container"><p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>Who decides</p><h2 id="sig-h">Automation where it is safe, people where it matters</h2><div class="px-sig"><div><b>Posted automatically</b><span>High confidence, within limit</span><p>Fields read with high confidence and a total inside the approval limit are posted without a person. The thresholds are configurable.</p></div><div><b>Sent to a reviewer</b><span>Low confidence or over limit</span><p>The reviewer sees the document beside the fields, with weak fields marked. They approve, correct or send back.</p></div><div><b>Held as an exception</b><span>Unreadable or inconsistent</span><p>The document waits in a queue with the reason. Nothing is posted until a person resolves it.</p></div></div></div></section>
     <section class="cx-section" aria-labelledby="users-h">
       <div class="container wk-two">
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Intended users</p><h2 id="users-h">Who uses it</h2><ul class="px-points"><li>Finance and operations teams that process invoices, contracts and forms</li><li>Managers who approve work</li><li>Administrators who define workflows and access</li><li>Technology leads who connect other systems</li></ul></div>
-        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>How it works</p><h2>The core flow</h2><ol class="wk-steps"><li><span class="wk-step-n">1</span><span>A document or request arrives</span></li><li><span class="wk-step-n">2</span><span>The system extracts and checks the information</span></li><li><span class="wk-step-n">3</span><span>A workflow routes it to the right person</span></li><li><span class="wk-step-n">4</span><span>A person approves, rejects or corrects it</span></li><li><span class="wk-step-n">5</span><span>The outcome is recorded and the next system is notified</span></li></ol></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>Intended users</p><h2 id="users-h">Who uses it</h2><ul class="px-points"><li>Finance and operations teams that process invoices, contracts and forms</li><li>Managers who approve work</li><li>Administrators who define workflows and access</li><li>Technology leads who connect other systems</li></ul></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>How it works</p><h2>The core flow</h2><ol class="wk-steps"><li><span class="wk-step-n">1</span><span>A document or request arrives</span></li><li><span class="wk-step-n">2</span><span>The system extracts and checks the information</span></li><li><span class="wk-step-n">3</span><span>A workflow routes it to the right person</span></li><li><span class="wk-step-n">4</span><span>A person approves, rejects or corrects it</span></li><li><span class="wk-step-n">5</span><span>The outcome is recorded and the next system is notified</span></li></ol></div>
       </div>
     </section>
 
     <section class="cx-section alt" aria-labelledby="feat-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>Core functionality</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Core functionality</p>
         <h2 id="feat-h">What it does</h2>
-        <div class="wk-feats"><article><h3>Document intake</h3><p>Accepts PDFs, scans and emails and sorts them by type.</p></article><article><h3>Information extraction</h3><p>Reads the fields a process needs and flags low-confidence values for a person to check.</p></article><article><h3>Workflow builder</h3><p>Defines steps, conditions and approvers without code.</p></article><article><h3>Defined AI agents</h3><p>Agents are limited to named tasks, with their permissions and actions logged.</p></article><article><h3>Human approval</h3><p>Nothing consequential happens until a person signs off.</p></article><article><h3>Activity and analytics</h3><p>Shows volume, turnaround time and where work waits.</p></article></div>
+        <div class="wk-feats f-rows"><article><h3>Document intake</h3><p>Accepts PDFs, scans and emails and sorts them by type.</p></article><article><h3>Information extraction</h3><p>Reads the fields a process needs and flags low-confidence values for a person to check.</p></article><article><h3>Workflow builder</h3><p>Defines steps, conditions and approvers without code.</p></article><article><h3>Defined AI agents</h3><p>Agents are limited to named tasks, with their permissions and actions logged.</p></article><article><h3>Human approval</h3><p>Nothing consequential happens until a person signs off.</p></article><article><h3>Activity and analytics</h3><p>Shows volume, turnaround time and where work waits.</p></article></div>
       </div>
     </section>
 
-    <section class="cx-section" aria-labelledby="arch-h">
+    <section class="cx-section" aria-labelledby="prob-h">
+      <div class="container wk-two v-stack">
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>The problem</p><h2 id="prob-h">What it addresses</h2><p class="cx-lead">Many organisations still move documents, approvals and updates by hand. Teams retype invoices, chase sign-offs by email and cannot see where work is stuck. A chatbot does not fix that.</p></div>
+        <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">08</span>The solution</p><h2>How we approach it</h2><p class="cx-lead">A platform where AI reads incoming documents, extracts the fields that matter, and starts a defined workflow. People approve what needs approval, and every step is recorded.</p></div>
+      </div>
+    </section>
+
+    <section class="cx-section alt" aria-labelledby="arch-h">
       <div class="container wk-two">
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">09</span>Architecture direction</p><h2 id="arch-h">How it is put together</h2><dl class="wk-arch"><div><dt>Interface</dt><dd>Web application with a review queue and workflow designer</dd></div><div><dt>Processing</dt><dd>Queue-based services for extraction and workflow steps</dd></div><div><dt>Data</dt><dd>Relational database for records and audit trail; object storage for documents</dd></div><div><dt>AI layer</dt><dd>Model access behind a service boundary so providers can be replaced</dd></div></dl><h3 class="wk-sub">Technology direction</h3><p class="wk-tags"><span>TypeScript</span><span>Python</span><span>PostgreSQL</span><span>Queue workers</span><span>Object storage</span><span>Model providers behind an interface</span></p></div>
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Potential integrations</p><h2>What it connects to</h2><ul class="px-points"><li>Email and shared mailboxes</li><li>Accounting and ERP systems through APIs</li><li>Cloud storage</li><li>Messaging and notification services</li><li>Identity providers for single sign-on</li></ul></div>
       </div>
     </section>
 
-    <section class="cx-section alt" aria-labelledby="sec-h">
+    <section class="cx-section" aria-labelledby="sec-h">
       <div class="container wk-two">
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">11</span>Security considerations</p><h2 id="sec-h">Protecting the data</h2><ul class="px-points"><li>Role-based access to documents and workflows</li><li>Every extraction, edit and approval recorded in an audit trail</li><li>Sensitive fields masked for roles that do not need them</li><li>Clear separation between what an agent can read and what it can change</li></ul></div>
         <div><p class="mx-eyebrow"><span class="mx-eyebrow-i">12</span>Business value</p><h2>Why it matters</h2><ul class="px-points"><li>Less retyping and fewer transcription errors</li><li>Faster turnaround on approvals</li><li>Visibility of where work is stuck</li><li>People stay in control of decisions</li></ul>
@@ -110,9 +103,17 @@
       </div>
     </section>
 
+    <section class="cx-section alt" aria-labelledby="sa-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>South African context</p>
+        <h2 id="sa-h">Designed for local conditions</h2>
+        <p class="cx-lead">Many South African finance and admin teams still process invoices, claims and forms by hand across email and WhatsApp. Documents arrive in many formats, in English and other languages, and often as phone photos. The design accepts that reality and keeps rand amounts, VAT and local document types first-class.</p>
+      </div>
+    </section>
+
     <section class="cx-section" aria-labelledby="limits-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">13</span>Scope and limits</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">14</span>Scope and limits</p>
         <h2 id="limits-h">What to know</h2>
         <ul class="px-points"><li>Demonstration data will be synthetic.</li><li>AI output will be shown with a person able to review it before it takes effect.</li></ul>
       </div>
@@ -120,7 +121,7 @@
 
     <section class="cx-section alt" aria-labelledby="links-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">14</span>Application and source</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">15</span>Application and source</p>
         <h2 id="links-h">Demonstration, code and documentation</h2>
         <p class="wk-none">The interactive preview above is the current demonstration. Read the <a href="ai-automation-platform-docs.html">technical documentation</a> for the reference architecture, data model and API design. A verified live demonstration, repository and documentation will be linked here when they exist.</p>
       </div>

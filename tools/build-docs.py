@@ -5,6 +5,7 @@ import json, re, html, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from docs_data import D, COMMON_DEPLOY
+from docs_data2 import X
 R = Path(__file__).resolve().parent.parent
 P = json.loads((R/'work/data/products.json').read_text())['products']
 e = html.escape
@@ -30,13 +31,69 @@ def erd(ents, rels, accent):
         x, y = pos[i]; s += '<rect x="%d" y="%d" width="%d" height="%d" fill="#151a22" stroke="#313846"/><rect x="%d" y="%d" width="%d" height="26" fill="%s" opacity=".9"/><text x="%d" y="%d" fill="#0d0f13" font-size="13" font-weight="700" font-family="Inter,sans-serif">%s</text>' % (x, y, W, hs[i], x, y, W, accent, x + 10, y + 18, e(n))
         for k, fld in enumerate(f): s += '<text x="%d" y="%d" fill="#cfd6e2" font-size="12" font-family="ui-monospace,Menlo,monospace">%s</text>' % (x + 10, y + 46 + k * 19, e(fld))
     for a, b, lab in rels:
+        def inside(x, y): return any(pos[i][0] - 6 <= x <= pos[i][0] + W + 6 and pos[i][1] - 6 <= y <= pos[i][1] + hs[i] + 6 for i in range(len(ents)))
         mx, my = (cen[a][0] + cen[b][0]) / 2, (cen[a][1] + cen[b][1]) / 2
+        for d in range(0, 50):
+            for sg in (1, -1):
+                t = .5 + sg * d * .01; px, py = cen[a][0] + (cen[b][0] - cen[a][0]) * t, cen[a][1] + (cen[b][1] - cen[a][1]) * t
+                if not inside(px - len(lab) * 3.3, py) and not inside(px + len(lab) * 3.3, py) and not inside(px, py): mx, my = px, py; break
+            else: continue
+            break
         s += '<rect x="%d" y="%d" width="%d" height="16" fill="#0d0f13"/><text x="%d" y="%d" fill="#a7b0bf" font-size="11" text-anchor="middle" font-family="Inter,sans-serif">%s</text>' % (mx - len(lab) * 3.3 - 4, my - 12, len(lab) * 6.6 + 8, mx, my, e(lab))
     return s + '</svg>'
+
+def wrap2(t, n=21):
+    if len(t) <= n: return [t]
+    w = t.split(' '); best = None
+    for i in range(1, len(w)):
+        a, b = ' '.join(w[:i]), ' '.join(w[i:])
+        sc = max(len(a), len(b))
+        if best is None or sc < best[0]: best = (sc, a, b)
+    return [best[1], best[2]]
+KC = {'ui': '#6cb2ff', 'svc': None, 'store': '#e0a84a', 'ext': '#8b95a6', 'dec': None, 'end': None, 'step': None}
+def diagram(spec, accent, zone=None, label='Diagram'):
+    CP, RP, NW, NH = 205, 92, 172, 50
+    cols = max(n[2] for n in spec['nodes']) + 1; rows = max(n[3] for n in spec['nodes']) + 1
+    W, H = cols * CP + 20, rows * RP + 40
+    pos = {n[0]: (20 + n[2] * CP + NW / 2, 30 + n[3] * RP + NH / 2) for n in spec['nodes']}
+    s = '<svg viewBox="0 0 %d %d" role="img" aria-label="%s" class="dx-svg dx-dg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b95a6"/></marker></defs>' % (W, H, e(label))
+    if zone:
+        zl, c0, c1 = zone; x0 = 20 + c0 * CP - 12; x1 = 20 + c1 * CP + NW + 12
+        s += '<rect x="%d" y="6" width="%d" height="%d" fill="none" stroke="%s" stroke-dasharray="6 5" stroke-width="1.5" opacity=".8"/><text x="%d" y="20" fill="%s" font-size="11" font-family="Inter,sans-serif">%s</text>' % (x0, x1 - x0, H - 12, accent, x0 + 8, accent, e(zl))
+    kind = {n[0]: n[4] for n in spec['nodes']}
+    def clip(a, b, k):
+        (ax, ay), (bx, by) = pos[a], pos[b]; dx, dy = bx - ax, by - ay
+        hw, hh = NW / 2 + 3, NH / 2 + 3
+        t = min(hw / abs(dx) if dx else 1e9, hh / abs(dy) if dy else 1e9)
+        return ax + dx * t, ay + dy * t
+    for a, b, lab in spec['edges']:
+        x1, y1 = clip(a, b, kind[a]); x2, y2 = clip(b, a, kind[b])
+        s += '<line x1="%.0f" y1="%.0f" x2="%.0f" y2="%.0f" stroke="#7b8596" stroke-width="1.5" marker-end="url(#ar)"/>' % (x1, y1, x2, y2)
+    for n in spec['nodes']:
+        i, lab, c, r, k = n; x, y = pos[i]; ls = wrap2(lab, 19 if k == 'dec' else 22)
+        if k == 'dec':
+            s += '<polygon points="%d,%d %d,%d %d,%d %d,%d" fill="#151a22" stroke="%s" stroke-width="1.5"/>' % (x, y - 32, x + NW / 2 + 4, y, x, y + 32, x - NW / 2 - 4, y, accent)
+        elif k == 'end':
+            s += '<rect x="%d" y="%d" width="%d" height="%d" rx="24" fill="#151a22" stroke="%s" stroke-width="2"/>' % (x - NW / 2, y - NH / 2, NW, NH, accent)
+        else:
+            col = KC.get(k) or accent
+            s += '<rect x="%d" y="%d" width="%d" height="%d" fill="#151a22" stroke="#3a4352"/><rect x="%d" y="%d" width="4" height="%d" fill="%s"/>' % (x - NW / 2, y - NH / 2, NW, NH, x - NW / 2, y - NH / 2, NH, col)
+            if k == 'store': s += '<text x="%d" y="%d" fill="%s" font-size="9" text-anchor="end" font-family="Inter,sans-serif">DATA</text>' % (x + NW / 2 - 6, y - NH / 2 + 12, col)
+            if k == 'ext': s += '<text x="%d" y="%d" fill="%s" font-size="9" text-anchor="end" font-family="Inter,sans-serif">EXTERNAL</text>' % (x + NW / 2 - 6, y - NH / 2 + 12, col)
+        for j, t in enumerate(ls):
+            s += '<text x="%d" y="%d" fill="#e7eaef" font-size="12.5" font-weight="600" text-anchor="middle" font-family="Inter,sans-serif">%s</text>' % (x + (4 if k not in ('dec', 'end') else 0), y + 4 + (j - (len(ls) - 1) / 2) * 15, e(t))
+    for a, b, lab in spec['edges']:
+        if not lab: continue
+        mx, my = (pos[a][0] + pos[b][0]) / 2, (pos[a][1] + pos[b][1]) / 2
+        s += '<rect x="%.0f" y="%.0f" width="%.0f" height="15" fill="#0d0f13"/><text x="%.0f" y="%.0f" fill="#a7b0bf" font-size="10.5" text-anchor="middle" font-family="Inter,sans-serif">%s</text>' % (mx - len(lab) * 3 - 3, my - 11, len(lab) * 6 + 6, mx, my, e(lab))
+    return s + '</svg>'
+
 def section(i, sid, title, body):
     return '<section class="dx-sec" id="%s" data-s><h2><span>%02d</span>%s</h2>%s</section>' % (sid, i, e(title), body)
 def build(p, d):
     slug, acc = p['slug'], p['accent']
+    x = X[slug]
+    tag = lambda t, k='': '<span class="dx-tag %s">%s</span>' % (k, e(t))
     ul = lambda a: '<ul>%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in a)
     ep = ''.join('<tr><td><span class="dx-m %s">%s</span></td><td><code>%s</code></td><td>%s</td></tr>' % (m.lower(), m, e(pa), e(ds)) for m, pa, ds in d['api'])
     title, req, res = d['ex']
@@ -44,30 +101,35 @@ def build(p, d):
     roles = '<div class="dx-tw"><table class="dx-t"><thead><tr><th>Role</th>%s</tr></thead><tbody>%s</tbody></table></div>' % (''.join('<th>%s</th>' % e(a) for a in d['actions']), ''.join('<tr><th scope="row">%s</th>%s</tr>' % (e(r), ''.join('<td>%s</td>' % ('<span class="y" aria-label="Allowed">&#10003;</span>' if v else '<span class="n" aria-label="Not allowed">&ndash;</span>') for v in vs)) for r, vs in d['roles']))
     flow = '<ol class="dx-flow">%s</ol>' % ''.join('<li><span>%d</span>%s</li>' % (i + 1, e(x)) for i, x in enumerate(d['flow']))
     secs = [
-      ('overview', 'Product overview', '<p>%s</p><p class="dx-note"><b>Status.</b> This is reference documentation for a Mapengo showcase concept. The architecture is a proposed reference design and every example is illustrative. The only implemented artefact is the interactive preview, which uses synthetic data and has no backend.</p>' % e(d['overview'])),
-      ('architecture', 'System architecture', '<p>Proposed layered reference architecture. Requests flow from the top layer downward.</p>' + arch(d['layers'], acc)),
+      ('overview', 'Product overview', '<p>%s</p><div class="dx-ev"><div>%s<p>Architecture, data model and workflows in this document.</p></div><div>%s<p>Endpoint and payload examples.</p></div><div>%s<p>The interface preview, with synthetic data and no backend.</p></div><div>%s<p>None yet. No repository, deployment or test result exists.</p></div></div>' % (e(d['overview']), tag('Proposed reference design', 'a'), tag('Illustrative example', 'b'), tag('Implemented preview', 'c'), tag('Verified evidence', 'd'))),
+      ('architecture', 'System architecture', tag('Proposed reference design', 'a') + '<p>Components, data stores and external systems. The dashed line marks the platform and security boundary. Arrows show the direction of requests or events.</p>' + diagram(x['arch'], acc, x['arch']['zone'], p['title'] + ' architecture') + '<h3>Boundaries</h3><p>%s</p><h3>Important flows</h3>' % e(x['boundary']) + ul(x['arch']['flows'])),
       ('modules', 'Main modules', '<dl class="dx-dl">%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (e(a), e(b)) for a, b in d['modules'])),
       ('roles', 'User roles and permissions', '<p>Least-privilege roles. A tick means the role may perform the action.</p>' + roles),
-      ('workflows', 'Core workflow', flow),
+      ('workflows', 'Workflow design', tag('Proposed reference design', 'a') + '<p>Decision points, approval paths and exception paths. Rounded boxes are end states and diamonds are decisions.</p>' + diagram(x['wf'], acc, None, p['title'] + ' workflow') + '<h3>State transitions</h3><p>%s</p><h3>Happy path</h3>' % e(x['states']) + flow),
       ('data', 'Data model', '<p>Principal entities and relationships in the reference design. Field lists are abbreviated.</p>' + erd(d['entities'], d['rels'], acc)),
       ('integration', 'Integration architecture', '<div class="dx-tw"><table class="dx-t"><thead><tr><th>System</th><th>Role in the design</th></tr></thead><tbody>%s</tbody></table></div><p>Integrations go through adapters, so a system can be replaced without changing the core. Each adapter retries with back-off and reports failures to an operations queue.</p>' % ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(a), e(b)) for a, b in d['integ'])),
-      ('api', 'API design', '<p>JSON over HTTPS, versioned under <code>/v1</code>, authenticated with short-lived tokens. Endpoints below are a proposed design. <b>The examples are illustrative and no live API exists.</b></p><div class="dx-tw"><table class="dx-t"><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody>%s</tbody></table></div>%s' % (ep, ex)),
-      ('security', 'Security and privacy design', ul(d['security'])),
+      ('api', 'API design', tag('Illustrative example', 'b') + '<p>JSON over HTTPS, versioned under <code>/v1</code>. <b>These endpoints and payloads are a proposed design. No live API exists.</b></p><h3>Authentication and authorisation</h3><p>%s</p><h3>Validation</h3><p>%s</p><h3>Endpoints</h3><div class="dx-tw"><table class="dx-t"><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody>%s</tbody></table></div><h3>Example</h3>%s<h3>Error responses</h3><div class="dx-tw"><table class="dx-t"><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody>%s</tbody></table></div><p>Errors share one body: a stable code, a human message and a correlation ID that appears in the logs.</p>' % (e(x['apinotes']['auth']), e(x['apinotes']['validation']), ep, ex, ''.join('<tr><td><code>%s</code></td><td><code>%s</code></td><td>%s</td></tr>' % (a, b, e(c)) for a, b, c in x['apinotes']['errors']))),
+      ('security', 'Security and privacy design', tag('Proposed reference design', 'a') + ul(d['security']) + '<h3>Data access boundary</h3><p>%s</p><h3>Threat considerations</h3>' % e(x['boundary']) + ul(x['threats'])),
       ('errors', 'Error handling and audit', ul(d['audit']) + '<p>Errors use a consistent body with a stable code, a human message and a correlation ID that appears in the logs.</p>'),
-      ('deployment', 'Deployment architecture', '<p>%s</p>' % e(COMMON_DEPLOY)),
-      ('testing', 'Testing strategy', ul(d['tests']) + '<p>Alongside these, unit tests cover business rules, contract tests cover each integration, and a small set of end-to-end journeys runs on every release. No test results are claimed for this concept.</p>'),
+      ('deployment', 'Deployment architecture', tag('Proposed reference design', 'a') + '<p>%s</p><h3>Environments and configuration</h3><p>%s</p><h3>Monitoring and backup</h3>' % (e(x['deploy']), e(x['env'])) + ul(x['ops'])),
+      ('testing', 'Testing strategy', tag('Proposed reference design', 'a') + '<div class="dx-tw"><table class="dx-t"><thead><tr><th>Level</th><th>What is tested</th></tr></thead><tbody>%s</tbody></table></div><p>No test results are claimed. Nothing in this document has been executed against a real implementation.</p>' % ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(a), e(b)) for a, b in x['tests5'])),
       ('decisions', 'Technical decisions and limitations', ul(d['limits']) + '<p>Technology choices (language, framework, hosting provider) are made per engagement. Mapengo selects them with the client against their team, budget and risk.</p>'),
     ]
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (s[0], e(s[1])) for s in secs)
-    body = ''.join(section(i + 1, s[0], s[1], s[2]) for i, s in enumerate(secs))
+    def pn(i):
+        a = '<a href="#%s">&larr; %s</a>' % (secs[i-1][0], e(secs[i-1][1])) if i else '<span></span>'
+        b = '<a href="#%s">%s &rarr;</a>' % (secs[i+1][0], e(secs[i+1][1])) if i < len(secs) - 1 else '<a href="%s.html">Back to the product &rarr;</a>' % slug
+        return '<nav class="dx-pn" aria-label="Section navigation">%s%s</nav>' % (a, b)
+    body = ''.join(section(i + 1, s[0], s[1], s[2] + pn(i)) for i, s in enumerate(secs))
     main = '''<main id="main-content" class="dx" style="--pa:%s">
   <div class="container dx-top"><a class="cs-back" href="%s.html">&larr; %s</a><p class="mx-eyebrow"><span class="mx-eyebrow-i">DOC</span>Technical documentation &middot; Reference design</p><h1>%s</h1><p class="svc-lead">How the platform is designed: architecture, data, workflows, roles, API, security and testing.</p>
   <div class="dx-actions"><a class="btn btn-outline-accent" href="%s.html#interface-h">Explore the interface</a><a class="btn btn-outline-accent" href="preview/%s.html" target="_blank" rel="noopener">Open the interactive preview</a></div></div>
-  <div class="container dx-wrap"><aside class="dx-toc" aria-label="Documentation contents"><label class="dx-q"><span class="sr-only">Search documentation</span><input id="dx-q" type="search" placeholder="Search this documentation" autocomplete="off"></label><nav><ol>%s</ol></nav><button type="button" id="dx-all" class="dx-btn">Collapse all sections</button></aside>
+  <div class="container dx-wrap"><aside class="dx-toc" aria-label="Documentation contents"><label class="dx-q"><span class="sr-only">Search documentation</span><input id="dx-q" type="search" placeholder="Search this documentation" autocomplete="off"></label><details class="dx-nav" open><summary>Contents</summary><nav><ol>%s</ol></nav></details><button type="button" id="dx-all" class="dx-btn">Collapse all sections</button></aside>
   <article class="dx-body">%s<p class="dx-empty" id="dx-none" hidden>No section matches that search.</p><div class="dx-cta"><h2>Discuss this design</h2><p>Tell us about your operation and we will scope what a real build would involve.</p><a class="btn btn-accent btn-lg" href="../../contact/">Start a conversation</a></div></article></div>
 </main>''' % (acc, slug, e(p['title']), e(p['title']) + ': technical documentation', slug, slug, toc, body)
     js = '''<script>(function(){var q=document.getElementById('dx-q'),secs=[].slice.call(document.querySelectorAll('[data-s]')),none=document.getElementById('dx-none'),links=[].slice.call(document.querySelectorAll('.dx-toc a'));
 q.addEventListener('input',function(){var v=q.value.toLowerCase().trim(),n=0;secs.forEach(function(s){var m=!v||s.textContent.toLowerCase().indexOf(v)>-1;s.hidden=!m;if(m)n++;});links.forEach(function(a,i){a.parentNode.hidden=secs[i].hidden;});none.hidden=n>0;});
+if(window.innerWidth<960){var dn=document.querySelector('.dx-nav');if(dn)dn.removeAttribute('open');}
 var allBtn=document.getElementById('dx-all'),closed=false;allBtn.addEventListener('click',function(){closed=!closed;secs.forEach(function(s){s.classList.toggle('shut',closed);});allBtn.textContent=closed?'Expand all sections':'Collapse all sections';});
 secs.forEach(function(s){var h=s.querySelector('h2');h.setAttribute('tabindex','0');h.setAttribute('role','button');h.addEventListener('click',function(){s.classList.toggle('shut');});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();s.classList.toggle('shut');}});});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id);});}});},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(function(s){io.observe(s);});}})();</script>'''
