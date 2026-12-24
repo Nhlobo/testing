@@ -237,8 +237,8 @@ for p in P:
 <title>%s | Interactive preview | Mapengo Innovations</title><link rel="stylesheet" href="../../../assets/css/pv.css">
 <style>html,body{height:100%%;margin:0;background:#101216}.pv{height:100%%;min-height:0;border:0}.pv-body{min-height:0}noscript{color:#ccc;font:14px system-ui;padding:24px;display:block}</style></head>
 <body><div id="pv-root" aria-label="Interactive preview"></div><noscript>The interactive preview needs JavaScript.</noscript>
-<script src="../../../assets/js/pv/core.js"></script><script src="../../../assets/js/pv/%s.js"></script></body></html>
-''' % (e(p['title']), mod))
+<script src="../../../assets/js/pv/core.js"></script>%s<script src="../../../assets/js/pv/%s.js"></script></body></html>
+''' % (e(p['title']), ('<script src="../../../assets/js/pv/%s-x.js"></script>' % mod) if (R/('assets/js/pv/%s-x.js' % mod)).exists() else '', mod))
 for i, p in enumerate(P):
     (R/'work/products'/('%s.html' % p['slug'])).write_text(page(p, i))
 idx = (R/'work/index.html').read_text()

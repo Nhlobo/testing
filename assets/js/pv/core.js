@@ -79,6 +79,7 @@
   PV.toast = function (root, msg, kind) { var t = h('div', { class: 'pv-toast ' + (kind || ''), role: 'status' }, msg); root.appendChild(t); setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 300); }, 2600); };
   /* Application shell */
   PV.mount = function (root, cfg) {
+    var X = PV.ext && PV.ext.pending; if (X) { PV.ext.pending = null; cfg.nav = (X.nav || []).concat(cfg.nav.filter(function (n) { return !X.drop || X.drop.indexOf(n.id) < 0; })); for (var vk in X.views) cfg.views[vk] = X.views[vk]; cfg.redirect = X.redirect || {}; ['start', 'bleed', 'layout', 'theme', 'accent', 'brand', 'mark', 'edition', 'user', 'env', 'foot', 'searchHint'].forEach(function (k) { if (X[k] != null) cfg[k] = X[k]; }); }
     var view = new URLSearchParams(location.search).get('view') || cfg.start || cfg.nav[0].id; if (!cfg.views[view]) view = cfg.nav[0].id;
     root.classList.add('pv'); root.setAttribute('data-layout', cfg.layout || 'side'); root.setAttribute('data-theme', cfg.theme || 'light'); root.style.setProperty('--pa', cfg.accent);
     var side = h('nav', { class: 'pv-nav', 'aria-label': cfg.brand + ' navigation' }), main = h('div', { class: 'pv-main' }), body = h('div', { class: 'pv-body', tabindex: '-1' }), title = h('h2', { class: 'pv-title' });
@@ -87,7 +88,7 @@
     var links = h('div', { class: 'pv-links' });
     (cfg.nav).forEach(function (n) {
       if (n.group) { links.appendChild(h('span', { class: 'pv-grp' }, n.group)); return; }
-      var a = h('button', { type: 'button', class: 'pv-link', 'data-id': n.id, onclick: function () { go(n.id); } }, PV.icon(n.icon || 'doc'), h('span', null, n.label), n.badge ? h('em', null, n.badge) : null);
+      var a = h('button', { type: 'button', class: 'pv-link', 'aria-label': n.label, 'data-id': n.id, onclick: function () { go(n.id); } }, PV.icon(n.icon || 'doc'), h('span', null, n.label), n.badge ? h('em', null, n.badge) : null);
       links.appendChild(a);
     });
     side.appendChild(brand); side.appendChild(links); if (cfg.foot) side.appendChild(h('div', { class: 'pv-sfoot' }, cfg.foot));
@@ -100,9 +101,10 @@
     root.appendChild(side); root.appendChild(main); root.appendChild(panel);
     var cur = null;
     function go(id, quick) {
+      if (cfg.redirect && cfg.redirect[id]) id = cfg.redirect[id];
       cur = id; var n = cfg.nav.filter(function (x) { return x.id === id; })[0]; title.textContent = n.title || n.label;
       [].forEach.call(links.children, function (b) { b.classList.toggle('on', b.getAttribute('data-id') === id); if (b.getAttribute('data-id') === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-      ctx.closePanel(); body.innerHTML = ''; body.appendChild(PV.skeleton(6)); body.setAttribute('aria-busy', 'true');
+      ctx.closePanel(); body.classList.toggle('bleed', !!(cfg.bleed && cfg.bleed.indexOf(id) > -1)); body.innerHTML = ''; body.appendChild(PV.skeleton(6)); body.setAttribute('aria-busy', 'true');
       var run = function () { body.innerHTML = ''; var out; try { out = cfg.views[id](ctx); } catch (err) { out = PV.banner('err', 'This view could not be displayed.'); } body.appendChild(out); body.removeAttribute('aria-busy'); };
       if (quick) run(); else setTimeout(run, 160);
     }
