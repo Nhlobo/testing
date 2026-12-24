@@ -253,3 +253,9 @@ body.mx-site .wk-pipe-vis { aspect-ratio: 8 / 5; background: #0d0f13; color: var
 body.mx-site .wk-pipe-vis svg { display: block; width: 100%; height: 100%; }
 body.mx-site .wk-try { margin-top: var(--space-6); border: 1px solid var(--mx-border); padding: 20px 24px; max-width: 880px; }
 body.mx-site .wk-try ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--mx-text-dim); }
+/* Phase 3 spacing system for product pages: 72px section rhythm (56px on small screens), 64px under the hero */
+body.mx-site .jd .cx-section, body.mx-site .jd .cs-more { padding-top: 56px; padding-bottom: 56px; } body.mx-site .jd .cx-section:has(.wk-frame-wrap) { padding-top: 64px; padding-bottom: 72px; }
+body.mx-site .jd .svc-hero { padding-bottom: 64px; }
+body.mx-site .jd .cx-section .cx-lead, body.mx-site .jd .cx-section h2 { margin-bottom: 20px; }
+body.mx-site .wk-docs-cta { margin-top: 20px; }
+@media (max-width: 700px) { body.mx-site .jd .cx-section, body.mx-site .jd .cs-more { padding-top: 56px; padding-bottom: 56px; } body.mx-site .jd .svc-hero { padding-bottom: 48px; } }
