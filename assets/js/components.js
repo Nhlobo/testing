@@ -149,7 +149,7 @@
 
       <!-- Services column -->
       <div class="footer-col">
-        <h4>Services</h4>
+        <h4 role="heading" aria-level="2">Services</h4>
         <ul class="footer-links">
           <li><a href="${BASE}services/#web-development" class="footer-link">Web Development</a></li>
           <li><a href="${BASE}services/#mobile-apps" class="footer-link">Mobile Apps</a></li>
@@ -162,7 +162,7 @@
 
       <!-- Company column -->
       <div class="footer-col">
-        <h4>Company</h4>
+        <h4 role="heading" aria-level="2">Company</h4>
         <ul class="footer-links">
           <li><a href="${BASE}about/" class="footer-link">About Us</a></li>
           <li><a href="${BASE}work/" class="footer-link">Our Work</a></li>
@@ -175,7 +175,7 @@
 
       <!-- Contact column -->
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4 role="heading" aria-level="2">Contact</h4>
         <div class="footer-contact-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           <a href="mailto:info@MapengoInnovations.co.za">info@MapengoInnovations.co.za</a>

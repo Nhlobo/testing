@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from docs_data import D, COMMON_DEPLOY
 from docs_data2 import X
+from docs_data3 import E3
 R = Path(__file__).resolve().parent.parent
 P = json.loads((R/'work/data/products.json').read_text())['products']
 e = html.escape
@@ -41,6 +42,33 @@ def erd(ents, rels, accent):
             break
         s += '<rect x="%d" y="%d" width="%d" height="16" fill="#0d0f13"/><text x="%d" y="%d" fill="#a7b0bf" font-size="11" text-anchor="middle" font-family="Inter,sans-serif">%s</text>' % (mx - len(lab) * 3.3 - 4, my - 12, len(lab) * 6.6 + 8, mx, my, e(lab))
     return s + '</svg>'
+
+def erd2(ents_, rels, accent, label):
+    BW, CP, G = 176, 238, 58
+    ncol = max(n[3] for n in ents_) + 1; nrow = max(n[4] for n in ents_) + 1
+    hs = [32 + 16 * len(n[1]) + 10 for n in ents_]
+    rh = [max(hs[i] for i, n in enumerate(ents_) if n[4] == r) for r in range(nrow)]
+    ry = [14]
+    for r in range(nrow - 1): ry.append(ry[-1] + rh[r] + G)
+    W = ncol * CP - (CP - BW) + 28; H = ry[-1] + rh[-1] + 14
+    pos = [(14 + n[3] * CP, ry[n[4]]) for n in ents_]
+    s = '<svg viewBox="0 0 %d %d" role="img" aria-label="%s" class="dx-svg dx-erd"><defs><marker id="er" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b95a6"/></marker></defs>' % (W, H, e(label))
+    lab = ''
+    for a, b, l in rels:
+        (ax, ay), (bx, by) = pos[a], pos[b]
+        if ay == by:
+            x1, x2 = (ax + BW, bx) if bx > ax else (ax, bx + BW); y1 = y2 = ay + 18
+        else:
+            x1 = x2 = ax + BW / 2; y1, y2 = (ay + hs[a], by) if by > ay else (ay, by + hs[b])
+        s += '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#8b95a6" stroke-width="1.4" marker-end="url(#er)"/>' % (x1, y1, x2, y2)
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        tw = len(l) * 5.6 + 8
+        lab += '<rect x="%.0f" y="%.0f" width="%.0f" height="15" fill="#0d0f13"/><text x="%.0f" y="%.0f" fill="#b4bdcb" font-size="10.5" text-anchor="middle" font-family="Inter,sans-serif">%s</text>' % (mx - tw / 2, my - 8, tw, mx, my + 3, e(l))
+    for i, (n, f, rule, c, r) in enumerate(ents_):
+        x, y = pos[i]
+        s += '<rect x="%d" y="%d" width="%d" height="%d" fill="#151a22" stroke="#313846"/><rect x="%d" y="%d" width="%d" height="26" fill="%s" opacity=".92"/><text x="%d" y="%d" fill="#0d0f13" font-size="12.5" font-weight="700" font-family="Inter,sans-serif">%s</text>' % (x, y, BW, hs[i], x, y, BW, accent, x + 9, y + 17, e(n))
+        for k, fld in enumerate(f): s += '<text x="%d" y="%d" fill="#cfd6e2" font-size="11" font-family="ui-monospace,Menlo,monospace">%s</text>' % (x + 9, y + 45 + k * 16, e(fld))
+    return s + lab + '</svg>'
 
 def wrap2(t, n=21):
     if len(t) <= n: return [t]
@@ -92,7 +120,7 @@ def section(i, sid, title, body):
     return '<section class="dx-sec" id="%s" data-s><h2><span>%02d</span>%s</h2>%s</section>' % (sid, i, e(title), body)
 def build(p, d):
     slug, acc = p['slug'], p['accent']
-    x = X[slug]
+    x = X[slug]; y = E3[slug]
     tag = lambda t, k='': '<span class="dx-tag %s">%s</span>' % (k, e(t))
     ul = lambda a: '<ul>%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in a)
     ep = ''.join('<tr><td><span class="dx-m %s">%s</span></td><td><code>%s</code></td><td>%s</td></tr>' % (m.lower(), m, e(pa), e(ds)) for m, pa, ds in d['api'])
@@ -100,20 +128,25 @@ def build(p, d):
     ex = '<p class="dx-cap">%s</p>' % e(title) + ('<pre class="dx-code" aria-label="Request body"><code>%s</code></pre>' % hl(req) if req else '') + '<p class="dx-cap">Response</p><pre class="dx-code" aria-label="Response body"><code>%s</code></pre>' % hl(res)
     roles = '<div class="dx-tw"><table class="dx-t"><thead><tr><th>Role</th>%s</tr></thead><tbody>%s</tbody></table></div>' % (''.join('<th>%s</th>' % e(a) for a in d['actions']), ''.join('<tr><th scope="row">%s</th>%s</tr>' % (e(r), ''.join('<td>%s</td>' % ('<span class="y" aria-label="Allowed">&#10003;</span>' if v else '<span class="n" aria-label="Not allowed">&ndash;</span>') for v in vs)) for r, vs in d['roles']))
     flow = '<ol class="dx-flow">%s</ol>' % ''.join('<li><span>%d</span>%s</li>' % (i + 1, e(x)) for i, x in enumerate(d['flow']))
+    def tbl(head, rows): return '<div class="dx-tw"><table class="dx-t"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (''.join('<th>%s</th>' % h for h in head), ''.join('<tr>%s</tr>' % ''.join(('<th scope="row"><code>%s</code></th>' if i == 0 else '<td>%s</td>') % e(c) for i, c in enumerate(r)) for r in rows))
+    apispec = ''.join('<div class="dx-ep"><h4><span class="dx-m %s">%s</span> <code>%s</code> <small>%s</small></h4><p><b>Authentication and permissions.</b> %s</p><p class="dx-cap">Request</p>%s<p class="dx-cap">Response</p>%s<p><b>Idempotency, pagination and behaviour.</b> %s</p></div>' % (a['m'].lower(), a['m'], e(a['p']), e(a['title']), e(a['auth']), tbl(['Field', 'Type', 'Validation'], a['req']), tbl(['Field', 'Meaning'], a['res']), e(a['notes'])) for a in y['api'])
+    rl = y['rules']
+    rules = '<h3>Transition rules</h3><dl class="dx-dl">%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (t, e(rl[k])) for t, k in [('Valid transitions', 'valid'), ('Invalid transitions', 'invalid'), ('Approval rules', 'approvals'), ('Failure states', 'failure'), ('Retry behaviour', 'retry'), ('Recovery', 'recovery'), ('Audit requirements', 'audit')])
+    decis = ''.join('<h3>%s</h3><p>%s</p>' % (e(t), e(b)) for t, b in y['decisions'])
     secs = [
       ('overview', 'Product overview', '<p>%s</p><div class="dx-ev"><div>%s<p>Architecture, data model and workflows in this document.</p></div><div>%s<p>Endpoint and payload examples.</p></div><div>%s<p>The interface preview, with synthetic data and no backend.</p></div><div>%s<p>None yet. No repository, deployment or test result exists.</p></div></div>' % (e(d['overview']), tag('Proposed reference design', 'a'), tag('Illustrative example', 'b'), tag('Implemented preview', 'c'), tag('Verified evidence', 'd'))),
       ('architecture', 'System architecture', tag('Proposed reference design', 'a') + '<p>Components, data stores and external systems. The dashed line marks the platform and security boundary. Arrows show the direction of requests or events.</p>' + diagram(x['arch'], acc, x['arch']['zone'], p['title'] + ' architecture') + '<h3>Boundaries</h3><p>%s</p><h3>Important flows</h3>' % e(x['boundary']) + ul(x['arch']['flows'])),
       ('modules', 'Main modules', '<dl class="dx-dl">%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (e(a), e(b)) for a, b in d['modules'])),
       ('roles', 'User roles and permissions', '<p>Least-privilege roles. A tick means the role may perform the action.</p>' + roles),
-      ('workflows', 'Workflow design', tag('Proposed reference design', 'a') + '<p>Decision points, approval paths and exception paths. Rounded boxes are end states and diamonds are decisions.</p>' + diagram(x['wf'], acc, None, p['title'] + ' workflow') + '<h3>State transitions</h3><p>%s</p><h3>Happy path</h3>' % e(x['states']) + flow),
-      ('data', 'Data model', '<p>Principal entities and relationships in the reference design. Field lists are abbreviated.</p>' + erd(d['entities'], d['rels'], acc)),
+      ('workflows', 'Workflow design', tag('Proposed reference design', 'a') + '<p>Decision points, approval paths and exception paths. Rounded boxes are end states and diamonds are decisions.</p>' + diagram(x['wf'], acc, None, p['title'] + ' workflow') + '<h3>State transitions</h3><p>%s</p><h3>Happy path</h3>' % e(x['states']) + flow + rules),
+      ('data', 'Data model', tag('Proposed reference design', 'a') + '<p>Reference entities, relationships and key fields. Arrows point from the owning entity to the dependent one. PK is a primary key, FK a foreign key. This is a design for discussion, not an existing schema.</p>' + erd2(y['ents'], y['rels'], acc, p['title'] + ' entity relationship diagram') + '<h3>Entities, constraints and lifecycle</h3><div class="dx-tw"><table class="dx-t dx-ent"><thead><tr><th>Entity</th><th>Key fields</th><th>Constraints, ownership and lifecycle</th></tr></thead><tbody>%s</tbody></table></div>' % ''.join('<tr><th scope="row">%s</th><td><code>%s</code></td><td>%s</td></tr>' % (e(n), e(', '.join(f)), e(r)) for n, f, r, c, rw in y['ents'])),
       ('integration', 'Integration architecture', '<div class="dx-tw"><table class="dx-t"><thead><tr><th>System</th><th>Role in the design</th></tr></thead><tbody>%s</tbody></table></div><p>Integrations go through adapters, so a system can be replaced without changing the core. Each adapter retries with back-off and reports failures to an operations queue.</p>' % ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(a), e(b)) for a, b in d['integ'])),
-      ('api', 'API design', tag('Illustrative example', 'b') + '<p>JSON over HTTPS, versioned under <code>/v1</code>. <b>These endpoints and payloads are a proposed design. No live API exists.</b></p><h3>Authentication and authorisation</h3><p>%s</p><h3>Validation</h3><p>%s</p><h3>Endpoints</h3><div class="dx-tw"><table class="dx-t"><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody>%s</tbody></table></div><h3>Example</h3>%s<h3>Error responses</h3><div class="dx-tw"><table class="dx-t"><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody>%s</tbody></table></div><p>Errors share one body: a stable code, a human message and a correlation ID that appears in the logs.</p>' % (e(x['apinotes']['auth']), e(x['apinotes']['validation']), ep, ex, ''.join('<tr><td><code>%s</code></td><td><code>%s</code></td><td>%s</td></tr>' % (a, b, e(c)) for a, b, c in x['apinotes']['errors']))),
+      ('api', 'API design', tag('Illustrative example', 'b') + '<p>JSON over HTTPS, versioned under <code>/v1</code>. <b>These endpoints and payloads are a proposed design. No live API exists.</b></p><h3>Authentication and authorisation</h3><p>%s</p><h3>Validation</h3><p>%s</p><h3>Endpoints</h3><div class="dx-tw"><table class="dx-t"><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody>%s</tbody></table></div><h3>Endpoint specifications</h3>%s<h3>Worked example</h3>%s<h3>Error responses</h3><div class="dx-tw"><table class="dx-t"><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody>%s</tbody></table></div><p>Errors share one body: a stable code, a human message and a correlation ID that appears in the logs.</p>' % (e(x['apinotes']['auth']), e(x['apinotes']['validation']), ep, apispec, ex, ''.join('<tr><td><code>%s</code></td><td><code>%s</code></td><td>%s</td></tr>' % (a, b, e(c)) for a, b, c in x['apinotes']['errors']))),
       ('security', 'Security and privacy design', tag('Proposed reference design', 'a') + ul(d['security']) + '<h3>Data access boundary</h3><p>%s</p><h3>Threat considerations</h3>' % e(x['boundary']) + ul(x['threats'])),
       ('errors', 'Error handling and audit', ul(d['audit']) + '<p>Errors use a consistent body with a stable code, a human message and a correlation ID that appears in the logs.</p>'),
       ('deployment', 'Deployment architecture', tag('Proposed reference design', 'a') + '<p>%s</p><h3>Environments and configuration</h3><p>%s</p><h3>Monitoring and backup</h3>' % (e(x['deploy']), e(x['env'])) + ul(x['ops'])),
       ('testing', 'Testing strategy', tag('Proposed reference design', 'a') + '<div class="dx-tw"><table class="dx-t"><thead><tr><th>Level</th><th>What is tested</th></tr></thead><tbody>%s</tbody></table></div><p>No test results are claimed. Nothing in this document has been executed against a real implementation.</p>' % ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(a), e(b)) for a, b in x['tests5'])),
-      ('decisions', 'Technical decisions and limitations', ul(d['limits']) + '<p>Technology choices (language, framework, hosting provider) are made per engagement. Mapengo selects them with the client against their team, budget and risk.</p>'),
+      ('decisions', 'Engineering decisions and limitations', tag('Proposed reference design', 'a') + '<p>Why the architecture is shaped this way, and what each choice costs. The choices are design decisions to confirm with a client, not records of what has been implemented.</p>' + decis + '<h3>Limitations of this document</h3>' + ul(d['limits']) + '<p>Technology choices (language, framework, hosting provider) are made per engagement against the client\'s requirements, skills and budget.</p>'),
     ]
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (s[0], e(s[1])) for s in secs)
     def pn(i):

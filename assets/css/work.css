@@ -339,3 +339,19 @@ body.mx-site .wk-pipe-card:hover .wk-card-more span, body.mx-site .wk-pipe-card:
 body.mx-site .wk-pipe-card:hover .wk-pipe-vis svg { transform: scale(1.02); }
 @media (max-width: 760px) { body.mx-site .wk-pipe-grid { grid-template-columns: 1fr; } body.mx-site .wk-pipe-card .wk-card-body { padding: 22px; } }
 @media (prefers-reduced-motion: reduce) { body.mx-site .wk-pipe-card, body.mx-site .wk-pipe-card * { transition: none !important; transform: none !important; } }
+
+/* ---- Phase 5: portfolio groups ---- */
+body.mx-site .wk-sec-lead { max-width: 62ch; margin: 14px 0 0; color: var(--mx-text-dim); }
+body.mx-site .wk-grid-del { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.mx-site .wk-conc { background: #0a0b0d; }
+body.mx-site .wk-grid-sec { padding: 72px 0; }
+body.mx-site .wk-conc .wk-card .wk-type { color: var(--mx-text-dim); }
+@media (max-width: 700px) { body.mx-site .wk-grid-del { grid-template-columns: 1fr; } }
+body.mx-site .wk-concept-note { margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--mx-border-bright); border-left: 3px solid #e0a84a; max-width: 70ch; font-size: .92rem; color: var(--mx-text-dim); line-height: 1.6; } body.mx-site .wk-concept-note strong { color: var(--mx-text); }
+body.mx-site .tc-evidence, body.mx-site .tc-fund { padding: 72px 0; border-bottom: 1px solid var(--mx-border); }
+body.mx-site .tc-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--mx-border-bright); border: 1px solid var(--mx-border-bright); margin-top: 32px; }
+body.mx-site .tc-tiers article { background: var(--mx-bg); padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+body.mx-site .tc-tiers h3 { margin: 0; font-size: 1.1rem; } body.mx-site .tc-tiers p { margin: 0; color: var(--mx-text-dim); line-height: 1.6; font-size: .95rem; }
+body.mx-site .tc-fund-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
+body.mx-site .tc-ai-note { margin: 32px 0 0; max-width: 78ch; padding: 18px 22px; border-left: 3px solid var(--mx-border-bright); color: var(--mx-text-dim); line-height: 1.65; } body.mx-site .tc-ai-note strong { color: var(--mx-text); }
+@media (max-width: 900px) { body.mx-site .tc-tiers, body.mx-site .tc-fund-grid { grid-template-columns: 1fr; } }

@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="../assets/css/home.css">
   <link rel="stylesheet" href="../assets/css/inner.css">
   <link rel="stylesheet" href="../assets/css/services.css">
+  <link rel="stylesheet" href="../assets/css/work.css">
   <link rel="stylesheet" href="../assets/css/tech.css">
 </head>
 <body class="mx-site mx-dark">
@@ -52,8 +53,32 @@
           <div><dt>Typed</dt><dd>Strict typing by default</dd></div>
           <div><dt>Secure</dt><dd>Controls at every layer</dd></div>
           <div><dt>Standards</dt><dd>Open formats, no lock-in</dd></div>
-          <div><dt>Tested</dt><dd>Automated quality gates</dd></div>
+          <div><dt>Tested</dt><dd>Automated checks where they apply</dd></div>
         </dl>
+      </div>
+    </section>
+
+
+    <section class="tc-evidence" aria-labelledby="ev-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">00</span>What we can show</p>
+        <h2 id="ev-h">Three honest tiers of technology</h2>
+        <p class="svc-lead">A long list of logos proves nothing. We separate what appears in our published work from what we offer and what we evaluate.</p>
+        <div class="tc-tiers">
+          <article><h3>Used in our published work</h3><p>Visible in the <a href="../work/projects/crime-solution.html">Crime Solution</a> and <a href="../work/projects/construction.html">Juta Daco</a> pages.</p><p class="wk-tags"><span>TypeScript (strict)</span><span>Node.js</span><span>JavaScript</span><span>HTML5 and CSS3</span><span>SQLite</span><span>Server-sent events</span><span>Service workers</span><span>Playwright</span><span>Docker</span><span>GitHub Actions</span></p></article>
+          <article><h3>Offered, chosen per requirement</h3><p>We work with these when the requirement calls for them. They are not yet shown in a published project.</p><p class="wk-tags"><span>PostgreSQL</span><span>Supabase</span><span>Python</span><span>REST and OpenAPI</span><span>OAuth 2.0 / OpenID Connect</span><span>React</span><span>Next.js</span></p></article>
+          <article><h3>Evaluated, not claimed</h3><p>We assess these only when a requirement demands them, and we will say so in the proposal rather than imply experience.</p><p class="wk-tags"><span>Kotlin and Swift (native mobile)</span><span>Go</span><span>Rust</span><span>C# / .NET</span><span>GraphQL</span><span>MongoDB</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-how tc-fund" aria-labelledby="fund-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">00</span>Engineering fundamentals</p>
+        <h2 id="fund-h">The software underneath the tools</h2>
+        <p class="svc-lead">Tools change. These disciplines do not, and they are what we are hired for: designing, understanding, testing, debugging and maintaining software on its own merits.</p>
+        <div class="svc-how-grid tc-fund-grid"><article><span class="svc-how-n">01</span><h3>Programming fundamentals</h3><p>Data types, control flow, error handling and readable code come before any framework.</p></article><article><span class="svc-how-n">02</span><h3>Algorithms and data structures</h3><p>We choose structures for the access pattern and check the cost of the obvious approach.</p></article><article><span class="svc-how-n">03</span><h3>Software architecture</h3><p>Boundaries, responsibilities and failure modes are drawn before code is written.</p></article><article><span class="svc-how-n">04</span><h3>Database engineering</h3><p>Schemas, constraints, indexes and transactions are designed, not left to defaults.</p></article><article><span class="svc-how-n">05</span><h3>API design</h3><p>Clear contracts, validation, versioning, pagination and idempotency where retries can happen.</p></article><article><span class="svc-how-n">06</span><h3>Backend engineering</h3><p>Domain rules live in services that can be tested without a browser.</p></article><article><span class="svc-how-n">07</span><h3>Frontend engineering</h3><p>Semantic markup, accessible controls and performance budgets.</p></article><article><span class="svc-how-n">08</span><h3>Mobile engineering</h3><p>Installable and offline-tolerant apps where the use case needs them.</p></article><article><span class="svc-how-n">09</span><h3>Distributed systems</h3><p>Queues, retries and eventual consistency, used where one process is not enough.</p></article><article><span class="svc-how-n">10</span><h3>System integration</h3><p>Payment, messaging and data sources connected with timeouts, retries and monitoring.</p></article><article><span class="svc-how-n">11</span><h3>Security engineering</h3><p>Authentication, authorisation, input validation, secrets handling and audit trails.</p></article><article><span class="svc-how-n">12</span><h3>Testing and quality</h3><p>Unit, integration and end-to-end tests, with boundary and failure cases.</p></article><article><span class="svc-how-n">13</span><h3>Performance engineering</h3><p>Measure first; fix the bottleneck that was measured.</p></article><article><span class="svc-how-n">14</span><h3>Deployment and infrastructure</h3><p>Repeatable releases, separate environments and recoverable backups.</p></article><article><span class="svc-how-n">15</span><h3>Observability and maintenance</h3><p>Logs, metrics and alerts so that faults are found by us before users report them.</p></article></div>
+        <p class="tc-ai-note"><strong>AI is a tool, not a default.</strong> Where a conventional algorithm, a deterministic rule or a human decision is the right answer, we use that. Where document reading or classification genuinely needs a model, we treat it as an optional component behind clear checks and human review.</p>
       </div>
     </section>
 
@@ -113,8 +138,8 @@
     <section class="tc-flow" aria-labelledby="flow-h">
       <div class="container">
         <p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>Quality</p>
-        <h2 id="flow-h">Every change passes the same gates</h2>
-        <ol class="tc-flow-list"><li><span>01</span><h3>Commit</h3><p>Small, reviewed changes</p></li><li><span>02</span><h3>Review</h3><p>Peer review before merge</p></li><li><span>03</span><h3>Test</h3><p>Unit, integration, end-to-end</p></li><li><span>04</span><h3>Scan</h3><p>Dependency and security checks</p></li><li><span>05</span><h3>Deploy</h3><p>Staged, repeatable releases</p></li><li><span>06</span><h3>Monitor</h3><p>Logs, uptime and alerts</p></li></ol>
+        <h2 id="flow-h">The quality gates we work to</h2>
+        <ol class="tc-flow-list"><li><span>01</span><h3>Commit</h3><p>Small, reviewed changes</p></li><li><span>02</span><h3>Review</h3><p>Review before release</p></li><li><span>03</span><h3>Test</h3><p>Unit, integration, end-to-end</p></li><li><span>04</span><h3>Scan</h3><p>Dependency and security checks</p></li><li><span>05</span><h3>Deploy</h3><p>Staged, repeatable releases</p></li><li><span>06</span><h3>Monitor</h3><p>Logs, uptime and alerts</p></li></ol>
       </div>
     </section>
 
