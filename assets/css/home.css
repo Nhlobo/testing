@@ -38,7 +38,7 @@
   --mx-dev-hi:         #FFFFFF;
   --mx-dev-code:       #D4D4D4;
   --mx-dev-gutter:     #6B6B6B;
-  --mx-dev-comment:    #7D7D7D;
+  --mx-dev-comment:    #9A9A9A;
   --mx-dev-type:       #A3A3A3;
   --mx-dev-func:       #E6E6E6;
   --mx-dev-str:        #CFCFCF;
@@ -879,7 +879,7 @@ body.mx-site .mobile-nav-footer .btn { min-height: 54px; }
   counter-reset: ln;
   transition: opacity 0.45s ease;
 }
-.mx-trace.is-idle .mx-trace-code { opacity: 0.5; }
+.mx-trace.is-idle .mx-trace-code { opacity: 0.85; }
 
 .ln {
   position: relative;

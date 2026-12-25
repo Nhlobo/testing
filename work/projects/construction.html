@@ -49,7 +49,7 @@
           <div><dt>Sector</dt><dd>Construction</dd></div>
           <div><dt>Location</dt><dd>Gauteng, South Africa</dd></div>
           <div><dt>Delivered</dt><dd>Website + paint calculator</dd></div>
-          <div><dt>Checked by</dt><dd>14 rule checks, 8 pages measured</dd></div>
+          <div><dt>Checked by</dt><dd>14 rule checks that can be re-run from this repository; page weights as reported by Mapengo</dd></div>
         </dl>
       </div>
     </section>
@@ -173,11 +173,11 @@ function quote(code, items) {
 
     <section class="cx-section" aria-labelledby="meas-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Measured</p>
-        <h2 id="meas-h">Light enough for a prepaid phone.</h2>
-        <div class="cx-nums"><div><b>8</b><span>pages measured</span></div><div><b>0.13&ndash;0.36 MB</b><span>first load per page</span></div><div><b>14</b><span>rule checks, all passing</span></div><div><b>9</b><span>provinces handled</span></div></div>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Checked and reported</p>
+        <h2 id="meas-h">Built to stay light on a prepaid phone.</h2>
+        <div class="cx-nums"><div><b>8</b><span>pages, weights as reported</span></div><div><b>0.13&ndash;0.36 MB</b><span>first load per page, as reported</span></div><div><b>14</b><span>rule checks, re-runnable</span></div><div><b>9</b><span>provinces handled</span></div></div>
         <div class="cx-table-wrap" style="margin-top:var(--space-8);"><table class="cx-table"><thead><tr><th>Page</th><th>First load</th><th>Requests</th></tr></thead><tbody><tr><td>Home</td><td>0.15 MB</td><td>12</td></tr><tr><td>Our services</td><td>0.16 MB</td><td>11</td></tr><tr><td>Projects</td><td>0.36 MB</td><td>27</td></tr><tr><td>Order paint</td><td>0.17 MB</td><td>12</td></tr><tr><td>Blog</td><td>0.13 MB</td><td>9</td></tr><tr><td>Privacy policy</td><td>0.25 MB</td><td>5</td></tr><tr><td>Terms and conditions</td><td>0.18 MB</td><td>5</td></tr><tr><td>Cookie notice</td><td>0.28 MB</td><td>5</td></tr></tbody></table></div>
-        <p class="cx-cap">Each page was loaded at phone width in headless Chrome. Figures count the site's own HTML, CSS, JavaScript and images. Fonts and icon fonts from public CDNs are not included.</p>
+        <p class="cx-cap">Page weights were reported by Mapengo from a headless Chrome run at phone width. The delivered pages are not in this repository, so a reader cannot reproduce them. The 14 rule checks can be re-run with <code>node --test tests/jd-rules.test.js</code>. Figures count the site's own HTML, CSS, JavaScript and images. Fonts and icon fonts from public CDNs are not included.</p>
       </div>
     </section>
 

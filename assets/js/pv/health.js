@@ -101,7 +101,7 @@
   };
   PV.mount(document.getElementById('pv-root'), {
     brand: 'Mapengo Clinic', mark: 'C', accent: '#12797f', theme: 'light', layout: 'side', env: 'Synthetic patients',
-    user: { name: 'Zanele Mthembu', role: 'Front desk' }, searchHint: 'Search by patient ID', notice: 'No patient information is real in this demonstration.',
+    user: { name: 'Zanele Mthembu', role: 'Front desk' }, searchHint: 'Search patients', notice: 'No patient information is real in this demonstration.',
     foot: 'Fictional practice. All patients are synthetic.',
     onSearch: function (q, cx) { cx.go('patients'); },
     nav: [{ group: 'Front desk' }, { id: 'overview', label: 'Today', icon: 'home', title: 'Practice today' }, { id: 'schedule', label: 'Schedule', icon: 'calendar' }, { id: 'patients', label: 'Patients', icon: 'users' }, { group: 'Practice' }, { id: 'staff', label: 'Practitioners', icon: 'user' }, { id: 'referrals', label: 'Referrals', icon: 'link' }, { id: 'comms', label: 'Reminders', icon: 'bell', title: 'Reminders and communication' }, { id: 'access', label: 'Access', icon: 'lock', title: 'Role-based access' }],

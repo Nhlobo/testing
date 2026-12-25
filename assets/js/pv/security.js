@@ -67,7 +67,7 @@
   };
   PV.mount(document.getElementById('pv-root'), {
     brand: 'Mapengo Trust', mark: 'T', layout: 'side', theme: 'light', accent: '#34527a', env: 'Demonstration data', foot: 'Synthetic data for demonstration',
-    user: { name: 'Pieter van Wyk', role: 'Security administrator' }, searchHint: 'Search people and events',
+    user: { name: 'Pieter van Wyk', role: 'Security administrator' }, searchHint: 'Search events',
     nav: [{ group: 'Monitor' }, { id: 'overview', label: 'Security overview', title: 'Security overview', icon: 'shield' }, { id: 'events', label: 'Events and audit', title: 'Events and audit trail', icon: 'list' }, { id: 'incident', label: 'Investigations', title: 'Investigation', icon: 'alert', badge: '1' }, { group: 'Access' }, { id: 'identities', label: 'Identities', icon: 'users' }, { id: 'roles', label: 'Roles and permissions', icon: 'lock' }, { id: 'reviews', label: 'Access reviews', icon: 'check' }],
     views: views
   });

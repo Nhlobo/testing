@@ -112,7 +112,7 @@
     }
   };
   PV.mount(document.getElementById('pv-root'), {
-    brand: 'Mapengo Flow', mark: 'F', edition: 'Automation', layout: 'top', theme: 'dark', accent: '#7b9cff', env: 'Demonstration data',
+    brand: 'Mapengo Flow', mark: 'F', edition: 'Automation', layout: 'top', theme: 'dark', accent: '#7b9cff', ink: '#0b1020', env: 'Demonstration data',
     user: { name: 'Nomsa Dlamini', role: 'Finance reviewer' }, searchHint: 'Search documents',
     nav: [{ id: 'queue', label: 'Documents', title: 'Document queue', icon: 'inbox' }, { id: 'review', label: 'Review', title: 'Review', icon: 'eye' }, { id: 'flows', label: 'Workflows', icon: 'flow' }, { id: 'exceptions', label: 'Exceptions', icon: 'alert', badge: '3' }, { id: 'activity', label: 'Activity', title: 'AI activity', icon: 'clock' }],
     views: views
