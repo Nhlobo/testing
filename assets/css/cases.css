@@ -127,7 +127,7 @@ body.mx-site .px-roles { display: grid; grid-template-columns: repeat(2, minmax(
 body.mx-site .px-role { --a: #FF6B35; background: var(--mx-bg); display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-8); padding: var(--space-8); position: relative; }
 body.mx-site .px-role::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--a); }
 body.mx-site .px-role h3 { margin: 0 0 4px; font-size: 1.25rem; }
-body.mx-site .px-role .who { font-family: var(--mx-font-mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--a); margin: 0 0 var(--space-4); display: block; }
+body.mx-site .px-role .who { font-family: var(--mx-font-mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--a) 65%, #fff); margin: 0 0 var(--space-4); display: block; }
 body.mx-site .px-role dl { margin: 0; display: grid; gap: var(--space-4); }
 body.mx-site .px-role dt { font-family: var(--mx-font-mono); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mx-text-faint); margin-bottom: 4px; }
 body.mx-site .px-role dd { margin: 0; font-size: .875rem; line-height: 1.55; color: var(--mx-text-dim); }

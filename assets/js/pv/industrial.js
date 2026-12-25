@@ -144,8 +144,8 @@
     }
   };
   PV.mount(document.getElementById('pv-root'), {
-    brand: 'Mapengo Operations', mark: 'O', accent: '#e0a030', theme: 'dark', layout: 'side', env: 'Demonstration data',
-    user: { name: 'Thabo Mokoena', role: 'Operations manager' }, searchHint: 'Search assets, parts, work orders', notice: '1 critical alert needs acknowledgement.',
+    brand: 'Mapengo Operations', mark: 'O', accent: '#e0a030', ink: '#1a1200', theme: 'dark', layout: 'side', env: 'Demonstration data',
+    user: { name: 'Thabo Mokoena', role: 'Operations manager' }, searchHint: 'Search assets, parts', notice: '1 critical alert needs acknowledgement.',
     foot: 'Synthetic data. Sites and names are fictional.',
     onSearch: function (q, cx) { cx.state.site = null; cx.go('assets'); },
     nav: [

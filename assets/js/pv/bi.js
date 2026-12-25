@@ -55,7 +55,7 @@
     }
   };
   PV.mount(document.getElementById('pv-root'), {
-    brand: 'Mapengo Insight', mark: 'I', layout: 'top', theme: 'light', accent: '#0f8a7e', env: 'Demonstration data',
+    brand: 'Mapengo Insight', mark: 'I', layout: 'top', theme: 'light', accent: '#0b7a6f', env: 'Demonstration data',
     user: { name: 'Zanele Mthembu', role: 'Chief financial officer' }, searchHint: 'Search reports',
     nav: [{ id: 'exec', label: 'Executive overview', title: 'Executive overview', icon: 'chart' }, { id: 'regions', label: 'Regions', title: 'Regional performance', icon: 'map' }, { id: 'forecast', label: 'Forecast', icon: 'bolt' }, { id: 'sources', label: 'Data sources', icon: 'refresh' }, { id: 'export', label: 'Export', title: 'Export reports', icon: 'download' }],
     views: views

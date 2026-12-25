@@ -71,7 +71,7 @@
     }
   };
   PV.mount(document.getElementById('pv-root'), {
-    brand: 'Mapengo ERP', mark: 'E', layout: 'side', theme: 'light', accent: '#c47a12', env: 'Demonstration data', foot: 'Synthetic data for demonstration',
+    brand: 'Mapengo ERP', mark: 'E', layout: 'side', theme: 'light', accent: '#a8620a', env: 'Demonstration data', foot: 'Synthetic data for demonstration',
     user: { name: 'Sipho Naidoo', role: 'Operations manager' }, searchHint: 'Search records',
     nav: [{ group: 'Operations' }, { id: 'overview', label: 'Overview', icon: 'home' }, { id: 'reqs', label: 'Requisitions', title: 'Requisitions', icon: 'doc', badge: '2' }, { id: 'pos', label: 'Purchase orders', icon: 'list' }, { id: 'stock', label: 'Inventory', icon: 'box' }, { group: 'Master data' }, { id: 'suppliers', label: 'Suppliers', icon: 'users' }, { group: 'Control' }, { id: 'budgets', label: 'Budgets and limits', title: 'Budgets', icon: 'card' }],
     views: views

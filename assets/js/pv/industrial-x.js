@@ -2,18 +2,18 @@
 (function () {
   var h = PV.h;
   var A = {
-    cr: { n: 'Primary crusher C-01', x: 40, y: 60, w: 130, h: 80, cond: 'Fair', hrs: 41820, chk: ['Liners worn within limits', 'Bearing temperature normal', 'Guards in place', 'Lubrication level OK'], bad: [1], hist: ['2026-01-14 Liner replacement', '2025-11-02 Bearing temperature alert'] },
-    cv: { n: 'Conveyor CV-14', x: 220, y: 90, w: 190, h: 22, cond: 'Poor', hrs: 36410, chk: ['Belt tracking within limits', 'Idlers turning freely', 'Pull-cords tested', 'Splice intact'], bad: [0, 1], hist: ['2026-01-29 Belt tracking fault (third this week)', '2026-01-05 Six idlers replaced'] },
-    sp: { n: 'Stockpile and feeder', x: 440, y: 50, w: 120, h: 100, cond: 'Good', hrs: 0, chk: ['Feeder gate operates', 'Drainage clear', 'Berm intact'], bad: [], hist: ['2025-12-12 Feeder inspection passed'] },
-    ws: { n: 'Workshop', x: 40, y: 190, w: 140, h: 70, cond: 'Good', hrs: 0, chk: ['Lifting tackle certificate valid', 'Fire extinguishers charged'], bad: [], hist: ['2026-01-10 Statutory inspection passed'] },
+    cr: { n: 'Primary crusher C-01', x: 30, y: 60, w: 150, h: 80, cond: 'Fair', hrs: 41820, chk: ['Liners worn within limits', 'Bearing temperature normal', 'Guards in place', 'Lubrication level OK'], bad: [1], hist: ['2026-01-14 Liner replacement', '2025-11-02 Bearing temperature alert'] },
+    cv: { n: 'Conveyor CV-14', x: 225, y: 90, w: 180, h: 22, cond: 'Poor', hrs: 36410, chk: ['Belt tracking within limits', 'Idlers turning freely', 'Pull-cords tested', 'Splice intact'], bad: [0, 1], hist: ['2026-01-29 Belt tracking fault (third this week)', '2026-01-05 Six idlers replaced'] },
+    sp: { n: 'Stockpile and feeder', x: 430, y: 50, w: 150, h: 100, cond: 'Good', hrs: 0, chk: ['Feeder gate operates', 'Drainage clear', 'Berm intact'], bad: [], hist: ['2025-12-12 Feeder inspection passed'] },
+    ws: { n: 'Workshop', x: 30, y: 190, w: 150, h: 70, cond: 'Good', hrs: 0, chk: ['Lifting tackle certificate valid', 'Fire extinguishers charged'], bad: [], hist: ['2026-01-10 Statutory inspection passed'] },
     wh: { n: 'Warehouse and stores', x: 220, y: 190, w: 150, h: 70, cond: 'Good', hrs: 0, chk: ['Racking inspected', 'Bin labels correct'], bad: [], hist: ['2026-01-20 Stock count completed'] },
-    wb: { n: 'Weighbridge', x: 440, y: 190, w: 120, h: 70, cond: 'Fair', hrs: 0, chk: ['Calibration certificate valid', 'Display readable'], bad: [0], hist: ['2025-08-02 Calibrated'] }
+    wb: { n: 'Weighbridge', x: 430, y: 190, w: 150, h: 70, cond: 'Fair', hrs: 0, chk: ['Calibration certificate valid', 'Display readable'], bad: [0], hist: ['2025-08-02 Calibrated'] }
   };
   var S = { sel: 'cv', wo: [], results: {} };
   var col = { Good: '#4cc38a', Fair: '#e0a84a', Poor: '#ef6b5e' };
   function plant(cx) {
     var s = '<svg viewBox="0 0 600 290" class="ix-p" role="img" aria-label="Plant layout. Select a unit to inspect it."><rect x="0" y="0" width="600" height="290" fill="#10141a"/><path d="M0 165h600" stroke="#2a313c" stroke-dasharray="6 6"/><text x="12" y="16" class="ix-l">Rustenburg Concentrator. Schematic, not to scale.</text>';
-    s += '<path class="ix-flow" d="M170 101h50M410 101h30" stroke="#e0a030" stroke-width="3" fill="none"/>';
+    s += '<path class="ix-flow" d="M180 101h45M405 101h25" stroke="#e0a030" stroke-width="3" fill="none"/>';
     Object.keys(A).forEach(function (k) { var a = A[k], c = col[a.cond]; s += '<g class="ix-u' + (S.sel === k ? ' on' : '') + '" data-k="' + k + '" tabindex="0" role="button" aria-label="' + a.n + ', condition ' + a.cond + '"><rect x="' + a.x + '" y="' + a.y + '" width="' + a.w + '" height="' + a.h + '"/><circle cx="' + (a.x + 12) + '" cy="' + (a.y + 12) + '" r="5" fill="' + c + '"/><text x="' + (a.x + a.w / 2) + '" y="' + (a.y + a.h / 2 + 4) + '" text-anchor="middle">' + a.n + '</text></g>'; });
     var box = h('div', { class: 'px-pane', style: 'padding:0;background:#10141a' }); box.innerHTML = s + '</svg>';
     [].forEach.call(box.querySelectorAll('.ix-u'), function (g) { var f = function () { S.sel = g.getAttribute('data-k'); cx.refresh(); }; g.addEventListener('click', f); g.addEventListener('keydown', function (e) { if (e.key === 'Enter') f(); }); });

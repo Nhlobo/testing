@@ -21,7 +21,7 @@ body.mx-site .dx-svg { width: 100%; max-width: 720px; height: auto; display: blo
 body.mx-site .dx-dl { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 0; margin: 0; } body.mx-site .dx-dl dt, body.mx-site .dx-dl dd { padding: 12px 0; border-bottom: 1px solid var(--mx-border); margin: 0; } body.mx-site .dx-dl dt { font-weight: 600; color: var(--mx-text); padding-right: 16px; }
 body.mx-site .dx-tw { overflow-x: auto; max-width: 100%; border: 1px solid var(--mx-border); }
 body.mx-site .dx-tw .dx-t { width: 100%; border-collapse: collapse; min-width: 520px; font-size: .92rem; } body.mx-site .dx-t th, body.mx-site .dx-t td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--mx-border); color: var(--mx-text-dim); vertical-align: top; } body.mx-site .dx-t thead th { background: #0d0f13; color: var(--mx-text); font-weight: 600; } body.mx-site .dx-t tbody th { color: var(--mx-text); font-weight: 600; white-space: nowrap; }
-body.mx-site .dx-t .y { color: #4cc38a; font-weight: 700; } body.mx-site .dx-t .n { color: #5b6577; }
+body.mx-site .dx-t .y { color: #4cc38a; font-weight: 700; } body.mx-site .dx-t .n { color: #8b95a7; }
 body.mx-site .dx-m { font-family: var(--font-mono, monospace); font-size: .78rem; padding: 2px 8px; border: 1px solid var(--mx-border); color: var(--mx-text); } body.mx-site .dx-m.post { color: #e0a84a; } body.mx-site .dx-m.get { color: #6cb2ff; }
 body.mx-site .dx-sec code { font-family: var(--font-mono, ui-monospace, monospace); font-size: .88em; color: var(--mx-text); }
 body.mx-site .dx-cap { margin: 18px 0 6px !important; font-size: .85rem; color: var(--mx-text) !important; font-family: var(--font-mono, monospace); }
