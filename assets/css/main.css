@@ -1342,9 +1342,10 @@ p + p { margin-top: var(--space-4); }
   box-shadow: var(--shadow-hover);
   z-index: var(--z-toast);
   transform: translateY(calc(100% + 24px));
-  transition: transform var(--transition-slow);
+  transition: transform var(--transition-slow), visibility 0s linear 0.4s;
+  visibility: hidden; /* off-screen banner must not take keyboard focus */
 }
-.cookie-banner.show { transform: translateY(0); }
+.cookie-banner.show { transform: translateY(0); visibility: visible; transition-delay: 0s; }
 .cookie-banner.hide { transform: translateY(calc(100% + 24px)); }
 
 .cookie-text {

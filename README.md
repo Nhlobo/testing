@@ -101,7 +101,8 @@ Each product page embeds an interactive preview iframe. They use `assets/js/pv/c
 - Static assets: stale-while-revalidate.
 - HTML pages: network first, with a 4 second wait. After that the cached copy is shown and the network response refreshes the cache. Unvisited pages offline show `offline.html`.
 - Never touched: non-GET requests (so form posts pass through), cross-origin requests, Range requests, audio and video.
-- Old `mapengo-*` caches are deleted on activation. Page and asset caches are size-bounded.
+- Old `mapengo-*` caches are deleted on activation. Page and asset caches are size-bounded (40 pages, 150 assets).
+- Cache writes are tied to the event with `waitUntil` so a background refresh survives after a cached page was shown. A failed or rejected cache write (for example a `Vary: *` response) never affects the response returned to the page.
 
 ---
 
@@ -146,6 +147,16 @@ Fonts load from Google Fonts (Inter, Space Grotesk, JetBrains Mono). No other th
 
 ---
 
+## Privacy and cookies (what the code does)
+
+- The site's own code sets no cookies and runs no analytics (no `gtag`, tag manager or tracking ID exists in the repository).
+- Browser storage used: one `localStorage` key, `mapengo_cookie_consent` (value `seen`), and the service-worker caches.
+- The bottom-of-page banner is an information notice with one OK button. It is not a consent choice because nothing optional runs. If analytics or any optional cookie is ever added, add a real consent choice that blocks it until accepted, and update `legal/cookies.html` and `legal/privacy.html` first.
+- Third parties contacted: Google Fonts (on every page) and Formspree (only on contact-form submit). Hosting-provider logs are outside the repository and unverified.
+- The legal pages are drafts of the owner's policy, corrected to match the code. They are not a legal opinion or a compliance certificate. Owner decisions that remain are recorded outside the repository.
+
+---
+
 ## Deployment
 
 `.github/workflows/deploy.yml` deploys to GitHub Pages on a push to `main`. The site is also reported to run on Render. This repository has no Render configuration, so which branch Render deploys and which commit it is on cannot be established from here. Check the Render dashboard before assuming a merge is live.
@@ -159,3 +170,5 @@ Fonts load from Google Fonts (Inter, Space Grotesk, JetBrains Mono). No other th
 - Label any figure that Mapengo cannot independently show as "reported".
 - Keep the technology tiers on `technologies/index.html` consistent with the Services, Work and docs pages.
 - Keep the Back and Forward behaviour: add no script that delays or intercepts ordinary link navigation.
+- Reveal animations must fail safe: hidden-until-revealed styles apply only after the observers exist (`mx-js` class), never when motion is reduced, and never in print.
+- Do not state a policy, response time, price, support period or partner that the owner has not confirmed.
