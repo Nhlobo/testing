@@ -32,7 +32,7 @@
     var src = f.getAttribute('data-src'), label = f.getAttribute('data-label') || 'Photograph';
     var img = new Image(); img.alt = f.getAttribute('data-alt') || ''; img.decoding = 'async'; img.loading = f.classList.contains('hero-ph') ? 'eager' : 'lazy';
     img.onload = function () { f.classList.add('on'); f.appendChild(img); };
-    img.onerror = function () { f.classList.add('empty'); f.setAttribute('role', 'img'); f.setAttribute('aria-label', label + ' (photograph to be added)'); };
+    img.onerror = function () { f.classList.add('empty'); f.setAttribute('role', 'img'); f.setAttribute('aria-label', label + ' (photograph to be added)'); var n = document.createElement('span'); n.className = 'ph-note'; n.textContent = 'Photograph to be added'; f.appendChild(n); };
     img.src = src;
   }
   var INTRO = { 'Nails': 'Sculpted, gel and chrome, finished by hand.', 'Pedicure': 'A slow, restoring ritual from the knee down.', 'Hair': 'Weaves, silk press and braids, installed with care.', 'Lashes & brows': 'Soft, natural definition that lasts.' };

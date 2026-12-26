@@ -238,8 +238,6 @@
         targets.push(el);
       });
     });
-    document.documentElement.classList.add('mx-js');
-
     // looping figures only run while visible
     var live = document.querySelectorAll('.mx-fig.is-live, .mx-ho, .mx-console');
     if (live.length) {
@@ -254,6 +252,8 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     targets.forEach(function (el) { io.observe(el); });
+    // Only now may reveal-hidden styles apply: if anything above had thrown, content stays visible.
+    document.documentElement.classList.add('mx-js');
   }
 
   document.addEventListener('DOMContentLoaded', initPage);

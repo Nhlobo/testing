@@ -233,14 +233,13 @@
   /* ── Cookie Banner ──────────────────────────────────────── */
   function buildCookieBanner() {
     return `
-<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent">
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie notice">
   <p class="cookie-text">
-    We use cookies to enhance your experience. By continuing, you agree to our
-    <a href="${BASE}legal/cookies.html">Cookie Policy</a>.
+    This site sets no cookies and runs no analytics. It remembers this notice and keeps cached pages in your browser, and loads fonts from Google.
+    <a href="${BASE}legal/cookies.html">Cookie Policy</a>
   </p>
   <div class="cookie-actions">
-    <button class="btn btn-ghost btn-sm" id="cookie-decline">Decline</button>
-    <button class="btn btn-primary btn-sm" id="cookie-accept">Accept</button>
+    <button class="btn btn-primary btn-sm" id="cookie-accept">OK</button>
   </div>
 </div>`;
   }

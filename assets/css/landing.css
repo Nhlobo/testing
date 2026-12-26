@@ -11,7 +11,7 @@
   position: absolute; top: var(--space-6); left: var(--space-10); z-index: 2;
   font-size: var(--mx-fs-micro); letter-spacing: var(--mx-track-wide); text-transform: uppercase;
   color: #fff; padding: 6px 12px; border: 1px solid rgba(255,255,255,.5); backdrop-filter: blur(6px);
-  background: rgba(10,10,10,.35);
+  background: rgba(10,10,10,.82); /* was .35: white text on a light screenshot measured about 3:1 */
 }
 .mx-flagship-scan {
   position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2; pointer-events: none;

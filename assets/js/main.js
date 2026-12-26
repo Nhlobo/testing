@@ -258,21 +258,22 @@
       if (!banner) return;
       setTimeout(() => banner.classList.add('show'), 1500);
 
-      const acceptBtn  = document.getElementById('cookie-accept');
-      const declineBtn = document.getElementById('cookie-decline');
+      const okBtn = document.getElementById('cookie-accept');
 
-      function dismiss(accepted) {
+      /* Information notice only: nothing optional runs, so there is no consent to switch on or off. */
+      function dismiss() {
         banner.classList.remove('show');
         banner.classList.add('hide');
-        localStorage.setItem(STORAGE_KEY, accepted ? 'accepted' : 'declined');
+        try { localStorage.setItem(STORAGE_KEY, 'seen'); } catch (e) { /* storage blocked: notice will show again */ }
       }
 
-      if (acceptBtn)  acceptBtn.addEventListener('click',  () => dismiss(true));
-      if (declineBtn) declineBtn.addEventListener('click', () => dismiss(false));
+      if (okBtn) okBtn.addEventListener('click', dismiss);
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-      if (!localStorage.getItem(STORAGE_KEY)) showBanner();
+      let seen = null;
+      try { seen = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage blocked */ }
+      if (!seen) showBanner();
     });
   }
 
