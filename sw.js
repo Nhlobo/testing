@@ -1,68 +1,114 @@
-const CACHE_NAME = 'mapengo-static-v9';
+/* Mapengo Innovations service worker.
+ *
+ * Strategy (see README, "Service worker"):
+ *  - HTML navigations: network first with a bounded wait (NAV_TIMEOUT_MS). If the network is slow or
+ *    down, serve the last cached copy of that page, else offline.html. The network request keeps
+ *    running in the background and refreshes the cache, so stale HTML is never kept indefinitely.
+ *  - Same-origin static assets (CSS, JS, images, fonts, manifest): stale-while-revalidate. Files are
+ *    not fingerprinted, so a pure cache-first rule would pin old CSS and JS. Bump VERSION to drop
+ *    every cache on the next visit.
+ *  - Never intercepted: non-GET requests (form posts), cross-origin requests, Range and media requests.
+ */
+const VERSION = 'v11';
+const SHELL = 'mapengo-shell-' + VERSION;
+const PAGES = 'mapengo-pages-' + VERSION;
+const ASSETS = 'mapengo-assets-' + VERSION;
+const KEEP = [SHELL, PAGES, ASSETS];
 const OFFLINE_URL = 'offline.html';
+const NAV_TIMEOUT_MS = 4000;
+const MAX_PAGES = 40;
+const MAX_ASSETS = 150;
 
-const CORE_ASSETS = [
-  './',
-  './index.html',
+const SHELL_ASSETS = [
   './offline.html',
   './assets/css/main.css',
-  './assets/css/pages.css',
-  './assets/css/home.css',
-  './assets/css/landing.css',
-  './assets/css/work.css',
-  './assets/css/tech.css',
-  './assets/css/cases.css',
-  './assets/css/services.css',
-  './assets/js/company.js',
-  './assets/css/inner.css',
-  './assets/js/main.js',
-  './assets/js/components.js',
-  './assets/js/home.js',
   './assets/img/logo.png',
   './assets/img/favicon-32.png',
-  './assets/img/icon-192.png',
-  './site.webmanifest',
-  './assets/img/favicon-16.png',
-  './contact/',
-  './services/',
-  './work/',
-  './about/'
+  './site.webmanifest'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS))
+    caches.open(SHELL)
+      .then(cache => Promise.all(SHELL_ASSETS.map(u => cache.add(u).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-    )).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith('mapengo-') && !KEEP.includes(k)).map(k => caches.delete(k)));
+    if (self.registration.navigationPreload) { try { await self.registration.navigationPreload.enable(); } catch (e) { /* optional */ } }
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  // Let the browser handle media and partial (Range) requests itself so video plays and seeks
-  if (event.request.headers.has('range') || event.request.destination === 'video' || event.request.destination === 'audio') return;
+self.addEventListener('message', event => {
+  if (event.data === 'SKIP_WAITING') self.skipWaiting();
+});
 
-  event.respondWith(
-    fetch(event.request)
-      .then(response => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
-        }
-        return response;
-      })
-      .catch(() => caches.match(event.request).then(cached => {
-        if (cached) return cached;
-        if (event.request.mode === 'navigate') return caches.match(OFFLINE_URL);
-        return Promise.reject(new Error('Offline and no cache match'));
-      }))
-  );
+async function trim(cacheName, max) {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
+}
+
+function cacheable(response) {
+  return response && response.status === 200 && response.type === 'basic';
+}
+
+async function navigate(event) {
+  const request = event.request;
+  const preload = event.preloadResponse;
+  const network = (async () => {
+    const pre = preload ? await preload : undefined;
+    const response = pre || await fetch(request);
+    if (cacheable(response)) {
+      const copy = response.clone();
+      event.waitUntil(caches.open(PAGES).then(c => c.put(request, copy)).then(() => trim(PAGES, MAX_PAGES)).catch(() => {}));
+    }
+    return response;
+  })();
+  const timeout = new Promise(resolve => setTimeout(() => resolve(null), NAV_TIMEOUT_MS));
+  try {
+    const first = await Promise.race([network, timeout]);
+    if (first) return first;
+    const cached = await caches.match(request, { ignoreSearch: true });
+    if (cached) { network.catch(() => {}); return cached; }
+    return await network;       // nothing cached: keep waiting for the network
+  } catch (err) {
+    const cached = await caches.match(request, { ignoreSearch: true });
+    return cached || (await caches.match(OFFLINE_URL)) || Response.error();
+  }
+}
+
+async function revalidate(event) {
+  const request = event.request;
+  const cache = await caches.open(ASSETS);
+  const cached = await cache.match(request);
+  const refresh = fetch(request).then(response => {
+    if (cacheable(response)) {
+      cache.put(request, response.clone()).then(() => trim(ASSETS, MAX_ASSETS)).catch(() => {});
+    }
+    return response;
+  });
+  if (cached) { event.waitUntil(refresh.catch(() => {})); return cached; }
+  try { return await refresh; } catch (err) {
+    const shell = await caches.match(request);
+    return shell || Response.error();
+  }
+}
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (request.headers.has('range') || request.destination === 'video' || request.destination === 'audio') return;
+
+  if (request.mode === 'navigate') { event.respondWith(navigate(event)); return; }
+  if (/\.(?:css|js|mjs|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|json|webmanifest)$/i.test(url.pathname)) {
+    event.respondWith(revalidate(event));
+  }
 });

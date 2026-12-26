@@ -137,18 +137,8 @@
 
   /* ── Smooth scroll for anchor links ────────────────────── */
   function initSmoothScroll() {
-    document.addEventListener('click', function (e) {
-      const link = e.target.closest('a[href^="#"]');
-      if (!link) return;
-      const id = link.getAttribute('href').slice(1);
-      if (!id) return;
-      const target = document.getElementById(id);
-      if (!target) return;
-      e.preventDefault();
-      const headerH = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - headerH;
-      window.scrollTo({ top, behavior: 'smooth' });
-    });
+    // Native anchor behaviour: updates the URL and history, moves focus, honours modified
+    // clicks. Offset and smoothing are handled in CSS (scroll-padding-top, scroll-behavior).
   }
 
   /* ── Scroll reveal (IntersectionObserver) ───────────────── */
@@ -182,6 +172,8 @@
 
   /* ── Counter animation ──────────────────────────────────── */
   function animateCounter(el, target, duration) {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { el.textContent = (el.dataset.prefix || '') + target + (el.dataset.suffix || ''); return; }
     const start  = performance.now();
     const suffix = el.dataset.suffix || '';
     const prefix = el.dataset.prefix || '';
@@ -304,6 +296,7 @@
     if (slides.length < 2) return;
     let current = 0;
     slides[0].classList.add('active');
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     setInterval(function () {
       slides[current].classList.remove('active');
       current = (current + 1) % slides.length;
@@ -322,34 +315,12 @@
 
   /* ── Smooth page transitions ────────────────────────────── */
   function initPageTransitions() {
-    // Fade out on navigation to internal link
-    document.addEventListener('click', function (e) {
-      const link = e.target.closest('a');
-      if (!link) return;
-      const href = link.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('mailto:')
-        || href.startsWith('tel:') || link.target === '_blank') return;
-
-      const isInternal = !href.startsWith('http') || href.includes(window.location.hostname);
-      if (!isInternal) return;
-
-      // Only trigger if it's a real navigation (not modified click)
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-
-      e.preventDefault();
-      document.body.style.transition = 'opacity 150ms ease';
-      document.body.style.opacity = '0';
-      setTimeout(() => { window.location.href = href; }, 150);
-    });
-
-    // Fade in on load
-    document.addEventListener('DOMContentLoaded', function () {
-      document.body.style.opacity = '0';
-      requestAnimationFrame(function () {
-        document.body.style.transition = 'opacity 200ms ease';
-        document.body.style.opacity = '1';
-      });
-    });
+    // Native navigation only. The old fade-out intercepted every internal click, set
+    // body opacity to 0 and navigated after a timer, which left the page blank when the
+    // browser restored it from the back/forward cache. Never hide the body from script.
+    function restore() { if (document.body && document.body.style.opacity) document.body.style.opacity = ''; }
+    window.addEventListener('pageshow', restore);
+    restore();
   }
 
   /* ── Contact form → Formspree ───────────────────────────── */
@@ -371,6 +342,15 @@
     function setError(id, message) {
       const el = document.getElementById(id + '-error');
       if (el) el.textContent = message || '';
+      const input = document.getElementById(id);
+      if (input) {
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          input.setAttribute('aria-describedby', id + '-error');
+        } else {
+          input.removeAttribute('aria-invalid');
+        }
+      }
     }
 
     function clearErrors() {
@@ -389,7 +369,7 @@
       submitBtn.disabled = loading;
       submitBtn.classList.toggle('is-loading', loading);
       submitBtn.setAttribute('aria-busy', loading ? 'true' : 'false');
-      if (submitLabel) submitLabel.textContent = loading ? 'Sending enquiry...' : 'Send Secure Enquiry';
+      if (submitLabel) submitLabel.textContent = loading ? 'Sending enquiry...' : 'Send enquiry';
     }
 
     form.addEventListener('submit', async function (e) {
@@ -398,11 +378,13 @@
       setStatus('');
 
       let hasError = false;
+      let firstInvalid = null;
       requiredFields.forEach(function (field) {
         const input = document.getElementById(field.id);
         if (input && !input.checkValidity()) {
           setError(field.id, field.message);
           hasError = true;
+          if (!firstInvalid) firstInvalid = input;
         }
       });
 
@@ -410,10 +392,12 @@
       if (phoneInput && phoneInput.value.trim() && !/^[+()\d\s-]{7,30}$/.test(phoneInput.value.trim())) {
         setError('contact-phone', 'Please enter a valid phone number.');
         hasError = true;
+        if (!firstInvalid) firstInvalid = phoneInput;
       }
 
       if (hasError) {
         setStatus('Please correct the highlighted fields and try again.', 'error');
+        if (firstInvalid) firstInvalid.focus();
         return;
       }
 
@@ -436,7 +420,7 @@
           return;
         }
 
-        setStatus('Thank you. Your enquiry was sent. We will reply within 24 hours.', 'success');
+        setStatus('Thank you. Your enquiry was sent. We will reply as soon as we can.', 'success');
       } catch (err) {
         setStatus('Submission failed. Please try again or email info@MapengoInnovations.co.za.', 'error');
       } finally {
