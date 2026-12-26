@@ -1573,3 +1573,7 @@ p + p { margin-top: var(--space-4); }
   }
 }
 
+
+/* Anchor navigation is native; offset for the fixed header, smooth only when motion is allowed */
+html { scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

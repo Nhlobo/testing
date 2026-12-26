@@ -231,3 +231,78 @@ D[s]['security'] = rep_list(D[s]['security'], 'and handled under POPIA.', 'and h
 s = 'agriculture-energy-infrastructure-platform'
 fix(s, [('Shutting down a pump or switching a supply needs an Operations lead\u2019s confirmation. Setting alert thresholds needs an Operations lead.', 'Setting alert thresholds needs an Operations lead. The platform does not control equipment, so any shutdown is done on site by a person and recorded afterwards.')])
 D[s]['limits'] = D[s]['limits'] + ['Crop and production tracking is described at product level only; the reference data model covers sites, assets, sensors, resource use, inspections and alerts.']
+
+# ---- Phase 5.2: line-by-line review fixes (all eight documents read in full)
+import json as _json
+MISSES = []
+def fixall(slug, pairs):
+    for a, b in pairs:
+        hit = False
+        for store in (D, X, E3):
+            if slug in store:
+                j = _json.dumps(store[slug], ensure_ascii=False)
+                if a in j:
+                    store[slug] = _json.loads(j.replace(a, b)); hit = True
+        if not hit: MISSES.append((slug, a[:90]))
+Q = '\u2019'
+
+fixall('ai-automation-platform', [
+ ('Items stuck in extracting for over 15 minutes', 'Items stuck in received for over 15 minutes'),
+ ('A reviewer cannot approve their own correction.', 'Above the approval limit, a reviewer cannot approve their own correction; an Approver decides.'),
+ ('The decider must not be the author of a correction in this execution.', 'Above the approval limit, the decider must not be the author of a correction in this execution.'),
+ ('The caller may not decide on this document, or authored a correction in this execution.', 'The caller may not decide on this document, or authored a correction in this execution above the approval limit.'),
+ ('A decision writes to the database and the audit log in one transaction.', 'A decision and its audit event commit in one PostgreSQL transaction, because the audit log is a table in the same database.'),
+])
+fixall('erp-operations-platform', [
+ ('Storeman for the receiving site.', 'Storeman or Procurement officer for the receiving site.'),
+ ('Required when any quantity differs from the order.', 'Required when any line exceeds the outstanding quantity plus tolerance.'),
+ ('Receiving more than ordered needs a reason.', 'Receiving more than the outstanding quantity plus tolerance needs a reason. The delivery note is unique per supplier.'),
+ ('Created only from an approved requisition. Lines are copied, then locked.', 'Created only from an approved requisition. Lines are copied, then locked. invoice_match (pending, matched or disputed) holds the result received from the accounting package. version supports optimistic concurrency.'),
+ ('Reporting store', 'Reporting replica'),
+])
+fixall('security-digital-trust-platform', [
+ ('isolate_account, revoke_sessions, require_mfa or disable_identity. Required.', 'isolate_device, revoke_sessions, require_password_reset or disable_identity. Required.'),
+ ('Disabling an identity or isolating a privileged account needs a second person with the Security lead role.', 'Disabling an identity, or isolating a device of a privileged account, needs a second person with the Security lead role.'),
+ ('Disabling an identity or isolating a privileged account needs a second approver who is a Security lead.', 'Disabling an identity, or isolating a device of a privileged account, needs a second approver who is a Security lead.'),
+ ('Isolating an account needs approval for sensitive types.', 'Disabling an identity, or isolating a device of a privileged account, needs approval.'),
+ ('Must belong to the same tenant as the investigation.', 'Must belong to the same tenant as the investigation. isolate_device applies to every device registered to that identity.'),
+ ('Analysts can request but not perform sensitive response actions.', 'Analysts cannot request response actions; they hand the case to a Responder.'),
+ ('Append-only, time-partitioned. Raw payload kept separately from the normalised row.', 'Append-only, time-partitioned. Raw payload kept separately from the normalised row. The primary key includes at because the table is partitioned by day. investigation_id is set when correlation groups the event into a case.'),
+])
+fixall('business-intelligence-platform', [
+ ('302.0', '301.9'),
+ ('A load moves from scheduled to running to validated to published, or to failed. A dataset version is draft, checked, then published.', 'A load moves from scheduled to running to validated, or to failed. Publication applies to the dataset version: draft, checked, then published.'),
+ ('The dataset is older than its schedule. Returned with a warning header when stale reads are allowed.', 'The dataset is older than its schedule and stale reads are not allowed. Where stale reads are allowed, the response is 200 with a stale flag and a warning header.'),
+ ('Pinned to a dataset version, so a past report can be reproduced.', 'Pinned to a dataset version, so a past report can be reproduced. metric_ids lists the metrics used; a full design would normalise it into a join table.'),
+])
+fixall('industrial-supply-chain-platform', [
+ ('Tag is unique per site. Status follows the work orders.', 'A tagged component of an asset. The pair (site_id, tag) is unique. Status follows its work orders; the asset state is rolled up from its equipment by rule.'),
+ ('Parts used are recorded against it.', 'Hours and parts used are recorded in work-order lines (not shown). One work order per failed inspection item.'),
+ ('Checklist results are stored per item.', 'Checklist results are stored per item. Safety-related inspections also need a countersignature.'),
+ ('Issuing the part would take stock below zero.', 'Recording the parts used would take stock below zero.'),
+])
+D['industrial-supply-chain-platform']['api'] = list(D['industrial-supply-chain-platform']['api']) + [['PATCH', '/v1/work-orders/{id}', 'Change status. Completion needs hours and the parts used.']]
+D['industrial-supply-chain-platform']['rolenote'] = 'Contractors are external users with no row above. They can read and update only the work orders assigned to them, within their site.'
+fixall('agriculture-energy-infrastructure-platform', [
+ ('A silent sensor or gateway raises its own alert after a set period.', 'A silent sensor or gateway raises its own alert after a set period. An alert not acknowledged within 30 minutes is escalated to the Operations lead.'),
+ ('Links to the alerts and work orders that follow.', 'Alerts and work orders reference it through incident_id.'),
+ ('Created from an inspection or an alert.', 'Created from an inspection or an incident.'),
+])
+
+def fields(slug, ent, new):
+    for e in E3[slug]['ents']:
+        if e[0] == ent:
+            e[1] = new; return
+    MISSES.append((slug, 'entity ' + ent))
+fields('erp-operations-platform', 'PurchaseOrder', ['id PK','supplier_id FK','requisition_id FK','status','invoice_match','version','total'])
+fields('erp-operations-platform', 'GoodsReceipt', ['id PK','po_id FK','received_by','received_at','delivery_note','variance'])
+fields('security-digital-trust-platform', 'SecurityEvent', ['id PK','at (part of PK)','tenant_id FK','identity_id','device_id','investigation_id FK','kind'])
+fields('security-digital-trust-platform', 'Investigation', ['id PK','tenant_id FK','owner_id','status','severity'])
+fields('security-digital-trust-platform', 'ResponseAction', ['id PK','investigation_id FK','identity_id FK','type','status','requested_by','approved_by'])
+fields('business-intelligence-platform', 'Forecast', ['id PK','metric_id FK','scenario_id FK','method','horizon','range'])
+fields('industrial-supply-chain-platform', 'Equipment', ['id PK','asset_id FK','site_id FK','tag','status','hours'])
+fields('industrial-supply-chain-platform', 'WorkOrder', ['id PK','equipment_id FK','inspection_id FK','type','status','priority'])
+fields('industrial-supply-chain-platform', 'Inspection', ['id PK','equipment_id FK','checklist','result','signed_by','at'])
+fields('agriculture-energy-infrastructure-platform', 'Alert', ['id PK','reading_id FK','incident_id FK','rule','level','state'])
+fields('agriculture-energy-infrastructure-platform', 'MaintenanceWorkOrder', ['id PK','asset_id FK','incident_id FK','status','due','assigned_to'])
+assert not MISSES, MISSES

@@ -29,7 +29,7 @@
   <link rel="canonical" href="https://www.mapengoinnovations.co.za/blog/posts/building-mobile-apps-south-africa/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/main.css">
   <link rel="stylesheet" href="../../../assets/css/pages.css">
   <link rel="stylesheet" href="../../../assets/css/home.css">
@@ -213,7 +213,7 @@
                 A significant portion of South Africans access the internet through prepaid mobile data — and data costs money. Any mobile app that doesn't account for data consumption will struggle to get traction beyond upper-income users.
               </p>
               <p>
-                For our MedConnect telemedicine app, we implemented aggressive asset compression, API response caching, and an offline-first architecture using IndexedDB. The result? An app that functioned effectively on as little as 20MB of data per session — far below the industry average for similar apps. This decision alone drove our retention rate up by 34% among users in semi-urban areas.
+                A data-light app can combine aggressive asset compression, API response caching and an offline-first architecture using IndexedDB. The aim is an app that stays usable on a small data budget per session. We set a data budget at the start of a project and measure against it; the figure depends on the app, and we do not quote a retention result from a client project here.
               </p>
               <blockquote>
                 <p>"Design for the 3G user. Delight the 5G user. Never do it the other way around."</p>
@@ -234,7 +234,7 @@
                 <li>You're serving feature phone users via a lite web experience</li>
               </ul>
               <p>
-                For one of our retail clients, we built a PWA storefront that outperformed their previous React Native app on engagement metrics within 60 days — primarily because customers were far more willing to click a WhatsApp link than to download and install an app.
+                Our working assumption is that customers are far more willing to click a WhatsApp link than to download and install an app, which is one reason a PWA storefront is often a sensible first step. This is a design judgement, not a measured result from a client project.
               </p>
 
               <h2>3. Localise for 11 Official Languages (At Minimum)</h2>
