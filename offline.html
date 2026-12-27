@@ -3,38 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="favicon.ico?v=4" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=4">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=4">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png?v=4">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=4">
-  <link rel="manifest" href="site.webmanifest?v=4">
+  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0A0A0A">
-  <style>html{background:#0A0A0A}</style>
-  <script>(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')d.classList.add('mx-back')}catch(e){}addEventListener('pageshow',function(e){if(e.persisted)d.classList.add('mx-back')});addEventListener('pagereveal',function(e){try{if(e.viewTransition&&navigation.activation&&navigation.activation.navigationType==='traverse')e.viewTransition.skipTransition()}catch(x){}})})();</script>
   <title>Offline | Mapengo Innovations</title>
-  <meta name="description" content="You are offline. Visit Mapengo Innovations again when connectivity returns.">
+  <meta name="description" content="You are offline. Mapengo Innovations will load again when your connection returns.">
+  <!-- Everything this page needs is inline. It is shown for any address while offline, so it cannot
+       rely on relative links, Google Fonts or any other network request. -->
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:grid;place-items:center;min-height:100vh;background:#f8f9fa;color:#0f1117;padding:24px}
-    .card{max-width:560px;width:100%;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:40px 32px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
-    .icon{width:56px;height:56px;background:#e8f0fe;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
-    h1{font-size:1.75rem;font-weight:700;margin-bottom:12px;color:#0f1117}
-    p{line-height:1.6;color:#4a5568;margin-bottom:16px}
-    p:last-of-type{margin-bottom:24px}
-    a{display:inline-block;padding:12px 28px;background:#1d4ed8;color:#fff;border-radius:8px;font-weight:600;font-size:0.95rem;text-decoration:none}
-    a:hover{background:#1557b0}
+    html{background:#0A0A0A}
+    body{min-height:100vh;display:flex;flex-direction:column;background:#0A0A0A;color:#fff;
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+    .bar{display:flex;align-items:center;height:72px;padding:0 25px;border-bottom:1px solid #242424}
+    .bar a{display:inline-flex;color:#fff}
+    .logo-mark{width:70px;height:auto;display:block}
+    main{flex:1;display:flex;align-items:center;padding:56px 25px}
+    .panel{width:100%;max-width:720px;margin:0 auto;padding:0 0 0 0}
+    .tag{display:inline-block;padding:9px 16px;border:1px solid #3D3D3D;background:#111;color:#B3B3B3;
+      font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+    h1{margin:28px 0 16px;font-size:clamp(2rem,6vw,3.25rem);line-height:1.12;font-weight:700;letter-spacing:-.02em}
+    p{max-width:60ch;color:#B3B3B3;font-size:1.0625rem}
+    p+p{margin-top:14px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid #fff;
+      font:inherit;font-size:.75rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0}
+    .btn-primary{background:#fff;color:#0A0A0A}
+    .btn-primary:hover{background:#E4E4E4;border-color:#E4E4E4}
+    .btn-ghost{background:transparent;color:#fff;border-color:#3D3D3D}
+    .btn-ghost:hover{border-color:#fff}
+    .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    .status{margin-top:22px;min-height:1.6em;font-size:.875rem;color:#8A8A8A}
+    @media (max-width:480px){.bar{padding:0 16px}main{padding:40px 16px}.actions{flex-direction:column}.btn{width:100%}}
   </style>
 </head>
 <body>
-  <main class="card" role="main">
-    <div class="icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" width="28" height="28"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0119 12.55"/><path d="M5 12.55a10.94 10.94 0 0110.17-2.41"/><path d="M10.71 5.05A16 16 0 0122.56 9"/><path d="M1.42 9a15.91 15.91 0 014.7-2.88"/><path d="M8.53 16.11a6 6 0 016.95 0"/><line x1="12" y1="20" x2="12.01" y2="20" stroke-linecap="round" stroke-width="2.5"/></svg>
+  <header class="bar">
+    <a href="/" id="logo-link" aria-label="Mapengo Innovations, home"><svg class="logo-mark" viewBox="0 0 608 441" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="currentColor" d="M66.46 8.86C57.26 16.73 49.57 26.58 42 36.17C20.16 63.84 3.5 93.72 8.3 130.17C9.72 140.99 12.32 151.66 17.25 161.5C26.59 180.2 40.44 196.3 56.17 209.96C71.09 222.92 88.15 234.37 105.83 243.21C110.25 245.42 114.66 247.63 119.17 249.65C122.13 250.98 127.03 252.11 129.46 254.04C130.52 254.88 130.25 255.71 130.75 256.67C130.06 257.32 130.15 258.12 129 258.52C125.6 259.68 121.23 259.13 117.67 259.41C113.69 259.73 109.75 260.7 105.83 261.42C90.74 264.2 77.53 272.8 66.83 283.5C61.96 288.37 56.76 294.87 56.29 301.83C56.76 302.29 56.94 302.99 57.52 303.44C61.64 306.62 72.58 309.11 77.83 310.35C105.38 316.88 134.02 309.08 158.33 295.65C168.64 289.95 192.72 273.69 204.33 281.32C210.41 285.33 220.45 307.37 224.57 314.83C234.32 332.47 243.89 350.2 253.64 367.83C259.56 378.55 264.86 389.61 270.78 400.33C275.1 408.15 283.12 425.59 290.33 429.96C293.47 431.85 297.07 432.32 300.67 432.61C304.66 432.92 308.39 432.8 312.17 431.31C323.35 426.89 330.3 410.13 335.89 400C351.48 371.79 366.39 343.21 381.97 315C386.25 307.26 394.41 289.95 399.72 284.17C401.03 282.74 402.71 281.73 404.5 281.03C416.64 276.23 434.7 288.32 445 294.01C465.75 305.48 490.03 314.35 514 312.46C518.92 312.07 523.74 311.83 528.5 310.45C533.55 308.99 543.84 306.96 547.82 303.89C548.59 303.3 548.79 302.5 549.38 301.83C549.34 295.69 545.1 290.5 541.29 285.83C531.31 273.61 516.33 263.99 500.67 261.11C496.95 260.42 493.25 259.7 489.5 259.21C485.77 258.72 481.22 259.2 477.67 257.98C476.49 257.58 476.56 256.81 475.83 256.17C476.37 255.35 476.16 254.56 477.18 253.83C479.89 251.9 483.91 251 487 249.78C491.59 247.97 496.18 245.67 500.5 243.29C519.18 232.96 537.16 221.88 553.33 207.83C563.42 199.07 573.08 189.2 580.45 178C588.3 166.06 594.52 153.11 597.82 139.17C603.55 114.97 596.52 86.07 584.69 64.67C581.08 58.13 576.77 51.91 572.45 45.83C566.02 36.79 559.04 27.72 551.41 19.67C549 17.12 544.81 11.79 541.67 10.46C541.23 10.28 540.68 10.61 540.41 10.52C540.42 10.88 539.96 11.29 540.04 11.83C540.48 14.57 542.37 17.42 543.39 20C545.64 25.71 547.73 31.86 549.15 37.83C554.14 58.91 557.56 82.76 553.59 104.33C549.6 125.99 536.21 143.45 521 158.67C491.65 188.02 454.26 207.66 417.5 226.04C407.28 231.15 396.93 236.17 386.5 240.84C379.49 243.98 371.4 246.95 365.67 252.22C360.11 257.33 356.24 268.22 352.49 275C343.01 292.16 334.18 309.67 324.7 326.83C319.29 336.62 311.96 351.05 298.17 346.33C287.4 342.65 283.18 329.07 278.17 320C270.32 305.8 262.54 291.52 254.98 277.17C251.05 269.7 246.74 259.2 241.21 253C236.79 248.04 229.97 245.63 224.17 242.73C212.67 236.98 200.99 231.62 189.5 225.88C155.72 208.99 115.04 187.42 88 161.11C76.34 149.77 64.3 137.23 58.22 121.83C49.14 98.82 49.86 70.46 55.5 46.67C57.65 37.59 60.83 29.06 64.04 20.33C64.91 17.98 67.97 12.13 67.4 9.84C67.25 9.23 66.59 9.15 66.46 8.86Z"/></svg></a>
+  </header>
+  <main>
+    <div class="panel">
+      <span class="tag">Offline</span>
+      <h1>You are offline.</h1>
+      <p>This page needs an internet connection and your device cannot reach the network right now.</p>
+      <p>Pages you have already opened, and the main pages of this site, can still open without a connection. Press Retry once you are back online and this page will load.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="retry">Retry</button>
+        <a class="btn btn-ghost" id="home" href="/">Go to the homepage</a>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
     </div>
-    <h1>You are currently offline.</h1>
-    <p>It looks like your internet connection is unavailable. Mapengo Innovations requires connectivity to load.</p>
-    <p>Please reconnect and try again.</p>
-    <a href="./">Return to Home Page</a>
   </main>
+  <script>
+    (function () {
+      var status = document.getElementById('status');
+      function home(url) { document.getElementById('home').href = url; document.getElementById('logo-link').href = url; }
+      // Link to the site root as the service worker sees it, so this also works if the site is served from a sub-folder.
+      try { navigator.serviceWorker.getRegistration().then(function (r) { if (r && r.scope) home(r.scope); }); } catch (e) {}
+      document.getElementById('retry').addEventListener('click', function () {
+        status.textContent = navigator.onLine ? 'Trying again\u2026' : 'Still offline. Check your connection and try again.';
+        if (navigator.onLine) location.reload();
+      });
+      addEventListener('online', function () { location.reload(); });
+    })();
+  </script>
 </body>
 </html>
