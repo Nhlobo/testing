@@ -99,7 +99,7 @@ Each product page embeds an interactive preview iframe. They use `assets/js/pv/c
 `sw.js` is versioned (`VERSION` at the top). Bump it when changing cached shell files.
 
 - Static assets: stale-while-revalidate.
-- HTML pages: network first, with a 4 second wait. After that the cached copy is shown and the network response refreshes the cache. Unvisited pages offline show `offline.html`.
+- HTML pages: network first, with a 4 second wait. After that the cached copy is shown and the network response refreshes the cache. The main pages, the Blog listing and every Blog article, with the CSS and JS they use, are stored when the worker installs, so they open offline even if never visited (the list is `CORE_PAGES` in `sw.js`; `tests/sw-core-pages.test.js` keeps it in step with the navigation and `blog/posts/`). `/x` and `/x/` find the same stored page. Any other unvisited page offline shows `offline.html`, which is self-contained.
 - Never touched: non-GET requests (so form posts pass through), cross-origin requests, Range requests, audio and video.
 - Old `mapengo-*` caches are deleted on activation. Page and asset caches are size-bounded (40 pages, 150 assets).
 - Cache writes are tied to the event with `waitUntil` so a background refresh survives after a cached page was shown. A failed or rejected cache write (for example a `Vary: *` response) never affects the response returned to the page.

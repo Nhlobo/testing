@@ -7,9 +7,12 @@
  *  - Same-origin static assets (CSS, JS, images, fonts, manifest): stale-while-revalidate. Files are
  *    not fingerprinted, so a pure cache-first rule would pin old CSS and JS. Bump VERSION to drop
  *    every cache on the next visit.
+ *  - Core pages (the main navigation, the Blog listing and every article) and the CSS and JS they need are
+ *    stored on install in the shell cache, so they open offline even if the visitor never opened them
+ *    online. A fresher copy kept from a visit always wins over the install-time copy.
  *  - Never intercepted: non-GET requests (form posts), cross-origin requests, Range and media requests.
  */
-const VERSION = 'v13';
+const VERSION = 'v14';
 const SHELL = 'mapengo-shell-' + VERSION;
 const PAGES = 'mapengo-pages-' + VERSION;
 const ASSETS = 'mapengo-assets-' + VERSION;
@@ -22,15 +25,45 @@ const MAX_ASSETS = 150;
 const SHELL_ASSETS = [
   './offline.html',
   './assets/css/main.css',
+  './assets/css/pages.css',
+  './assets/css/home.css',
+  './assets/css/inner.css',
+  './assets/css/services.css',
+  './assets/css/work.css',
+  './assets/css/tech.css',
+  './assets/css/landing.css',
+  './assets/js/components.js',
+  './assets/js/main.js',
+  './assets/js/home.js',
   './assets/img/logo.png',
+  './assets/img/favicon.svg',
   './assets/img/favicon-32.png',
   './site.webmanifest'
+];
+
+/* Pages stored on install. Keep in step with the main navigation in assets/js/components.js and with
+ * blog/posts/ (tests/sw-core-pages.test.js checks both). */
+const CORE_PAGES = [
+  './',
+  './services/',
+  './work/',
+  './pricing/',
+  './about/',
+  './technologies/',
+  './blog/',
+  './blog/posts/building-mobile-apps-south-africa/',
+  './blog/posts/designing-for-africa/',
+  './blog/posts/digital-transformation-sa/',
+  './careers/',
+  './contact/'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(SHELL)
-      .then(cache => Promise.all(SHELL_ASSETS.map(u => cache.add(u).catch(() => {}))))
+      .then(cache => Promise.all(
+        SHELL_ASSETS.concat(CORE_PAGES).map(u => cache.add(new Request(u, { cache: 'reload' })).catch(() => {}))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -55,7 +88,7 @@ async function trim(cacheName, max) {
 }
 
 function cacheable(response) {
-  return response && response.status === 200 && response.type === 'basic';
+  return response && response.status === 200 && response.type === 'basic' && !response.redirected;
 }
 
 /* Write a copy into a cache. Never rejects, so a failed or full cache can never affect the response. */
@@ -64,6 +97,25 @@ function store(cacheName, request, response, max) {
     .then(cache => cache.put(request, response))
     .then(() => trim(cacheName, max))
     .catch(() => {});
+}
+
+/* Find a stored copy of a page. A copy kept from a visit (PAGES) is newer than the install-time copy (SHELL).
+ * /blog and /blog/ are the same page, as are /x/ and /x/index.html, so each form is tried. */
+async function lookup(request) {
+  const url = new URL(request.url);
+  url.search = ''; url.hash = '';
+  const forms = [url.href];
+  if (url.pathname.endsWith('/index.html')) forms.push(url.href.slice(0, -'index.html'.length));
+  else if (url.pathname.endsWith('/')) forms.push(url.href + 'index.html');
+  else forms.push(url.href + '/', url.href + '/index.html');
+  for (const name of [PAGES, SHELL]) {
+    const cache = await caches.open(name);
+    for (const form of forms) {
+      const hit = await cache.match(form, { ignoreSearch: true });
+      if (hit) return hit;
+    }
+  }
+  return undefined;
 }
 
 async function navigate(event) {
@@ -83,11 +135,11 @@ async function navigate(event) {
   try {
     const first = await Promise.race([network, timeout]);
     if (first) return first;
-    const cached = await caches.match(request, { ignoreSearch: true });
+    const cached = await lookup(request);
     if (cached) return cached;
     return await network;       // nothing cached: keep waiting for the network
   } catch (err) {
-    const cached = await caches.match(request, { ignoreSearch: true });
+    const cached = await lookup(request);
     return cached || (await caches.match(OFFLINE_URL)) || Response.error();
   }
 }
