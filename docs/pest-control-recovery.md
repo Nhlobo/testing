@@ -1,4 +1,4 @@
-# Madya Swa Nyuku Pest Control: recovered standalone website
+# Madya Swa Nyuku Pest Control: recovery record
 
 Recovered on 2026-12-27 (Phase 5.4). This folder is an archive of the standalone website built for the
 client between 18 and 21 December 2026. It is not part of the company site and is not linked from it.
@@ -31,3 +31,11 @@ client between 18 and 21 December 2026. It is not part of the company site and i
    client adopted the redesign is not recorded anywhere I could find, and `docs/portfolio-audit.md` counts 13 template
    pages. The wording needs an owner decision before the case study is linked.
 6. Prices are from the client's published price list at the time (December 2026) and need the client's confirmation before use.
+
+## Phase 5.5 decision: what is public and what is not
+- The unfinished archive was removed from the published tree. It is preserved in git history (commit `0d854de`, merged as `a645088`) and on the `pest-control-recovery` and `pest-control` branches.
+- Only reviewed files are published, as a labelled, noindex demonstration at `work/madya-swa-nyuku/` (home, pricing, about, contact, privacy, terms).
+- The estimator rules are shared: the demo loads `assets/js/pest-rules.js`, the same file tested by `tests/pest-rules.test.js`.
+- The contact form no longer posts to Formspree. It validates, then prepares a WhatsApp message for the visitor to send. Nothing is sent from the page.
+- The two legal pages now use the site design. The company's text is unchanged, with a review notice, and the email and street address were left out because the company's own pages disagree (email `...kubs.com` or `...kabs.com`; Protea Glen Extension 28 or 29).
+- Still open: client confirmation of prices, email address, street address and the Formspree account; client and lawyer review of the legal text (it mentions cookies, payments and encryption that this demonstration does not use); real-device, screen-reader and real WhatsApp tests.

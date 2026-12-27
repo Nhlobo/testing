@@ -4,7 +4,7 @@ Source for this audit: the repository at `main` (commit 9e667ac) and the public 
 The deployed Render site could not be fetched from the audit environment, so it was not compared directly.
 
 ## Counts
-- 17 case-study pages exist in `work/projects/`, and 17 cards on the Work page link to them (Kutlwano included). The homepage said 15 in two places. It now says 17.
+- 18 case-study pages exist in `work/projects/` (plus a redirect stub at `pest-control.html`), and 18 cards on the Work page link to them. Phase 5.5 added Madya Swa Nyuku Pest Control as the fourth delivered project (owner-confirmed classification) and renamed the field-service concept to `field-service-platform.html`. The homepage says 18.
 - 8 company solution showcase pages exist in `work/products/`.
 
 ## Case-study classification (reading from the repo; confirm or correct)
@@ -14,7 +14,7 @@ The deployed Render site could not be fetched from the audit environment, so it 
 | kutlwano-associate | Client project | Private repo Nhlobo/kutlwanoassociate exists. Page deliberately shows no internals. |
 | construction | Website project | Repos Nhlobo/Juta_Daco_Contruction (public) and Juta_Daco_Construction.1 (private). 13 screenshots on the page. |
 | luxury-salon | Concept showcase | No client repo identified. |
-| 13 template pages (beauty-booking, blog, car-wash, catering, church, creche, dealership, learning-platform, pest-control, portfolio, restaurant, transport, weather) | Solution showcase | No screenshots. Text was template-generated. Some repos with related names exist (School_transport, Dealership, weather, blog, portfolio) but were not inspected. |
+| 13 template pages (beauty-booking, blog, car-wash, catering, church, creche, dealership, learning-platform, field-service-platform (was pest-control), portfolio, restaurant, transport, weather) | Solution showcase | No screenshots. Text was template-generated. Some repos with related names exist (School_transport, Dealership, weather, blog, portfolio) but were not inspected. |
 
 ## Corrections made
 - 13 template pages: "Impact" statements that claimed measured results ("raised utilization rates", "reduced no-shows") are now "Intended value" and worded as design intent. "Client profile" is now "Built for". "Delivery: Custom-built, end to end" is now "Format: Solution showcase". "Ownership: source code handed over" is now "Custom builds: source code and documentation handed over". "We implemented/developed/delivered" is now "We design and build".

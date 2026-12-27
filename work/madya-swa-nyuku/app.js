@@ -19,6 +19,7 @@ if(q){
  function state(){return{segment:seg(),rooms:$('#rooms').value,size:size.value,discount:$('#disc').value,
   extras:$$('[data-ex]').map(function(r){var i=$('input',r);r.classList.toggle('on',+i.value>0);return{id:r.dataset.ex,qty:i.value}})}}
  var last=null;
+ var srT;function announce(r){var el=$('#q-sr');if(!el)return;clearTimeout(srT);srT=setTimeout(function(){el.textContent=r.errors.length?r.errors[0]:r.custom?'Ten or more rooms is a custom quote.':r.lines.length?(r.from?'Estimate, from ':'Estimate, ')+P.rand(r.total):''},700)}
  function render(){var r=P.estimate(state());last=r;var h='';
   if(r.errors.length)h+='<p class="err">'+r.errors[0]+'</p>';
   if(r.custom)h+='<p class="note" style="font-size:1rem;color:#fff;padding:8px 0">Ten or more rooms is priced as a custom quote. Send us the details and we will come back to you.</p>';
@@ -26,7 +27,7 @@ if(q){
    if(r.discount)h+='<tr><td>Discount ('+r.discountPct+'%)</td><td>&minus;'+P.rand(r.discount)+'</td></tr>';h+='</table>';
    h+='<div class="tot"><span>'+(r.from?'From':'Estimate')+'</span><b>'+P.rand(r.total)+'</b></div><small>Final price confirmed after we see the property.</small>'}
   else if(!r.custom&&!r.errors.length)h+='<p class="empty">Choose a property type to see an estimate.</p>';
-  h+='<a class="btn" href="contact.html#quote" id="qgo">Request this quote</a>';q.innerHTML=h;
+  h+='<a class="btn" href="contact.html#quote" id="qgo">Request this quote</a>';q.innerHTML=h;announce(r);
   try{sessionStorage.setItem('mdsn-est',r.lines.length?r.lines.map(function(l){return l.label+(l.qty>1?' x'+l.qty:'')}).join('; ')+' | '+(r.from?'from ':'')+P.rand(r.total):'')}catch(e){}}
  fill();render();
  document.addEventListener('input',function(e){if(e.target.closest('.est'))render()});
@@ -34,11 +35,19 @@ if(q){
 }
 var f=$('#cf');
 if(f){var fld=$('#est-field');try{fld.value=sessionStorage.getItem('mdsn-est')||''}catch(e){}
- f.addEventListener('submit',function(e){e.preventDefault();var msg=$('#msg');function say(c,t){msg.className='msg '+c;msg.textContent=t}
-  if(!f.n.value.trim()||!f.p.value.trim()||!f.m.value.trim())return say('bad','Please fill in your name, phone number and message.');
-  if(!$('#consent').checked)return say('bad','Please tick the box to let us use your details to reply.');
-  var b=$('#send');b.disabled=true;b.textContent='Sending...';
-  fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}).then(function(r){
-   if(!r.ok)throw new Error(r.status);f.reset();say('ok','Thank you. We have your request and will reply soon.')}).catch(function(){
-   say('bad','That did not send. Please try again, or message us on WhatsApp: 082 534 2006.')}).then(function(){b.disabled=false;b.textContent='Send request'})})}
+ // Demonstration mode: nothing is posted anywhere. The message is prepared for the visitor to send on WhatsApp.
+ var WA='https://wa.me/27825342006?text=';
+ function say(c,t,h){var msg=$('#msg');msg.className='msg '+c;if(h){msg.innerHTML=h}else{msg.textContent=t}}
+ function bad(id,t){var el=$('#'+id);el.setAttribute('aria-invalid','true');say('bad',t);el.focus()}
+ f.addEventListener('submit',function(e){e.preventDefault();
+  ['n','p','m','e'].forEach(function(i){$('#'+i).removeAttribute('aria-invalid')});
+  if(!f.n.value.trim())return bad('n','Please enter your name.');
+  if(!/^[+\d][\d\s()-]{6,}$/.test(f.p.value.trim()))return bad('p','Please enter a phone or WhatsApp number we can reach you on.');
+  if(f.e.value.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.e.value.trim()))return bad('e','That email address does not look right. Leave it empty if you prefer.');
+  if(!f.m.value.trim())return bad('m','Please tell us what you need treated.');
+  if(!$('#consent').checked){$('#consent').focus();return say('bad','Please tick the box to confirm you are happy for us to use your details to reply.')}
+  var est=fld.value?'\nEstimate: '+fld.value:'';
+  var text='Hi Madya Swa Nyuku, I would like a pest control quote.\nName: '+f.n.value.trim()+'\nPhone: '+f.p.value.trim()+'\nProperty: '+f.t.value+'\nNeed: '+f.m.value.trim()+est;
+  var a=document.createElement('a');a.className='btn wa';a.target='_blank';a.rel='noopener';a.href=WA+encodeURIComponent(text);a.textContent='Open WhatsApp with this message';
+  var msg=$('#msg');msg.className='msg ok';msg.textContent='Your message is ready. Nothing has been sent yet: this is a demonstration form. ';msg.appendChild(a);a.focus()})}
 })();

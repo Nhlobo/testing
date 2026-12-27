@@ -12,7 +12,15 @@
   <meta name="theme-color" content="#0A0A0A">
   <style>html{background:#0A0A0A}</style>
   <script>(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')d.classList.add('mx-back')}catch(e){}addEventListener('pageshow',function(e){if(e.persisted)d.classList.add('mx-back')});addEventListener('pagereveal',function(e){try{if(e.viewTransition&&navigation.activation&&navigation.activation.navigationType==='traverse')e.viewTransition.skipTransition()}catch(x){}})})();</script>
-  <title>Madya Swa Nyuku Pest Control | Case Study | Mapengo Innovations</title>
+  <title>Madya Swa Nyuku Pest Control | Website Redesign Case Study | Mapengo Innovations</title>
+  <meta name="description" content="A website redesign and tested price estimator for Madya Swa Nyuku Pest Control in Soweto, South Africa, with a working demonstration, the estimator rules and what is still to be confirmed with the client.">
+  <link rel="canonical" href="https://www.mapengoinnovations.co.za/work/projects/madya-swa-nyuku.html">
+  <meta property="og:title" content="Madya Swa Nyuku Pest Control | Mapengo Innovations">
+  <meta property="og:description" content="A Soweto pest-control website redesign with a price estimator built from the company's published price list.">
+  <meta property="og:url" content="https://www.mapengoinnovations.co.za/work/projects/madya-swa-nyuku.html">
+  <meta property="og:image" content="https://www.mapengoinnovations.co.za/assets/img/cases/pest-control/site-home-desktop.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,12 +39,13 @@
     <section class="svc-hero" aria-label="Case study hero">
       <div class="container">
         <a class="cs-back" href="../">&larr; All case studies</a>
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">01</span>Case study &middot; Pest control</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>Delivered work &middot; Website project</p>
         <h1>Madya Swa Nyuku Pest Control</h1>
         <p class="svc-lead">A redesign for a Soweto pest-control company: a price in the first screen, an illustrated pest library, the company's own footage, and a quote builder that books on WhatsApp.</p>
         <div class="svc-hero-actions">
           <a class="btn btn-primary btn-lg" href="../../contact/?ref=Pest control website">Build something like this <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-outline-accent btn-lg" href="#rules-h">Try the estimator <span aria-hidden="true">&darr;</span></a>
+          <a class="btn btn-outline-accent btn-lg" href="../madya-swa-nyuku/">Open the demonstration site <span aria-hidden="true">&rarr;</span></a>
         </div>
         <dl class="svc-facts">
           <div><dt>Sector</dt><dd>Pest control</dd></div>
@@ -213,17 +222,30 @@
         <h2 id="sa-h">Built for how people here ask for a pest controller.</h2>
         <ul class="px-points">
           <li><b>Rand pricing in the open.</b> Every service shows a starting price. Larger jobs say so, rather than hiding behind &ldquo;call us&rdquo;.</li>
-          <li><b>WhatsApp on every page.</b> One tap, plus phone and email.</li>
-          <li><b>A form that tells the truth.</b> The customer sees a thank-you only when the message was received, and a WhatsApp fallback when it was not.</li>
+          <li><b>WhatsApp on every page.</b> One tap, plus phone.</li>
+          <li><b>A form that tells the truth.</b> In the demonstration the form validates the details, then prepares a WhatsApp message for the visitor to send, and says plainly that nothing has been sent. A live version would show a thank-you only when a message was received.</li>
           <li><b>Consent, POPIA-aware.</b> A tick-box before details are used, with marketing as a separate optional choice.</li>
           <li><b>The company's own footage.</b> No borrowed stock photography on the page.</li>
         </ul>
       </div>
     </section>
 
+    <section class="cx-section" aria-labelledby="status-h">
+      <div class="container">
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Status and evidence</p>
+        <h2 id="status-h">What this page does and does not claim.</h2>
+        <ul class="px-points">
+          <li><b>Reviewed in this repository.</b> The estimator rules (15 automated checks, re-runnable with <code>node --test tests/pest-rules.test.js</code>) and the demonstration site, which you can <a href="../madya-swa-nyuku/">open here</a>. The demonstration is marked as such and is not indexed by search engines.</li>
+          <li><b>Not claimed.</b> That the company has adopted this redesign, that it is live on the company's own domain, or that its contact form is connected to the company's account. The original site's form endpoint has not been confirmed as the company's, so the demonstration does not use it.</li>
+          <li><b>To confirm with the client.</b> The prices (taken from the company's published list at the time), the company's email and street address (its own pages disagree), and its legal text, which has not been reviewed by the company or a lawyer.</li>
+          <li><b>Not yet tested.</b> Real phones, a screen reader, and a real WhatsApp hand-off.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="cx-section alt" aria-labelledby="next-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>What comes next</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">11</span>What comes next</p>
         <h2 id="next-h">Where we would take it.</h2>
         <ul class="px-points">
           <li><b>Real job photographs.</b> Before and after shots from the company's own visits, and a proper vector version of the logo.</li>
