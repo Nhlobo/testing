@@ -9,7 +9,7 @@
  *    every cache on the next visit.
  *  - Never intercepted: non-GET requests (form posts), cross-origin requests, Range and media requests.
  */
-const VERSION = 'v12';
+const VERSION = 'v13';
 const SHELL = 'mapengo-shell-' + VERSION;
 const PAGES = 'mapengo-pages-' + VERSION;
 const ASSETS = 'mapengo-assets-' + VERSION;
@@ -114,6 +114,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/sw.js')) return;   // the worker script is never cached, so reads of it are never stale
   if (request.headers.has('range') || request.destination === 'video' || request.destination === 'audio') return;
 
   if (request.mode === 'navigate') { event.respondWith(navigate(event)); return; }
