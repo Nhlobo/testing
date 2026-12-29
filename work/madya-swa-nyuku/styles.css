@@ -150,7 +150,7 @@ html.js .rv{opacity:0;transition:opacity .7s}html.js .rv.in{opacity:1}
 /* demonstration note, legal pages, screen-reader text (added in Phase 5.5) */
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .demo-note{background:#fff3d6;border-bottom:1px solid #e0c98a;color:#3a3d44;font-size:.88rem}
-.demo-note .wrap{display:flex;gap:10px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:9px 0}
+.demo-note .wrap{padding:8px 0;line-height:1.4}
 .demo-note p{margin:0}.demo-note a{font-weight:700;color:var(--ink)}
 .legal{max-width:780px}.legal h1{margin-bottom:6px}.legal h2{font-size:1.35rem;margin:34px 0 10px}.legal p,.legal li{color:#33363c}.legal ul{padding-left:22px}
 .review-note{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--red);padding:16px 18px;margin:0 0 26px;font-size:.95rem}

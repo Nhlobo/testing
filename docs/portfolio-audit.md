@@ -3,7 +3,8 @@
 Source for this audit: the repository at `main` (commit 9e667ac) and the public repo Nhlobo/Crime-Solution.
 The deployed Render site could not be fetched from the audit environment, so it was not compared directly.
 
-## Counts
+## Counts (corrected Phase 5.6)
+- Portfolio inventory: **4 delivered projects** (Crime Solution, Kutlwano & Associate, Juta Daco Construction, Madya Swa Nyuku Pest Control), **8 company product showcases** and **14 concept showcases**, 26 entries in total. The old homepage figure of 17 did not match any of these. 18 case-study pages = 4 delivered + 14 concepts. `tests/portfolio-counts.test.js` keeps the homepage, Work page, About page and sitemap consistent.
 - 18 case-study pages exist in `work/projects/` (plus a redirect stub at `pest-control.html`), and 18 cards on the Work page link to them. Phase 5.5 added Madya Swa Nyuku Pest Control as the fourth delivered project (owner-confirmed classification) and renamed the field-service concept to `field-service-platform.html`. The homepage says 18.
 - 8 company solution showcase pages exist in `work/products/`.
 
