@@ -28,15 +28,6 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  // hero photograph slot: shows a labelled placeholder until photos/hero.jpg exists
-  (function () {
-    var f = document.querySelector('.ph'); if (!f) return;
-    var img = new Image(); img.alt = 'Finished nails in natural light'; img.decoding = 'async';
-    img.onload = function () { f.appendChild(img); };
-    img.onerror = function () { f.setAttribute('role', 'img'); f.setAttribute('aria-label', f.getAttribute('data-label') + ' (photograph to be added)'); var n = el('span', 'ph-note', 'Photograph to be added'); f.appendChild(n); };
-    img.src = f.getAttribute('data-src');
-  })();
-
   var sw = $('swatches');
   SHADES.forEach(function (s) { sw.appendChild(el('li', 'sw', '<i style="background:' + s[1] + '"></i><b>' + s[0] + '</b><span>' + s[2] + '</span>')); });
 
