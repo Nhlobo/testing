@@ -32,5 +32,5 @@ test('stylesheet keeps square corners and honours reduced motion', () => {
 });
 test('the delivered-project count is unchanged by the redesign (it is a proposal under construction.html)', () => {
   const P = JSON.parse(fs.readFileSync('data/portfolio.json', 'utf8')); assert.strictEqual(P.delivered.length, 4); assert.ok(P.delivered.includes('construction'));
-  const c = fs.readFileSync('work/projects/construction.html', 'utf8'); assert.match(c, /Redesign proposal/); assert.match(c, /href="\.\.\/juta-daco\/"/);
+  const c = fs.readFileSync('work/projects/construction.html', 'utf8'); assert.match(c, /redesigned site/i); assert.match(c, /href="\.\.\/juta-daco\/"/);
 });

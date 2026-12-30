@@ -280,7 +280,7 @@ body.mx-site .jd .cx-nums b { font-size: 1.5rem; }
 }
 
 /* Redesign proposal comparison (Phase 5.7) */
-body.mx-site .rd-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; align-items: start; }
+body.mx-site .rd-cmp { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin: 32px 0; align-items: start; }
 body.mx-site .rd-cmp figure { margin: 0; border: 1px solid var(--mx-border-bright); }
 body.mx-site .rd-cmp img { width: 100%; height: auto; display: block; }
 body.mx-site .rd-cmp figcaption { padding: 10px 14px; font-size: .85rem; color: var(--mx-text-dim); }

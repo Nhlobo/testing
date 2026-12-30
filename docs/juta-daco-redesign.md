@@ -5,7 +5,7 @@ Status: **proposal**, in `work/juta-daco/`, noindex, labelled on every page as n
 ## Process
 1. Audit of the live code: `docs/ui-audit-delivered-projects.md`.
 2. Figma file "Mapengo Phase 5.7 - Juta Daco Construction redesign" (`C7AAveGZm55STf59rN0xRD`): token collection (7 colours, bound to fills), a desktop 1440 frame and a mobile 390 frame. Photographs are labelled slots, because the Figma connection cannot import images from this workspace.
-3. HTML and CSS built from the Figma frames. Screenshots: `docs/screenshots/phase-5-7/` (`before-jd-*`, `jd-*`, `figma-jd-*`).
+3. HTML and CSS built from the Figma frames. Screenshots: `docs/screenshots/phase-5-7/` (`jd-*`, `figma-jd-*`).
 
 ## Design decisions
 - Tokens: ink `#131415`, coal `#1B1D1F`, steel `#3A3D40`, stone `#C9CBCC`, paper `#ECEBE8`, hazard yellow `#FFC107` (the company's existing yellow).
