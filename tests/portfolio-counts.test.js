@@ -24,17 +24,17 @@ test('Work page facts match the cards', () => {
 test('homepage counters match the Work page and their labels', () => {
   const stats = [...home.matchAll(/<span class="mx-stat-num"><span[^>]*>(\w+)<\/span><\/span>\s*<span class="mx-stat-label">([^<]*)/g)].map(m => [m[1], m[2]]);
   const get = re => stats.find(s => re.test(s[1])); 
-  assert.strictEqual(+get(/Delivered projects/)[0], delivered.length);
+  assert.strictEqual(+get(/Delivered systems and websites/)[0], delivered.length);
   assert.strictEqual(+get(/Product showcases/)[0], products.length);
   assert.strictEqual(+get(/Concept showcases/)[0], concepts.length);
   const c = [...home.matchAll(/data-counter="(\d+)"[^>]*>(\d+)</g)]; c.forEach(m => assert.strictEqual(m[1], m[2], 'counter text matches its target'));
   assert.doesNotMatch(home, /Portfolio entries/);
 });
 test('homepage selected-work list links to delivered work only and says 4', () => {
-  assert.match(home, /All 4 delivered projects/); assert.doesNotMatch(home, /All 18 case studies/);
+  assert.match(home, /All 4 delivered systems and websites/); assert.doesNotMatch(home, /All 18 case studies/);
 });
-test('homepage shows all four delivered projects', () => { for (const h of delivered) assert.ok(home.includes('work/' + h), h); });
-test('About page wording matches', () => { assert.ok(about.includes(words[delivered.length] + ' delivered projects')); assert.ok(about.includes(words[products.length] + ' company product showcases')); assert.ok(about.includes(words[concepts.length] + ' concept showcases')); });
+test('homepage shows all four delivered systems and websites', () => { for (const h of delivered) assert.ok(home.includes('work/' + h), h); });
+test('About page wording matches', () => { assert.ok(about.includes(words[delivered.length] + ' delivered systems and websites')); assert.ok(about.includes(words[products.length] + ' company product showcases')); assert.ok(about.includes(words[concepts.length] + ' concept showcases')); });
 test('case-study pages = delivered + concepts (redirect stub excluded)', () => {
   const pages = fs.readdirSync('work/projects').filter(f => f.endsWith('.html') && !/http-equiv="refresh"/i.test(read('work/projects/' + f)));
   assert.strictEqual(pages.length, delivered.length + concepts.length);

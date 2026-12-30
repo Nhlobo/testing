@@ -16,7 +16,7 @@ test('the Work page links the Pest Control case study as delivered work and the 
 });
 test('homepage, sitemap and case-study metadata agree', () => {
   assert.ok(read('index.html').includes('work/projects/madya-swa-nyuku.html'));
-  assert.match(read('index.html'), /All 4 delivered projects/);
+  assert.match(read('index.html'), /All 4 delivered systems and websites/);
   const sm = read('sitemap.xml');
   assert.ok(sm.includes('/work/projects/madya-swa-nyuku.html') && sm.includes('/work/projects/field-service-platform.html'));
   assert.ok(!sm.includes('/projects/pest-control.html'), 'old URL must not be in the sitemap');

@@ -26,7 +26,7 @@ Figma holds the design for **one** project (Juta Daco home, desktop and mobile).
 If Figma cannot do something, work continues in code. No design is called a Figma design unless a file link exists and has been opened.
 
 ## Workflow used
-1. Audit the existing pages (`docs/ui-audit-delivered-projects.md`).
+1. Audit the existing pages (`docs/ui-audit-delivered-work.md`).
 2. Project-specific tokens in Figma variables and as CSS custom properties. Tokens are never shared between projects.
 3. Frames in Figma (desktop and mobile), checked by screenshot.
 4. HTML and CSS built from the frames, mobile and desktop.
