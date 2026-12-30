@@ -1,10 +1,10 @@
-# Juta Daco Construction: redesign proposal (Phase 5.7)
+# Juta Daco Construction: website showcase (Phase 5.7)
 
-Status: **proposal**, in `work/juta-daco/`, noindex, labelled on every page as not the company's live website. Three pages: home, services, projects. The paint-order page is not redesigned and links to the live one.
+Status: **website showcase** in `work/juta-daco/`, noindex, labelled on every page as a Mapengo website showcase. Three pages: home, services, projects. The paint-order page is not redesigned and links to the live one.
 
 ## Process
-1. Audit of the live code: `docs/ui-audit-delivered-projects.md`.
-2. Figma file "Mapengo Phase 5.7 - Juta Daco Construction redesign" (`C7AAveGZm55STf59rN0xRD`): token collection (7 colours, bound to fills), a desktop 1440 frame and a mobile 390 frame. Photographs are labelled slots, because the Figma connection cannot import images from this workspace.
+1. Audit of the live code: `docs/ui-audit-delivered-work.md`.
+2. Figma file "Mapengo Phase 5.7 - Juta Daco Construction website" (`C7AAveGZm55STf59rN0xRD`): token collection (7 colours, bound to fills), a desktop 1440 frame and a mobile 390 frame. Photographs are labelled slots, because the Figma connection cannot import images from this workspace.
 3. HTML and CSS built from the Figma frames. Screenshots: `docs/screenshots/phase-5-7/` (`jd-*`, `figma-jd-*`).
 
 ## Design decisions
@@ -31,5 +31,5 @@ Real phones, screen reader, production, the order-paint page, blog and legal pag
 ## Owner decisions
 1. Approve the direction, or ask for changes.
 2. Confirm the testimonial, project count and years of experience before they appear.
-3. Decide whether the proposal should be handed to the client, and whether it should replace the live site (that is a change in the client's own repository).
+3. Decide whether this site should be handed to the client for their own domain (that is a change in the client's own repository).
 4. Share the Crime Solution and Kutlwano screens or code to audit them properly.

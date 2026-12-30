@@ -6,7 +6,7 @@ Rule: UI work only. Backend logic, data and rules are not replaced. Every projec
 Delivered: Crime Solution, Kutlwano & Associate, Juta Daco Construction (`construction.html`), Madya Swa Nyuku Pest Control. Everything else under `work/projects/` is a concept showcase or template page. No other page claims delivery, but this list reflects the repo and the owner's classification, so the owner should confirm it is exhaustive.
 
 ## Done in Phase 5.7
-Juta Daco Construction is the first project redesigned: `docs/juta-daco-redesign.md`. Audit of all four: `docs/ui-audit-delivered-projects.md`.
+Juta Daco Construction is the first website built from a Figma design: `docs/juta-daco-website.md`. Audit of all four: `docs/ui-audit-delivered-work.md`.
 
 ## Done in an earlier phase
 | Project | Result | Identity |
