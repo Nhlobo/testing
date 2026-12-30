@@ -14,7 +14,7 @@ The Work page separates three kinds of content, and the rest of the site follows
 |------|-----------|-------|
 | Delivered projects | Work with a real brief, built and shown with the evidence Mapengo holds | `work/projects/crime-solution.html`, `kutlwano-associate.html`, and the other project pages in `work/projects/`. The Juta Daco booking rules are shown on the Work page and tested in `tests/` |
 | Product showcases (8) | Product directions with a working preview and architecture documents. **Proposed, not deployed.** | `work/products/<slug>.html` and `<slug>-docs.html` |
-| Concept showcases | Demonstration sites with placeholder brands, such as the salon at `work/salon/` | `work/salon/`, `work/projects/*.html` |
+| Concept showcases (13) | Concept pages with sample data, not client work | `work/projects/*.html` |
 
 Figures from Crime Solution and Kutlwano Associate are labelled "reported" on the pages: Mapengo reports them and they are not independently verified here.
 
@@ -61,7 +61,6 @@ work/
   data/products.json source of truth for the eight product showcases
   products/           generated product pages, preview iframes and docs
   projects/           delivered projects and concept pages
-  salon/              Velour Studio demonstration site (placeholder brand)
 tools/                generators and the image optimiser
 tests/                node:test suites for the booking-rule logic
 docs/                 internal audit notes
@@ -126,7 +125,7 @@ python3 -m http.server 8080   # then open http://localhost:8080
 node --test tests/*.test.js
 ```
 
-These cover the booking-rule logic for the salon and Juta Daco rules only. They do not test pages, previews or accessibility.
+These cover the Juta Daco rules, the pest-control estimator rules, the portfolio counts (`data/portfolio.json`) and the implementation register. They do not test pages visually. They do not test pages, previews or accessibility.
 
 ---
 
