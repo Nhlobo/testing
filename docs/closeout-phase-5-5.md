@@ -1,3 +1,5 @@
+> **Update, Phase 5.7:** the salon concept discussed below was rejected by the owner and removed. Mentions of it here are history, not current content.
+
 # Phase 5.5 closeout findings
 
 Starting main: `a64508836c4cbbae039052a154e884b2bd71fec5`. All checks below ran **locally** against this branch. **Production (Render) could not be verified**: the host is unreachable from the test environment (proxy 403), so nothing here says anything about the live site.

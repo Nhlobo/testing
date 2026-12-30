@@ -5,11 +5,13 @@ Rule: UI work only. Backend logic, data and rules are not replaced. Every projec
 ## Inventory (checked against the repo)
 Delivered: Crime Solution, Kutlwano & Associate, Juta Daco Construction (`construction.html`), Madya Swa Nyuku Pest Control. Everything else under `work/projects/` is a concept showcase or template page. No other page claims delivery, but this list reflects the repo and the owner's classification, so the owner should confirm it is exhaustive.
 
-## Done in this phase
+## Done in Phase 5.7
+Juta Daco Construction is the first project redesigned: `docs/juta-daco-redesign.md`. Audit of all four: `docs/ui-audit-delivered-projects.md`.
+
+## Done in an earlier phase
 | Project | Result | Identity |
 |---|---|---|
 | Madya Swa Nyuku | Reviewed noindex demonstration site at `work/madya-swa-nyuku/` | Red, ink and paper, square corners, practical and loud |
-| Salon concept (not delivered work) | Rebuilt: editorial, stepped booking | Bone, fig, clay and sage; arches; serif display |
 
 ## Remaining sequence
 Each step starts by reading the project's real screens and code, which this phase did not do in depth for the private projects. The "weakness" lines below are hypotheses until that review.

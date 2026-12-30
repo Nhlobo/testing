@@ -4,7 +4,7 @@ const md = fs.readFileSync('docs/implementation-register.md', 'utf8');
 const STATUS = ['planned', 'design', 'in development', 'tested', 'complete'];
 const NEW = ['website', 'webapp', 'mobile', 'enterprise'];
 test('register has the seven required sections', () => { for (const k of ['delivered', 'products', 'concepts', ...NEW]) assert.ok(Array.isArray(reg[k]) && reg[k].length, k); });
-test('existing sections match the live inventory sizes', () => { assert.strictEqual(reg.delivered.length, 4); assert.strictEqual(reg.products.length, 8); assert.strictEqual(reg.concepts.length, 14); });
+test('existing sections match the live inventory sizes', () => { const P = JSON.parse(fs.readFileSync('data/portfolio.json', 'utf8')); assert.strictEqual(reg.delivered.length, P.delivered.length); assert.strictEqual(reg.products.length, P.products.length); assert.strictEqual(reg.concepts.length, P.concepts.length); });
 test('every item has all required fields and a valid status', () => {
   for (const k of Object.keys(reg)) for (const i of reg[k]) { for (const f of ['name', 'purpose', 'category', 'users', 'route', 'design', 'level', 'status']) assert.ok(i[f], k + ': ' + i.name + ' missing ' + f); assert.ok(STATUS.includes(i.status), i.name + ' status'); }
 });

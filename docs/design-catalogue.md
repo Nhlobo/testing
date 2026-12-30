@@ -1,6 +1,6 @@
 # Business website and software catalogue
 
-Prepared 27 December 2026 (Phase 5.6), replacing the Phase 5.5 category table. Its purpose is to let the owner pick projects one at a time.
+Prepared 27 December 2026 (Phase 5.6) and extended 29 December 2026 (Phase 5.7): salon demonstration removed, six categories added, per-entry sources and priority reasons added. Its purpose is to let the owner pick projects one at a time.
 
 ## How to read the evidence
 Every claim carries a tag.
@@ -30,7 +30,7 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 | Category | Already represented by |
 |---|---|
 | Personal portfolio and blog | Concepts: Personal Brand Growth Platform, Thought Leadership Publishing Platform |
-| Salons, spas, nail technicians | Concept: Luxury salon website and booking; Beauty Services Marketplace |
+| Salons, spas, nail technicians | Future opportunity only (B1, B15, C1). No salon demonstration exists: the Velour Studio concept was rejected and removed in Phase 5.7. The separate On-Demand Beauty Services Marketplace concept remains |
 | Pest control | Delivered: Madya Swa Nyuku Pest Control; Concept: Field Service Operations Management Platform |
 | Construction | Delivered: Juta Daco Construction (roofing is planned separately as B3) |
 | Restaurants, catering | Concepts: Hospitality Operations and POS; Event Catering Commerce |
@@ -71,20 +71,27 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 | D1 | Human resource management system (HRMS) | D | Full enterprise system | P2 | 5 |
 | D2 | Procurement and supplier management | D | Full enterprise system | P2 | 5 |
 | D4 | Asset and facilities management | D | Full enterprise system | P2 | 5 |
+| D7 | Workflow and approval automation | D | Web application at enterprise scale | P2 | 4 |
+| D9 | Finance reconciliation workspace | D | Web application | P2 | 4 |
 | M1 | Field technician job app | C | Installable PWA demonstration | P2 | 4 |
 | A2 | Creator link hub and media kit | A | Website (mobile-first) | P3 | 1 |
 | A4 | Artist and musician site | A | Website | P3 | 2 |
+| A6 | Newsletter and independent publishing site | A | Website | P3 | 2 |
 | B10 | Event planner and venue site | B | Website | P3 | 2 |
 | B11 | Private school and tutor site | B | Website | P3 | 2 |
 | B13 | Accounting and tax practice site | B | Website, later customer portal | P3 | 1 |
 | B14 | Transport and logistics operator site | B | Website | P3 | 2 |
+| B15 | Hair salon and spa site | B | Website | P3 | 2 |
 | B7 | Coffee shop and bakery site | B | Website | P3 | 1 |
 | C12 | Document and records vault (SME) | C | Web application | P3 | 4 |
+| C13 | Clinic and practice booking and administration | C | Web application (installable) | P3 | 5 |
+| C14 | Course and learning delivery application | C | Web application | P3 | 4 |
 | C6 | Invoicing and payments | C | Web application | P3 | 4 |
 | C8 | Fleet and vehicle management | C | Web application | P3 | 4 |
 | C9 | Small-business CRM | C | Web application | P3 | 4 |
 | D5 | Project and portfolio management | D | Web application | P3 | 4 |
 | D6 | Data integration and API management console | D | Enterprise tool | P3 | 5 |
+| D8 | Identity and access management console | D | Enterprise tool | P3 | 5 |
 | M2 | Customer booking and loyalty app | C | Installable PWA | P3 | 3 |
 | M3 | Shop owner sales and stock app | C | Installable PWA | P3 | 3 |
 | M4 | Staff clock-in and leave app | C | Installable PWA | P3 | 2 |
@@ -108,6 +115,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Typographic and quiet: one accent, generous whitespace, near-print layout
 - **Website, app or system:** Website
 - **Why Mapengo should consider it:** Cheap to build to a high standard, and each one is a live example people share. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### A2. Creator link hub and media kit
 
@@ -126,6 +135,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Bold, colour-forward and playful; sticker-like cards; strong mobile first screen
 - **Website, app or system:** Website (mobile-first)
 - **Why Mapengo should consider it:** Fast to make, visually expressive, broad audience. Weak revenue per customer. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### A3. Photography and creative portfolio
 
@@ -144,6 +155,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Image-first and nearly colourless; the photographs carry the design; slow, deliberate transitions
 - **Website, app or system:** Website
 - **Why Mapengo should consider it:** Demands excellent image handling, which is a strong engineering showcase. Needs real photographs the owner licenses. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### A4. Artist and musician site
 
@@ -162,6 +175,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Poster-like, large display type, high contrast, expressive motion with reduced-motion fallback
 - **Website, app or system:** Website
 - **Why Mapengo should consider it:** High visual range to show we do not use one template. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### A5. Freelancer and consultant site with project scoping
 
@@ -180,6 +195,28 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Editorial and analytical: columns, numbered sections, a restrained second colour
 - **Website, app or system:** Website with a small tool
 - **Why Mapengo should consider it:** Reuses our tested estimator pattern; real engineering, not decoration. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
+
+### A6. Newsletter and independent publishing site
+
+- **Category and name:** Individual and personal websites, Newsletter and independent publishing site
+- **Audience:** Individual
+- **Business problem solved:** Writers and experts rent an audience from a platform that takes a cut and can change terms.
+- **Customer and user journey:** Reader lands on an article, subscribes by email, later upgrades to paid or buys a product.
+- **Main pages and screens:** Home, archive, article, subscribe, about, paid tier explainer, sponsor page
+- **Essential functionality:** Email capture with double opt-in, RSS, article typography, search, paid-tier explainer, POPIA consent text
+- **Possible integrations:** Email delivery provider, payment link, analytics-free by default
+- **Potential revenue model:** Build fee, or monthly hosting and care plan [D]
+- **South African relevance:** [A] No South African sizing gathered. Local writers, analysts and coaches could use it; unverified.
+- **Global relevance:** [V] beehiiv reports its creators earned $19m from paid subscriptions in 2025, up from $8m (beehiiv, reported by Press Gazette, 22 Jun 2026); median free-to-paid conversion 0.62% (beehiiv report, 2026). [V] Substack reports 5m+ paid subscriptions and takes 10% of paid revenue. [T] Press and Dealroom (Nov 2026) describe growth cooling.
+- **Established competitors:** Substack, beehiiv, Ghost, WordPress
+- **Difficulty and requirements:** 2 of 5: front-end logic, sample data. Expected level: Front end plus email hand-off
+- **Suggested visual identity:** Typographic: a serif reading column, restrained palette, no cards
+- **Website, app or system:** Website
+- **Why Mapengo should consider it:** Own-your-audience positioning is real but the platforms are strong and cheap, so margins are thin. Fits our blog work. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** beehiiv via Press Gazette, 22 Jun 2026; digitalapplied summary of beehiiv data, 5 Jul 2026; Dealroom on WSJ report, Nov 2026; Sacra on Substack (2026).
 
 
 ## B. Small-business websites
@@ -198,9 +235,11 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Global relevance:** [C] Booksy, Fresha, Square Appointments and Vagaro are free or cheap and strong.
 - **Established competitors:** Fresha, Booksy, Vagaro
 - **Difficulty and requirements:** 2 of 5: front-end logic, sample data. Expected level: Front-end booking demo
-- **Suggested visual identity:** Gritty and graphic: black, brass, tile patterns and condensed type; deliberately unlike the salon concept
+- **Suggested visual identity:** Gritty and graphic: black, brass, tile patterns and condensed type; a distinct, rougher identity than a hair or beauty site
 - **Website, app or system:** Website
-- **Why Mapengo should consider it:** Close to our salon work; shows range within one industry. Tier P2 [D].
+- **Why Mapengo should consider it:** Walk-in trades with weak websites are a plausible gap [A]. No demo exists: the earlier salon demonstration was rejected and removed. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B2. Plumbing and electrical call-out site
 
@@ -219,6 +258,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Urgent and legible: high-contrast yellow and charcoal, huge phone button
 - **Website, app or system:** Website
 - **Why Mapengo should consider it:** Dense local demand, fast to ship, very conversion-led. Tier P1 [D].
+- **Recommended priority and reasons:** P1 [D]. Strong reuse of tested logic, a visibly distinct identity is possible, and the demand signal is better than average. Build when the owner chooses.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B3. Roofing and waterproofing contractor site
 
@@ -237,6 +278,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Structural and weathered: slate, copper and white; angular roof-pitch motifs
 - **Website, app or system:** Website with estimator
 - **Why Mapengo should consider it:** Matches one of the reference categories; estimator proves real logic. Tier P1 [D].
+- **Recommended priority and reasons:** P1 [D]. Strong reuse of tested logic, a visibly distinct identity is possible, and the demand signal is better than average. Build when the owner chooses.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B4. Real estate agency site
 
@@ -255,6 +298,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Premium and image-led, serif display, deep green and warm stone
 - **Website, app or system:** Website, later web application
 - **Why Mapengo should consider it:** High-value sector; pairs with the property application below. Tier P1 [D].
+- **Recommended priority and reasons:** P1 [D]. Strong reuse of tested logic, a visibly distinct identity is possible, and the demand signal is better than average. Build when the owner chooses.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B5. Guesthouse and lodge direct-booking site
 
@@ -273,6 +318,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Destination-led and immersive: full-bleed imagery, earth tones, slow parallax with reduced-motion fallback
 - **Website, app or system:** Website, later booking platform
 - **Why Mapengo should consider it:** Clear commercial case (commission saved) and visual range. Tier P1 [D].
+- **Recommended priority and reasons:** P1 [D]. Strong reuse of tested logic, a visibly distinct identity is possible, and the demand signal is better than average. Build when the owner chooses.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B6. Restaurant and takeaway ordering site
 
@@ -291,6 +338,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Appetite-led: warm colour, big food photography slots, chunky type
 - **Website, app or system:** Website with ordering
 - **Why Mapengo should consider it:** Food is a reference category; existing restaurant concept is a back-of-house platform, so this is a different product. Tier P1 [D].
+- **Recommended priority and reasons:** P1 [D]. Strong reuse of tested logic, a visibly distinct identity is possible, and the demand signal is better than average. Build when the owner chooses.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B7. Coffee shop and bakery site
 
@@ -309,6 +358,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Craft and tactile: kraft paper, hand-lettered feel, cream and espresso
 - **Website, app or system:** Website
 - **Why Mapengo should consider it:** Easy, visually distinct, reference category. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B8. Cleaning business instant-quote site
 
@@ -327,6 +378,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Fresh and airy: aqua and white, rounded-free geometry, clean icon system
 - **Website, app or system:** Website with estimator
 - **Why Mapengo should consider it:** Same engine as the pest estimator, proves reuse. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B9. Furniture and home-goods storefront
 
@@ -345,6 +398,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Quiet gallery: warm greys, generous whitespace, large product photography, soft serif
 - **Website, app or system:** Website with storefront, later e-commerce application
 - **Why Mapengo should consider it:** Reference category; strong image and interaction work. Tier P1 [D].
+- **Recommended priority and reasons:** P1 [D]. Strong reuse of tested logic, a visibly distinct identity is possible, and the demand signal is better than average. Build when the owner chooses.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B10. Event planner and venue site
 
@@ -363,6 +418,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Celebratory but restrained: blush and ink, script accent used sparingly
 - **Website, app or system:** Website
 - **Why Mapengo should consider it:** Adds an events vertical. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B11. Private school and tutor site
 
@@ -381,6 +438,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Friendly and structured: primary colours used with restraint, clear grid, large readable type
 - **Website, app or system:** Website
 - **Why Mapengo should consider it:** Overlaps the existing creche concept in audience only. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B12. Gym and wellness studio site
 
@@ -399,6 +458,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Energetic and high-contrast: dark base, neon accent, motion on scroll with reduced-motion fallback
 - **Website, app or system:** Website
 - **Why Mapengo should consider it:** Different visual language from every other showcase. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B13. Accounting and tax practice site
 
@@ -417,6 +478,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Calm and numerate: navy, paper and tabular figures; strict grid
 - **Website, app or system:** Website, later customer portal
 - **Why Mapengo should consider it:** Pairs with the customer-portal application. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### B14. Transport and logistics operator site
 
@@ -435,6 +498,28 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Industrial and directional: signal orange, road-marking motifs, condensed sans
 - **Website, app or system:** Website
 - **Why Mapengo should consider it:** Leads into the dispatch and fleet applications. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
+
+### B15. Hair salon and spa site
+
+- **Category and name:** Small-business websites, Hair salon and spa site
+- **Audience:** SME
+- **Business problem solved:** Salons rely on Instagram and phone calls; prices, staff and availability are hard to find.
+- **Customer and user journey:** Client sees real work and prices, picks a service, and books or messages on WhatsApp.
+- **Main pages and screens:** Home, services and prices, team, gallery of the salon's own work, booking, contact and map
+- **Essential functionality:** Service menu with prices, WhatsApp booking message, opening hours, gallery, deposit policy text
+- **Possible integrations:** WhatsApp, Google Maps, existing booking tool link such as Fresha or Booksy
+- **Potential revenue model:** Build fee plus optional care plan [D]
+- **South African relevance:** [C] Fresha (140,000+ businesses in 120+ countries, vendor claim, Jan 2026) and Booksy (40m+ consumer marketplace users, vendor claim, 2026) already serve this market and are listed on Capterra South Africa (Fresha 4.8/5 from 1,449 reviews). Sold to salons mainly as booking software, so a custom brand site is a different offer [A].
+- **Global relevance:** [C] Fresha from US$14.95 per user per month (Software Advice, 2026); Booksy from US$29.99 per month (Booksy, 2026, US).
+- **Established competitors:** Fresha, Booksy, Vagaro, Square Appointments, Wix and Squarespace templates
+- **Difficulty and requirements:** 2 of 5: front-end logic, sample data. Expected level: Not started
+- **Suggested visual identity:** To be set from each salon's own brand and real photography. We will not reuse the rejected Velour Studio direction.
+- **Website, app or system:** Website
+- **Why Mapengo should consider it:** Real customers exist, but only worth building with the salon's own photography. No demonstration will be made without real, licensed images. Not active. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** Fresha comparison guide (Fresha, updated 9 Jan 2026); Booksy blog (2026); Capterra South Africa listing for Fresha (2026); Software Advice Fresha profile (2026). All vendor-published or vendor-listed.
 
 
 ## C. SME and growing-business applications
@@ -446,7 +531,7 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Business problem solved:** Service businesses run bookings in WhatsApp chats and paper diaries.
 - **Customer and user journey:** Owner sets services and hours; client books; owner sees the day; reminders go out.
 - **Main pages and screens:** Public booking page, staff calendar, services, clients, settings
-- **Essential functionality:** Real availability engine (reuse booking-rules.js), conflict checks, reminders drafted for WhatsApp, deposit rules
+- **Essential functionality:** Real availability engine (new, to be written and unit-tested), conflict checks, reminders drafted for WhatsApp, deposit rules
 - **Possible integrations:** WhatsApp Business, Google Calendar, Yoco or PayFast, SMS
 - **Potential revenue model:** Monthly subscription per business [D]
 - **South African relevance:** [C] Fresha, Booksy, Vagaro and Setmore are free or cheap; competition is on price and WhatsApp fit. [V] Salon-industry no-show and deposit claims are vendor-sourced and vary widely.
@@ -456,6 +541,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Calm tool UI: neutral base with one accent chosen per tenant
 - **Website, app or system:** Web application (installable)
 - **Why Mapengo should consider it:** Largest reuse of existing code; high-frequency use. Tier P1 [D].
+- **Recommended priority and reasons:** P1 [D]. Strong reuse of tested logic, a visibly distinct identity is possible, and the demand signal is better than average. Build when the owner chooses.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C2. E-commerce and order management
 
@@ -474,6 +561,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Operational and clear: dense order board, status colours, strong empty states
 - **Website, app or system:** Web application
 - **Why Mapengo should consider it:** Real demand and a clear commercial story; high build cost. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C3. Property listing and rental management
 
@@ -492,6 +581,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Refined and spatial: map and floor-plan views, muted greens
 - **Website, app or system:** Web application
 - **Why Mapengo should consider it:** Natural follow-on to the estate-agency website. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C4. Customer portal
 
@@ -510,6 +601,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Trust-first and plain; high legibility
 - **Website, app or system:** Web application
 - **Why Mapengo should consider it:** Reuses our security work. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C5. Inventory and stock
 
@@ -528,6 +621,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Utilitarian and fast: large type, scan-first, high contrast for shop lighting
 - **Website, app or system:** Installable web app (offline)
 - **Why Mapengo should consider it:** Offline-first is a real differentiator on SA data and power. Tier P1 [D].
+- **Recommended priority and reasons:** P1 [D]. Strong reuse of tested logic, a visibly distinct identity is possible, and the demand signal is better than average. Build when the owner chooses.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C6. Invoicing and payments
 
@@ -546,6 +641,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Precise and sober: tabular figures, document-like layouts
 - **Website, app or system:** Web application
 - **Why Mapengo should consider it:** Real need, but crowded; build only with a clear niche. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C7. Delivery and dispatch management
 
@@ -564,6 +661,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Map-centred operations screen with strong status colour
 - **Website, app or system:** Web application plus driver PWA
 - **Why Mapengo should consider it:** Strong demo value; leads into fleet management. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C8. Fleet and vehicle management
 
@@ -582,6 +681,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Technical and calm; data tables and compact charts
 - **Website, app or system:** Web application
 - **Why Mapengo should consider it:** Included for completeness; lower priority because the market is mature. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C9. Small-business CRM
 
@@ -600,6 +701,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Light, friendly tool UI with a board-first layout
 - **Website, app or system:** Web application
 - **Why Mapengo should consider it:** Huge market but crowded; niche to WhatsApp-first trades. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C10. Staff scheduling and time
 
@@ -618,6 +721,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Calendar-first with strong colour by role
 - **Website, app or system:** Installable web app
 - **Why Mapengo should consider it:** Good PWA demonstration. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C11. Membership and subscription platform
 
@@ -636,6 +741,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Card-like and tactile: a strong membership card as hero
 - **Website, app or system:** Web application
 - **Why Mapengo should consider it:** Reusable core for gyms, churches and clubs. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### C12. Document and records vault (SME)
 
@@ -654,6 +761,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Quiet and archival; folder-and-index feel
 - **Website, app or system:** Web application
 - **Why Mapengo should consider it:** Reuses delivered work; do not overstate Kutlwano details. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### M1. Field technician job app
 
@@ -672,6 +781,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Thumb-first, glove-friendly, large controls, light and dark outdoor modes
 - **Website, app or system:** Installable PWA demonstration
 - **Why Mapengo should consider it:** Pairs with the existing field-service concept. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### M2. Customer booking and loyalty app
 
@@ -690,6 +801,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Playful and warm; strong brand colour per business
 - **Website, app or system:** Installable PWA
 - **Why Mapengo should consider it:** Shows branding per tenant. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### M3. Shop owner sales and stock app
 
@@ -708,6 +821,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** High contrast, big numbers, icon-led and language-light
 - **Website, app or system:** Installable PWA
 - **Why Mapengo should consider it:** Very high relevance if the data holds; validate with real shop owners first. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### M4. Staff clock-in and leave app
 
@@ -726,6 +841,48 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Minimal and tactile; one big button
 - **Website, app or system:** Installable PWA
 - **Why Mapengo should consider it:** Cheap and demonstrates offline sync. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
+
+### C13. Clinic and practice booking and administration
+
+- **Category and name:** SME and growing-business applications, Clinic and practice booking and administration
+- **Audience:** SME
+- **Business problem solved:** Small practices juggle phone bookings, paper files and no-shows while handling personal health information.
+- **Customer and user journey:** Patient books online and gets reminders; practice sees the day, checks in patients and records consultations.
+- **Main pages and screens:** Booking page, practice calendar, patient list, consultation notes, reminders, reports, settings
+- **Essential functionality:** Availability by practitioner, reminders, patient consent record, role-based access, audit log
+- **Possible integrations:** WhatsApp or SMS, medical-aid billing software, payment link
+- **Potential revenue model:** Monthly subscription per practice [D]
+- **South African relevance:** [V] Pabau (a vendor, 11 Feb 2026): SA clinics need medical-aid integration, ICD-10 coding and POPIA compliance; Healthbridge and GoodX lead billing-focused practices. [V] MarketsandMarkets (modelled, 2026): SA digital health about US$937m in 2025, 20.2% CAGR to 2030. Health data is special personal information under POPIA, so compliance risk is high.
+- **Global relevance:** [C] Jane, SimplyBook.me, Pabau, DrChrono and many others are on Capterra South Africa.
+- **Established competitors:** Healthbridge, GoodX, Elixir, Pabau, Jane, SimplyBook.me
+- **Difficulty and requirements:** 5 of 5: enterprise workflows, security, integrations, specialist review. Expected level: Working demo with sample data, no real patient data
+- **Suggested visual identity:** Calm, high-contrast and clinical without being cold; large touch targets; legible tables
+- **Website, app or system:** Web application (installable)
+- **Why Mapengo should consider it:** Large real market, but billing integration and POPIA duties make a credible product expensive. Build only as a booking and reminders front end first, and take legal advice. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** Pabau, Best Clinic Software in South Africa (11 Feb 2026, vendor); MarketsandMarkets South Africa Digital Health (2026, modelled); Capterra South Africa medical practice listings (2026).
+
+### C14. Course and learning delivery application
+
+- **Category and name:** SME and growing-business applications, Course and learning delivery application
+- **Audience:** SME
+- **Business problem solved:** Trainers and small institutions sell courses over WhatsApp and email with no progress tracking.
+- **Customer and user journey:** Learner enrols and pays, completes lessons, takes a quiz and receives a certificate; trainer sees progress.
+- **Main pages and screens:** Catalogue, course page, lesson player, quiz, certificate, trainer dashboard, learners
+- **Essential functionality:** Lessons, quizzes, progress, certificate generation, cohort lists, payment status
+- **Possible integrations:** Payment provider, email, video host, accreditation body references
+- **Potential revenue model:** Monthly subscription or build fee [D]
+- **South African relevance:** [A] Many private providers and corporate trainers need compliance training records; no SA statistic gathered.
+- **Global relevance:** [C] Teachable, Thinkific, Kajabi, Moodle, Podia and LearnWorlds are established.
+- **Established competitors:** Moodle, Teachable, Thinkific, Kajabi
+- **Difficulty and requirements:** 4 of 5: multi-role application, backend needed for real use. Expected level: Working demo with sample data
+- **Suggested visual identity:** Calm and readable, built around the lesson: large type, clear progress
+- **Website, app or system:** Web application
+- **Why Mapengo should consider it:** Overlaps the existing Enterprise Learning concept; build only if a client asks. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** Vendor product pages only; no independent demand source gathered.
 
 
 ## D. Enterprise software and systems
@@ -747,6 +904,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Calm and people-centred: warm neutrals, avatar-led layouts, clear hierarchy
 - **Website, app or system:** Full enterprise system
 - **Why Mapengo should consider it:** Large, stable market; compete only with a clear niche such as compliance workflows. Statutory payroll is high-risk: do not build payroll calculation without specialist review. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### D2. Procurement and supplier management
 
@@ -765,6 +924,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Ledger-like and procedural: dense tables, strong approval timeline
 - **Website, app or system:** Full enterprise system
 - **Why Mapengo should consider it:** Distinct from the ERP showcase; contains real workflow logic. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### D3. Compliance and governance register
 
@@ -783,6 +944,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Serious and evidential: paper white, deep teal, clear status chips
 - **Website, app or system:** Web application at enterprise scale
 - **Why Mapengo should consider it:** Strongest local demand signal among the enterprise options, but needs legal-review caution. Tier P1 [D].
+- **Recommended priority and reasons:** P1 [D]. Strong reuse of tested logic, a visibly distinct identity is possible, and the demand signal is better than average. Build when the owner chooses.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### D4. Asset and facilities management
 
@@ -801,6 +964,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Technical and floor-plan oriented: grids, schematics, safety colours
 - **Website, app or system:** Full enterprise system
 - **Why Mapengo should consider it:** Pairs with technician app and industrial showcases. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### D5. Project and portfolio management
 
@@ -819,6 +984,8 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Editorial dashboards with real timeline views (not card grids)
 - **Website, app or system:** Web application
 - **Why Mapengo should consider it:** Low priority: crowded. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
 
 ### D6. Data integration and API management console
 
@@ -837,6 +1004,68 @@ Tiers are our judgement [D], based on four things: how distinct the visual ident
 - **Suggested visual identity:** Terminal-adjacent and precise: monospace accents, node maps
 - **Website, app or system:** Enterprise tool
 - **Why Mapengo should consider it:** Engineering-heavy credibility piece; narrow buyer. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** No entry-specific source. Demand evidence is limited to the cross-industry facts above and the competitor observations in this entry. Treat demand as an assumption [A] until checked.
+
+### D7. Workflow and approval automation
+
+- **Category and name:** Enterprise software and systems, Workflow and approval automation
+- **Audience:** Enterprise / Growing business
+- **Business problem solved:** Requests, leave, purchases and sign-offs travel by email and get lost.
+- **Customer and user journey:** Staff submit a request, the right people are routed to approve it, the decision is recorded and the system continues.
+- **Main pages and screens:** Request forms, inbox, approval trail, workflow designer, reports
+- **Essential functionality:** Form builder, routing rules, delegation, deadlines and escalation, audit trail
+- **Possible integrations:** Email, HRMS, ERP, e-signature, identity provider
+- **Potential revenue model:** Subscription or project fee [D]
+- **South African relevance:** [A] Common need in SA firms that run on email; no local figure gathered.
+- **Global relevance:** [V] Mordor Intelligence: workflow automation about US$23.8bn in 2025, US$26.0bn in 2026, US$40.8bn by 2031 (9.4% CAGR). Other firms give US$13.1bn (Business Research Company, Feb 2026) and US$29.7bn (GMI) for 2025, so definitions differ and no single figure is reliable. [V] Gartner published a Market Guide for Business Process Automation Tools on 13 Jul 2026 (abstract only).
+- **Established competitors:** Camunda, Pipefy, Kissflow, IBM Business Automation Workflow, Microsoft Power Automate
+- **Difficulty and requirements:** 4 of 5: multi-role application, backend needed for real use. Expected level: Working demo
+- **Suggested visual identity:** Process-diagram oriented: clear states, lanes and decision points
+- **Website, app or system:** Web application at enterprise scale
+- **Why Mapengo should consider it:** Product showcase already covers AI automation. A narrow, working approvals tool is more credible than a general platform. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** Mordor Intelligence workflow automation (2026); Business Research Company via Research and Markets (Feb 2026); GMI via GII (2026); Gartner Market Guide abstract (13 Jul 2026).
+
+### D8. Identity and access management console
+
+- **Category and name:** Enterprise software and systems, Identity and access management console
+- **Audience:** Enterprise
+- **Business problem solved:** Organisations cannot say who has access to what, or remove leavers quickly.
+- **Customer and user journey:** Admin onboards a user, assigns roles, reviews access periodically and revokes on exit.
+- **Main pages and screens:** Users, roles, access reviews, sign-in log, policies, reports
+- **Essential functionality:** Role-based access, access review campaigns, MFA status, joiner-mover-leaver workflow, audit log
+- **Possible integrations:** Microsoft Entra ID, Google Workspace, HRMS, SSO standards (SAML, OIDC)
+- **Potential revenue model:** Subscription or project fee [D]
+- **South African relevance:** [A] POPIA and security-audit pressure make access evidence valuable; unverified for SA procurement.
+- **Global relevance:** [V] MarketsandMarkets: IAM about US$25.96bn in 2025 rising to US$42.61bn in 2030 (10.4% CAGR); Grand View Research: US$26.8bn in 2025 (published 2026). Both are analyst estimates, not audited revenue. Microsoft, Ping Identity and IBM are named leaders by MarketsandMarkets.
+- **Established competitors:** Microsoft Entra, Okta, Ping Identity, SailPoint, IBM
+- **Difficulty and requirements:** 5 of 5: enterprise workflows, security, integrations, specialist review. Expected level: Working demo with simulated directory
+- **Suggested visual identity:** Precise and security-oriented: strict tables, clear status colours, no decoration
+- **Website, app or system:** Enterprise tool
+- **Why Mapengo should consider it:** Large, crowded market dominated by giants. A credible entry is an access-review tool, not a full IAM. Overlaps the Security and Digital Trust showcase. Tier P3 [D].
+- **Recommended priority and reasons:** P3 [D]. Crowded market, thin margin, heavy compliance or integration load, or no demonstrated demand. Build only if a client asks.
+- **Sources and publication dates:** MarketsandMarkets IAM (2025 to 2031 versions, 2026); Grand View Research IAM (2026).
+
+### D9. Finance reconciliation workspace
+
+- **Category and name:** Enterprise software and systems, Finance reconciliation workspace
+- **Audience:** Enterprise / Growing business
+- **Business problem solved:** Finance teams match bank, ledger and payment records by hand in spreadsheets at month end.
+- **Customer and user journey:** Import statements and ledger, auto-match, review exceptions, approve and export the reconciliation.
+- **Main pages and screens:** Imports, matches, exceptions, rules, month-end pack, audit trail
+- **Essential functionality:** CSV import, matching rules with tolerances, exception queue, sign-off, export
+- **Possible integrations:** Bank statement files, accounting software such as Xero or Sage, payment gateways
+- **Potential revenue model:** Subscription or project fee [D]
+- **South African relevance:** [A] SA firms use Sage, Xero, Pastel and bank CSVs widely; no local market figure gathered.
+- **Global relevance:** [V] Reconciliation software estimates diverge: Fortune Business Insights US$2.01bn (2024) to US$6.44bn (2032, 15.8% CAGR); Expert Market Research US$3.62bn (2025); a GII-listed report US$1.32bn (2024). [V] Gartner Market Overview for Accounts Payable Applications, 23 Feb 2026 (abstract only).
+- **Established competitors:** BlackLine, ReconArt, Xero and Sage built-in matching, Bill
+- **Difficulty and requirements:** 4 of 5: multi-role application, backend needed for real use. Expected level: Working demo with sample data
+- **Suggested visual identity:** Ledger-like: dense, aligned numbers, calm neutrals, strong exception highlighting
+- **Website, app or system:** Web application
+- **Why Mapengo should consider it:** Clear problem and testable logic (matching rules), which suits our unit-test strengths. Overlaps the Fintech product showcase. Tier P2 [D].
+- **Recommended priority and reasons:** P2 [D]. Worth building after the P1 items; either reuse is partial or the demand signal is weaker.
+- **Sources and publication dates:** Fortune Business Insights reconciliation software (2025); Expert Market Research (2026); GII listing (2025); Gartner AP Applications abstract (23 Feb 2026).
 
 ## Web apps, mobile apps and PWAs
 [D] Where the user is on a phone with expensive data or unreliable power, an installable web app (PWA) is usually the right first step. It installs without an app store, caches the shell, and can queue work offline. Evidence is from Nigeria (Konga, Jumia) and a Shopify vendor claim that a PWA can cost 30% to 70% less than a native app. Native apps remain better where the device itself is central (deep hardware access, richer offline storage). Our own Kutlwano and Associate delivered system is an installable, offline-capable web app.

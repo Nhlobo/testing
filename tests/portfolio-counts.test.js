@@ -4,10 +4,14 @@ const work = read('work/index.html'), home = read('index.html'), about = read('a
 function section(id) { const i = work.indexOf('id="' + id + '"'); assert.ok(i > 0, id); const j = work.indexOf('<section', i); return work.slice(i, j > 0 ? j : undefined); }
 const cards = h => [...h.matchAll(/<a class="wk-card[^"]*" href="([^"]+)"/g)].map(m => m[1]);
 const delivered = cards(section('delivered')), products = cards(section('solutions')), concepts = cards(section('concepts'));
-const words = { 4: 'four', 8: 'eight', 14: 'fourteen' };
+const SOT = JSON.parse(read('data/portfolio.json')); const norm = (list, pre) => list.map(x => pre + x + '.html');
+const words = { 4: 'four', 8: 'eight', 13: 'thirteen' };
 test('inventory classes have the owner-approved sizes', () => {
   assert.deepStrictEqual(delivered.slice().sort(), ['projects/construction.html', 'projects/crime-solution.html', 'projects/kutlwano-associate.html', 'projects/madya-swa-nyuku.html']);
-  assert.strictEqual(products.length, 8); assert.strictEqual(concepts.length, 14);
+  assert.strictEqual(products.length, 8); assert.strictEqual(concepts.length, 13);
+  assert.deepStrictEqual(delivered.slice().sort(), SOT.delivered.map(x => 'projects/' + x + '.html').sort(), 'Work page delivered = data/portfolio.json');
+  assert.deepStrictEqual(concepts.slice().sort(), SOT.concepts.map(x => 'projects/' + x + '.html').sort(), 'Work page concepts = data/portfolio.json');
+  assert.strictEqual(products.length, SOT.products.length);
 });
 test('no page appears in two classes', () => { const all = [...delivered, ...products, ...concepts]; assert.strictEqual(new Set(all).size, all.length); });
 test('every linked page exists and is in the sitemap', () => {
@@ -37,4 +41,11 @@ test('case-study pages = delivered + concepts (redirect stub excluded)', () => {
 });
 test('Madya and the field-service concept stay separate', () => {
   assert.ok(delivered.includes('projects/madya-swa-nyuku.html')); assert.ok(concepts.includes('projects/field-service-platform.html')); assert.ok(!delivered.includes('projects/field-service-platform.html'));
+});
+
+test('rejected salon concept is gone everywhere public', () => {
+  assert.ok(!fs.existsSync('work/salon')); assert.ok(!fs.existsSync('work/projects/luxury-salon.html'));
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') || ['node_modules','docs','tests','tools','data'].includes(e.name) ? [] : e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
+  for (const f of walk('.').filter(f => /\.(html|js|css|xml|json|webmanifest)$/.test(f))) { const t = read(f); assert.doesNotMatch(t, /luxury-salon|work\/salon|Velour|sl-demo|SalonRules/, f); }
+  assert.doesNotMatch(read('sw.js'), /salon/i);
 });

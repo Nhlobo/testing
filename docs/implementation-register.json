@@ -253,16 +253,6 @@
    "design": "Existing",
    "level": "Concept; sample data",
    "status": "complete"
-  },
-  {
-   "name": "Luxury salon website and booking (Velour Studio, placeholder brand)",
-   "purpose": "Concept showcase, not client work",
-   "category": "Concept",
-   "users": "Varies",
-   "route": "/work/projects/luxury-salon.html",
-   "design": "Editorial, arches, fig and clay (rebuilt Phase 5.5, illustrated hero Phase 5.6); site at /work/salon/",
-   "level": "Working front-end booking with sample availability and WhatsApp hand-off",
-   "status": "tested"
   }
  ],
  "website": [
@@ -380,7 +370,7 @@
    "category": "Small-business websites",
    "users": "SME",
    "route": "/work/showcases/barbershop/",
-   "design": "Gritty and graphic: black, brass, tile patterns and condensed type; deliberately unlike the salon concept",
+   "design": "Gritty and graphic: black, brass, tile patterns and condensed type; a distinct, rougher identity than a hair or beauty site",
    "level": "Front-end booking demo",
    "status": "planned",
    "id": "B1",
@@ -492,6 +482,30 @@
    "level": "Front end",
    "status": "planned",
    "id": "B14",
+   "tier": "P3"
+  },
+  {
+   "name": "Newsletter and independent publishing site",
+   "purpose": "Writers and experts rent an audience from a platform that takes a cut and can change terms.",
+   "category": "Individual and personal websites",
+   "users": "Individual",
+   "route": "/work/showcases/newsletter-publishing/",
+   "design": "Typographic: a serif reading column, restrained palette, no cards",
+   "level": "Front end plus email hand-off",
+   "status": "planned",
+   "id": "A6",
+   "tier": "P3"
+  },
+  {
+   "name": "Hair salon and spa site",
+   "purpose": "Salons rely on Instagram and phone calls; prices, staff and availability are hard to find.",
+   "category": "Small-business websites",
+   "users": "SME",
+   "route": "/work/showcases/hair-salon-spa/",
+   "design": "To be set from each salon's own brand and real photography. We will not reuse the rejected Velour Studio direction.",
+   "level": "Not started",
+   "status": "planned",
+   "id": "B15",
    "tier": "P3"
   }
  ],
@@ -639,6 +653,30 @@
    "status": "planned",
    "id": "C12",
    "tier": "P3"
+  },
+  {
+   "name": "Clinic and practice booking and administration",
+   "purpose": "Small practices juggle phone bookings, paper files and no-shows while handling personal health information.",
+   "category": "SME and growing-business applications",
+   "users": "SME",
+   "route": "/work/apps/clinic-booking/",
+   "design": "Calm, high-contrast and clinical without being cold; large touch targets; legible tables",
+   "level": "Working demo with sample data, no real patient data",
+   "status": "planned",
+   "id": "C13",
+   "tier": "P3"
+  },
+  {
+   "name": "Course and learning delivery application",
+   "purpose": "Trainers and small institutions sell courses over WhatsApp and email with no progress tracking.",
+   "category": "SME and growing-business applications",
+   "users": "SME",
+   "route": "/work/apps/course-delivery/",
+   "design": "Calm and readable, built around the lesson: large type, clear progress",
+   "level": "Working demo with sample data",
+   "status": "planned",
+   "id": "C14",
+   "tier": "P3"
   }
  ],
  "mobile": [
@@ -741,6 +779,30 @@
    "tier": "P2"
   },
   {
+   "name": "Workflow and approval automation",
+   "purpose": "Requests, leave, purchases and sign-offs travel by email and get lost.",
+   "category": "Enterprise software and systems",
+   "users": "Enterprise / Growing business",
+   "route": "/work/enterprise/workflow-approvals/",
+   "design": "Process-diagram oriented: clear states, lanes and decision points",
+   "level": "Working demo",
+   "status": "planned",
+   "id": "D7",
+   "tier": "P2"
+  },
+  {
+   "name": "Finance reconciliation workspace",
+   "purpose": "Finance teams match bank, ledger and payment records by hand in spreadsheets at month end.",
+   "category": "Enterprise software and systems",
+   "users": "Enterprise / Growing business",
+   "route": "/work/enterprise/finance-reconciliation/",
+   "design": "Ledger-like: dense, aligned numbers, calm neutrals, strong exception highlighting",
+   "level": "Working demo with sample data",
+   "status": "planned",
+   "id": "D9",
+   "tier": "P2"
+  },
+  {
    "name": "Project and portfolio management",
    "purpose": "Leaders cannot see delivery risk across projects.",
    "category": "Enterprise software and systems",
@@ -762,6 +824,18 @@
    "level": "Working demo with simulated runs",
    "status": "planned",
    "id": "D6",
+   "tier": "P3"
+  },
+  {
+   "name": "Identity and access management console",
+   "purpose": "Organisations cannot say who has access to what, or remove leavers quickly.",
+   "category": "Enterprise software and systems",
+   "users": "Enterprise",
+   "route": "/work/enterprise/identity-access/",
+   "design": "Precise and security-oriented: strict tables, clear status colours, no decoration",
+   "level": "Working demo with simulated directory",
+   "status": "planned",
+   "id": "D8",
    "tier": "P3"
   }
  ]

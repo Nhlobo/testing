@@ -1,0 +1,34 @@
+{
+ "_note": "Single source of truth for portfolio counts. tests/portfolio-counts.test.js checks the homepage, Work page, About page and sitemap against this file. Update this file first when a project is added or removed.",
+ "delivered": [
+  "crime-solution",
+  "kutlwano-associate",
+  "construction",
+  "madya-swa-nyuku"
+ ],
+ "products": [
+  "ai-automation-platform",
+  "erp-operations-platform",
+  "security-digital-trust-platform",
+  "business-intelligence-platform",
+  "industrial-supply-chain-platform",
+  "fintech-payment-platform",
+  "healthcare-administration-platform",
+  "agriculture-energy-infrastructure-platform"
+ ],
+ "concepts": [
+  "weather",
+  "learning-platform",
+  "restaurant",
+  "dealership",
+  "field-service-platform",
+  "car-wash",
+  "beauty-booking",
+  "creche",
+  "transport",
+  "catering",
+  "church",
+  "portfolio",
+  "blog"
+ ]
+}
