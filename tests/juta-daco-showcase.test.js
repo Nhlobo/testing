@@ -1,11 +1,11 @@
 const test = require('node:test'); const assert = require('node:assert'); const fs = require('fs'); const path = require('path');
-const D = 'work/juta-daco/'; const pages = ['index', 'services', 'projects'];
+const D = 'work/juta-daco/'; const pages = ['index', 'services', 'projects', 'order-paint', 'privacy', 'terms'];
 const read = f => fs.readFileSync(D + f, 'utf8');
-test('showcase pages exist, are noindex and are labelled as a website showcase', () => {
-  for (const p of pages) { const t = read(p + '.html'); assert.match(t, /name="robots" content="noindex, nofollow"/); assert.match(t, /Website showcase/); assert.doesNotMatch(t, /redesign|proposal/i); }
+test('website pages exist, are noindex and read as the final public website', () => {
+  for (const p of pages) { const t = read(p + '.html'); assert.match(t, /name="robots" content="noindex, nofollow"/); assert.doesNotMatch(t, /mapengo|showcase|redesign|proposal|sample|demo|live site|nhlobo\.github/i, p); }
 });
 test('pages send nothing: no forms, no fetch, no XHR', () => {
-  for (const f of [...pages.map(p => p + '.html'), 'jd.js']) { const t = read(f); assert.doesNotMatch(t, /<form|fetch\(|XMLHttpRequest|sendBeacon/i, f); }
+  for (const f of [...pages.map(p => p + '.html'), 'jd.js', 'order.js']) { const t = read(f); assert.doesNotMatch(t, /<form|fetch\(|XMLHttpRequest|sendBeacon/i, f); }
 });
 test('every local href/src resolves to a file', () => {
   for (const p of pages) for (const m of read(p + '.html').matchAll(/(?:href|src)="([^"#?]+)/g)) { const h = m[1]; if (/^(https?:|mailto:|tel:)/.test(h)) continue; assert.ok(fs.existsSync(path.normalize(D + h)), p + ' -> ' + h); }

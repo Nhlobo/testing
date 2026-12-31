@@ -35,7 +35,7 @@ if(q){
 }
 var f=$('#cf');
 if(f){var fld=$('#est-field');try{fld.value=sessionStorage.getItem('mdsn-est')||''}catch(e){}
- // Demonstration mode: nothing is posted anywhere. The message is prepared for the visitor to send on WhatsApp.
+ // The message is prepared for the visitor to send on WhatsApp; nothing is posted to a server.
  var WA='https://wa.me/27825342006?text=';
  function say(c,t,h){var msg=$('#msg');msg.className='msg '+c;if(h){msg.innerHTML=h}else{msg.textContent=t}}
  function bad(id,t){var el=$('#'+id);el.setAttribute('aria-invalid','true');say('bad',t);el.focus()}
@@ -49,5 +49,5 @@ if(f){var fld=$('#est-field');try{fld.value=sessionStorage.getItem('mdsn-est')||
   var est=fld.value?'\nEstimate: '+fld.value:'';
   var text='Hi Madya Swa Nyuku, I would like a pest control quote.\nName: '+f.n.value.trim()+'\nPhone: '+f.p.value.trim()+'\nProperty: '+f.t.value+'\nNeed: '+f.m.value.trim()+est;
   var a=document.createElement('a');a.className='btn wa';a.target='_blank';a.rel='noopener';a.href=WA+encodeURIComponent(text);a.textContent='Open WhatsApp with this message';
-  var msg=$('#msg');msg.className='msg ok';msg.textContent='Your message is ready. Nothing has been sent yet: this is a demonstration form. ';msg.appendChild(a);a.focus()})}
+  var msg=$('#msg');msg.className='msg ok';msg.textContent='Your message is ready. Tap to send it on WhatsApp. ';msg.appendChild(a);a.focus()})}
 })();

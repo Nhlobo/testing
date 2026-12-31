@@ -13,10 +13,10 @@
   <style>html{background:#0A0A0A}</style>
   <script>(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')d.classList.add('mx-back')}catch(e){}addEventListener('pageshow',function(e){if(e.persisted)d.classList.add('mx-back')});addEventListener('pagereveal',function(e){try{if(e.viewTransition&&navigation.activation&&navigation.activation.navigationType==='traverse')e.viewTransition.skipTransition()}catch(x){}})})();</script>
   <title>Juta Daco Construction | Case Study | Mapengo Innovations</title>
-  <meta name="description" content="A website and paint-price calculator for a Gauteng building contractor. It shows the work, makes asking for a quote one tap, and works out a paint order, delivery included, before the customer calls." />
+  <meta name="description" content="A website and paint order page for a Gauteng building contractor. It shows the work, makes asking for a quote one tap, and works out a paint order, delivery included, before the customer calls." />
   <link rel="canonical" href="https://www.mapengoinnovations.co.za/work/projects/construction.html" />
   <meta property="og:title" content="Juta Daco Construction | Case Study | Mapengo Innovations" />
-  <meta property="og:description" content="A website and paint-price calculator for a Gauteng building contractor. It shows the work, makes asking for a quote one tap, and works out a paint order, delivery included, before the customer calls." />
+  <meta property="og:description" content="A website and paint order page for a Gauteng building contractor. It shows the work, makes asking for a quote one tap, and works out a paint order, delivery included, before the customer calls." />
   <meta property="og:url" content="https://www.mapengoinnovations.co.za/work/projects/construction.html" />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary" />
@@ -40,16 +40,16 @@
         <a class="cs-back" href="../">&larr; All case studies</a>
         <p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>Case study &middot; Construction</p>
         <h1>Juta Daco Construction</h1>
-        <p class="svc-lead">A website and paint-price calculator for a Gauteng building contractor. It shows the work, makes asking for a quote one tap, and works out a paint order, delivery included, before the customer calls.</p>
+        <p class="svc-lead">A website and paint order page for a Gauteng building contractor. It shows the work, makes asking for a quote one tap, and works out a paint order, delivery included, before the customer calls.</p>
         <div class="svc-hero-actions">
           <a class="btn btn-primary btn-lg" href="../../contact/?ref=Contractor website">Build something like this <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-outline-accent btn-lg" href="#rules-h">Try the order rules <span aria-hidden="true">&darr;</span></a>
+          <a class="btn btn-outline-accent btn-lg" href="#rules-h">How ordering works <span aria-hidden="true">&darr;</span></a>
           <a class="btn btn-outline-accent btn-lg" href="../juta-daco/">Open the website <span aria-hidden="true">&rarr;</span></a>
         </div>
         <dl class="svc-facts">
           <div><dt>Sector</dt><dd>Construction</dd></div>
           <div><dt>Location</dt><dd>Gauteng, South Africa</dd></div>
-          <div><dt>Delivered</dt><dd>Website + paint calculator</dd></div>
+          <div><dt>Delivered</dt><dd>Website + paint order page</dd></div>
           <div><dt>Checked by</dt><dd>14 rule checks that can be re-run from this repository; pages tested in a desktop browser at seven widths</dd></div>
         </dl>
       </div>
@@ -74,70 +74,17 @@
 
     <section class="cx-section" aria-labelledby="rules-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>The order rules</p>
-        <h2 id="rules-h">Pricing rules, written as code you can try.</h2>
-        <p class="cx-lead">Paint is priced by province. Gauteng and Limpopo pay a lower delivery fee. The other seven provinces pay more, and their orders start at a minimum. Customers meet these rules on their phones every day, so we wrote them once as plain functions and tested the edges. The calculator below runs that same file.</p>
-        <div class="jd-calc" id="jd-calc">
-          <div class="jd-calc-head"><span><b>Try it</b> &middot; runs in your browser, nothing is sent</span><span>Rules as built into the order page</span></div>
-          <div class="jd-calc-grid">
-            <div class="jd-in">
-              <label class="jd-lbl" for="jd-prov">Where is it going?</label>
-              <select class="jd-sel" id="jd-prov"><option value="">Choose a province</option></select>
-              <ul class="jd-items" aria-label="Paint range"></ul>
-            </div>
-            <div class="jd-out" aria-live="polite">
-              <div class="jd-rowv"><span>Subtotal</span><b data-k="sub">R0</b></div>
-              <div class="jd-rowv"><span>Delivery</span><b data-k="del">&mdash;</b></div>
-              <div class="jd-rowv tot"><span>Total</span><b data-k="tot">&mdash;</b></div>
-              <span class="jd-status" data-ok="">Choose a province.</span>
-            </div>
-          </div>
-          <div class="jd-pre"><span>Try</span>
-            <button type="button" data-pre="GP:2">Gauteng, 2 items</button>
-            <button type="button" data-pre="LP:1">Limpopo, 1 item</button>
-            <button type="button" data-pre="WC:5">Western Cape, 5 items</button>
-            <button type="button" data-pre="WC:6">Western Cape, 6 items</button>
-          </div>
-        </div>
-        <p class="cx-cap">Prices and delivery fees are the ones built into the order page at the time of writing.</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>Ordering paint</p>
+        <h2 id="rules-h">A paint order with the delivery fee in the total.</h2>
+        <p class="cx-lead">Paint is priced by province. Gauteng and Limpopo pay a lower delivery fee. The other seven provinces pay more, and their orders start at a minimum. The customer picks a province and the items, sees the subtotal, the delivery fee and the total, and confirms on WhatsApp.</p>
         <div class="cx-table-wrap jd-zones"><table class="cx-table"><thead><tr><th>Zone</th><th>Provinces</th><th>Delivery</th><th>Minimum order</th></tr></thead><tbody>
           <tr><td>Local</td><td>Gauteng, Limpopo</td><td>R200</td><td>None</td></tr>
           <tr><td>Everywhere else</td><td>Eastern Cape, Free State, KwaZulu-Natal, Mpumalanga, Northern Cape, North West, Western Cape</td><td>R450</td><td>R5 000</td></tr>
         </tbody></table></div>
-        <pre class="cx-code" tabindex="0" style="margin-top:var(--space-8);"><code>/* items: [{ price: number, qty: number }] */
-function quote(code, items) {
-  var fee = deliveryFee(code);
-  if (fee === null) return { ok: false, reason: &#x27;province&#x27;, message: &#x27;Choose a province.&#x27; };
-  var subtotal = 0;
-  (items || []).forEach(function (i) {
-    var q = Math.max(0, Math.floor(Number(i.qty) || 0));
-    subtotal += q * (Number(i.price) || 0);
-  });
-  if (subtotal === 0) return { ok: false, reason: &#x27;empty&#x27;, subtotal: 0, delivery: fee, message: &#x27;Add at least one item.&#x27; };
-  if (!LOCAL[code] &amp;&amp; subtotal &lt; MIN_FAR) {
-    var short = MIN_FAR - subtotal;
-    return { ok: false, reason: &#x27;minimum&#x27;, subtotal: subtotal, delivery: fee, short: short,
-      message: &#x27;Orders outside Gauteng and Limpopo start at R&#x27; + MIN_FAR.toLocaleString(&#x27;en-ZA&#x27;) +
-               &#x27;. Add R&#x27; + short.toLocaleString(&#x27;en-ZA&#x27;) + &#x27; more.&#x27; };
-  }
-  return { ok: true, subtotal: subtotal, delivery: fee, total: subtotal + fee, message: &#x27;Ready to confirm.&#x27; };
-}</code></pre>
-        <pre class="cx-code" tabindex="0"><code><span class="ok">✔</span> all nine provinces have a delivery rule
-<span class="ok">✔</span> Gauteng and Limpopo pay the lower fee
-<span class="ok">✔</span> every other province pays the higher fee
-<span class="ok">✔</span> unknown or empty province is refused
-<span class="ok">✔</span> an empty basket is refused
-<span class="ok">✔</span> Gauteng has no minimum order
-<span class="ok">✔</span> Limpopo has no minimum order
-<span class="ok">✔</span> outside the local zone, under the minimum is refused with the exact shortfall
-<span class="ok">✔</span> outside the local zone, over the minimum is accepted
-<span class="ok">✔</span> the minimum is inclusive at exactly R5 000
-<span class="ok">✔</span> one rand under the minimum is refused
-<span class="ok">✔</span> negative, fractional and junk quantities are clamped, never subtract
-<span class="ok">✔</span> mixed lines add up
-<span class="ok">✔</span> the quote never mutates its input
-
-<span class="dim">14 checks passed · pure functions · no page, no network</span></code></pre>
+        <ul class="px-points">
+          <li><b>Written once, tested.</b> The ordering rules are one small file with 14 automated checks: every province has a rule, the minimum is inclusive at exactly R5 000, one rand under is refused with the exact shortfall, and negative or junk quantities never reduce a total.</li>
+          <li><b>No surprises.</b> The customer sees the total before anything is sent.</li>
+        </ul>
       </div>
     </section>
 
