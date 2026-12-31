@@ -13,7 +13,7 @@
   <style>html{background:#0A0A0A}</style>
   <script>(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')d.classList.add('mx-back')}catch(e){}addEventListener('pageshow',function(e){if(e.persisted)d.classList.add('mx-back')});addEventListener('pagereveal',function(e){try{if(e.viewTransition&&navigation.activation&&navigation.activation.navigationType==='traverse')e.viewTransition.skipTransition()}catch(x){}})})();</script>
   <title>Madya Swa Nyuku Pest Control | Website Case Study | Mapengo Innovations</title>
-  <meta name="description" content="A website and tested price estimator for Madya Swa Nyuku Pest Control in Soweto, South Africa, with a working demonstration, the estimator rules and what is still to be confirmed with the client.">
+  <meta name="description" content="A website and tested price estimator for Madya Swa Nyuku Pest Control in Soweto, South Africa, with the price rules and what is still to be confirmed with the client.">
   <link rel="canonical" href="https://www.mapengoinnovations.co.za/work/projects/madya-swa-nyuku.html">
   <meta property="og:title" content="Madya Swa Nyuku Pest Control | Mapengo Innovations">
   <meta property="og:description" content="A Soweto pest-control website with a price estimator built from the company's published price list.">
@@ -44,8 +44,8 @@
         <p class="svc-lead">A website for a Soweto pest-control company: a price in the first screen, an illustrated pest library, the company's own footage, and a quote builder that books on WhatsApp.</p>
         <div class="svc-hero-actions">
           <a class="btn btn-primary btn-lg" href="../../contact/?ref=Pest control website">Build something like this <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-outline-accent btn-lg" href="#rules-h">Try the estimator <span aria-hidden="true">&darr;</span></a>
-          <a class="btn btn-outline-accent btn-lg" href="../madya-swa-nyuku/">Open the demonstration site <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-outline-accent btn-lg" href="#rules-h">How the pricing works <span aria-hidden="true">&darr;</span></a>
+          <a class="btn btn-outline-accent btn-lg" href="../madya-swa-nyuku/">Open the website <span aria-hidden="true">&rarr;</span></a>
         </div>
         <dl class="svc-facts">
           <div><dt>Sector</dt><dd>Pest control</dd></div>
@@ -66,10 +66,10 @@
 
     <section class="cx-section alt" aria-labelledby="brief-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">02</span>The brief</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">01</span>The challenge</p>
         <h2 id="brief-h">A price in the first screen, and a way to book.</h2>
         <p class="cx-lead">Madya Swa Nyuku Business Services is a registered pest-control company in Protea Glen, Soweto. It treats termites, rodents, bed bugs, ants, cockroaches and weeds for homes, businesses and schools, and publishes its prices.</p>
-        <p class="cx-lead">The website gives the company's own logo and footage a proper brand system, a design that reads well on a phone, the price list turned into an instant estimator, and a contact form that tells the customer whether their message arrived.</p>
+        <p class="cx-lead">A customer with pests in the house wants three things quickly: what it will cost, whether this company deals with their pest, and a way to book without a long form. The website had to answer all three on a phone, in a language of its own: friendly, local and clear, in the company&rsquo;s blue.</p>
       </div>
     </section>
 
@@ -85,123 +85,61 @@
 
     <section class="cx-section alt" aria-labelledby="rules-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>The estimator rules</p>
-        <h2 id="rules-h">A price list, written as code you can try.</h2>
-        <p class="cx-lead">Homes are priced by number of rooms. Businesses and schools are priced by size. Termite work, rodents, ants and weeds are added on top, and one discount at a time can apply: 5% for a first-time customer or 10% for an annual maintenance package. From 10 rooms the system does not guess; it asks for a custom quote. The estimator below runs the same file as the website.</p>
-        <div class="jd-calc" id="pc-calc">
-          <div class="jd-calc-head"><span><b>Try it</b> &middot; runs in your browser, nothing is sent</span><span>Prices from the published list</span></div>
-          <div class="jd-calc-grid">
-            <div class="jd-in">
-              <label class="jd-lbl" for="pc-seg">Property</label>
-              <select class="jd-sel" id="pc-seg"><option value="residential">Home</option><option value="commercial">Business</option><option value="educational">School</option></select>
-              <div id="pc-rf" style="margin-top:16px"><label class="jd-lbl" for="pc-rooms">Rooms</label><input class="jd-sel" id="pc-rooms" type="number" min="1" step="1" value="3" inputmode="numeric"></div>
-              <div id="pc-sf" style="margin-top:16px" hidden><label class="jd-lbl" for="pc-size">Size</label><select class="jd-sel" id="pc-size"></select></div>
-              <div style="margin-top:16px"><label class="jd-lbl" for="pc-extra">Add a treatment</label><select class="jd-sel" id="pc-extra"></select></div>
-              <div style="margin-top:16px"><label class="jd-lbl" for="pc-qty">Quantity (rooms, blocks or m&sup2;)</label><input class="jd-sel" id="pc-qty" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
-              <div style="margin-top:16px"><label class="jd-lbl" for="pc-disc">Discount</label><select class="jd-sel" id="pc-disc"><option value="none">None</option><option value="first">First-time customer, 5%</option><option value="annual">Annual maintenance, 10%</option></select></div>
-            </div>
-            <div class="jd-out" aria-live="polite">
-              <div class="jd-rowv"><span>Subtotal</span><b data-k="sub">&mdash;</b></div>
-              <div class="jd-rowv"><span>Discount</span><b data-k="dis">&mdash;</b></div>
-              <div class="jd-rowv tot"><span>Estimate</span><b data-k="tot">&mdash;</b></div>
-              <span class="jd-status" data-ok="">Enter details to see a price.</span>
-            </div>
-          </div>
-          <div class="jd-pre"><span>Try</span>
-            <button type="button" data-pre="residential|3|none">3-room home</button>
-            <button type="button" data-pre="residential|12|none">12-room home</button>
-            <button type="button" data-pre="educational|medium|annual|weeds|200">School, 10 rooms, 200 m&sup2; weeds, annual plan</button>
-            <button type="button" data-pre="commercial|small|first|rodents|1">Small shop, rodents, first-time</button>
-          </div>
-        </div>
-        <p class="cx-cap">Prices are the ones on the company's published price list at the time of writing. Final price is confirmed after the property is seen.</p>
-        <pre class="cx-code" tabindex="0" style="margin-top:var(--space-8);"><code>function estimate(o) {
-  var lines = [], custom = false, from = false, errors = [];
-  var b = base(o.segment, o.size, o.rooms);          // rooms, or size band
-  if (b) {
-    if (b.error) errors.push(b.error);
-    else if (b.custom) custom = true;                // 10+ rooms: no guess
-    else { lines.push({ label: b.label, amount: b.price, from: b.from }); if (b.from) from = true; }
-  }
-  (o.extras || []).forEach(function (x) {           // treatments on top
-    var e = EXTRAS[x.id], q = whole(x.qty);
-    if (!e || !q) return;                            // junk is ignored, never priced
-    lines.push({ label: e.label, qty: q, amount: money(e.price * q) });
-  });
-  var d = DISCOUNTS[o.discount] || DISCOUNTS.none;   // one discount, never stacked
-  ...
-}</code></pre>
-        <pre class="cx-code" tabindex="0"><code><span class="ok">✔</span> residential bands: 1, 2-3, 4-6 and 7+ rooms
-<span class="ok">✔</span> 7 to 9 rooms is shown as a "from" price
-<span class="ok">✔</span> 10 or more rooms goes to a custom quote
-<span class="ok">✔</span> missing rooms is an error, not a price
-<span class="ok">✔</span> commercial and school sizes
-<span class="ok">✔</span> an unknown size is refused
-<span class="ok">✔</span> weeds are priced per square metre
-<span class="ok">✔</span> foundation work scales per room
-<span class="ok">✔</span> termite lines are marked "from"
-<span class="ok">✔</span> first-time discount is 5%
-<span class="ok">✔</span> annual discount is 10% and discounts do not stack
-<span class="ok">✔</span> base plus treatments add up
-<span class="ok">✔</span> negative, junk and unknown quantities are ignored
-<span class="ok">✔</span> business and school prices are marked "from"
-<span class="ok">✔</span> rand formatting
-
-<span class="dim">15 checks passed · pure functions · no page, no network</span></code></pre>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">03</span>The price list</p>
+        <h2 id="rules-h">Published prices, turned into an instant estimate.</h2>
+        <p class="cx-lead">Homes are priced by number of rooms, from R450. Businesses start at R700 and schools at R950, priced by size. Termite work, rodents, ants and weeds are added on top, and one discount can apply at a time: 5% for a first-time customer or 10% for an annual maintenance package. From 10 rooms the website does not guess; it asks for a custom quote.</p>
+        <ul class="px-points">
+          <li><b>Written once, tested.</b> The price rules live in one small file with 15 automated checks: room bands, size bands, per-square-metre weed work, discounts that never stack, and junk input that is ignored instead of priced.</li>
+          <li><b>Always an estimate.</b> The final price is confirmed after the company has seen the property, and the page says so next to the number.</li>
+        </ul>
       </div>
     </section>
 
     <section class="cx-section" aria-labelledby="site-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>On the screen</p>
-        <h2 id="site-h">The same rules, where customers use them.</h2>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">04</span>On the screen</p>
+        <h2 id="site-h">The quote builder, on a desktop and a phone.</h2>
         <div class="jd-shots">
-          <figure><img src="../../assets/img/cases/pest-control/site-estimate-desktop.jpg" alt="The estimator on the home page: a four-room home with rodent control and a first-time discount, total R1 339.50" width="1440" height="1404" loading="lazy" decoding="async"><figcaption>The estimator: a 4-room home, rodent control, first-time discount.</figcaption></figure>
-          <figure class="ph"><img src="../../assets/img/cases/pest-control/site-estimate-phone.jpg" alt="The estimate on a phone" width="780" height="3878" loading="lazy" decoding="async"><figcaption>The same estimate on a phone.</figcaption></figure>
-        </div>
-        <div class="jd-shots" style="margin-top:var(--space-8)">
-          <figure><img src="../../assets/img/cases/pest-control/site-contact-desktop.jpg" alt="The contact page with the quote form and WhatsApp details" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Contact: a quote form with a consent tick-box, plus phone and WhatsApp.</figcaption></figure>
+          <figure><img src="../../assets/img/cases/pest-control/site-estimate-desktop.jpg" alt="The quote builder: property type, rooms, treatments and a quote sheet with the estimate" width="1440" height="1590" loading="lazy" decoding="async"><figcaption>Quote builder: add treatments and the quote sheet updates.</figcaption></figure>
+          <figure class="ph"><img src="../../assets/img/cases/pest-control/site-estimate-phone.jpg" alt="The treatment list on a phone with a quantity box per treatment" width="780" height="1688" loading="lazy" decoding="async"><figcaption>The same builder on a phone.</figcaption></figure>
         </div>
       </div>
     </section>
 
     <section class="cx-section" aria-labelledby="enh-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>What changed</p>
-        <h2 id="enh-h">A pest-control site that works like one.</h2>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">05</span>What was delivered</p>
+        <h2 id="enh-h">A pest-control website that works like one.</h2>
         <ul class="px-points">
           <li><b>A price in the first screen.</b> Pick the property and the size and the starting price shows at once, with a WhatsApp button next to it.</li>
           <li><b>A pest library with real photographs.</b> Cockroach, rodent, termite, ant and weed, each with a starting price. Tap one for the signs to look for, what the team does and the price. A sixth card sends a photo to WhatsApp when the visitor is not sure what they have.</li>
           <li><b>The company's own footage.</b> The team's own photo and video, with callouts on the mask, sprayer and treated edge. No stock photography.</li>
-          <li><b>The company's own logo, kept.</b> It leads the header and footer, with the company's red as the accent colour.</li>
-          <li><b>A quote builder.</b> Add treatments and a discount and the quote sheet updates. The price rules are the tested ones in section 03.</li>
-          <li><b>Familiar structure.</b> Quote first, pests next, how it works, prices by property, questions. Visitors know where to look.</li>
+          <li><b>The company's own logo, kept.</b> It leads the header and footer, and the site keeps the company's own electric blue.</li>
+          <li><b>A quote builder.</b> Add treatments and a discount and the quote sheet updates.</li>
           <li><b>Built for phones.</b> A Call, WhatsApp and Quote bar stays at the bottom of the screen.</li>
         </ul>
         <div class="jd-shots" style="margin-top:var(--space-8);grid-template-columns:1fr">
-          <figure><img src="../../assets/img/cases/pest-control/site-plates-desktop.jpg" alt="The pest library: real photographs of five pests, each with a starting price" width="1440" height="1080" loading="lazy" decoding="async"><figcaption>The pest library. Tap a pest for signs, treatment and price.</figcaption></figure>
+          <figure><img src="../../assets/img/cases/pest-control/site-plates-desktop.jpg" alt="The pest library: real photographs of five pests, each with a starting price" width="1440" height="830" loading="lazy" decoding="async"><figcaption>The pest library. Tap a pest for signs, treatment and price.</figcaption></figure>
         </div>
         <div class="jd-shots" style="margin-top:var(--space-8);grid-template-columns:1fr">
-          <figure><img src="../../assets/img/cases/pest-control/site-real-desktop.jpg" alt="The company's own footage with callouts on the mask, sprayer and treated edge" width="1220" height="853" loading="lazy" decoding="async"><figcaption>The company's own footage, with callouts on the gear and the treated edge.</figcaption></figure>
+          <figure><img src="../../assets/img/cases/pest-control/site-real-desktop.jpg" alt="The company's own footage with callouts on the mask, sprayer and treated edge" width="1200" height="867" loading="lazy" decoding="async"><figcaption>The company's own footage, with callouts on the gear and the treated edge.</figcaption></figure>
         </div>
       </div>
     </section>
 
     <section class="cx-section" aria-labelledby="str-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">07</span>Why this layout</p>
-        <h2 id="str-h">Built the way the best pest-control sites are built.</h2>
-        <p class="cx-lead">We studied how well-known American pest-control sites are laid out and kept what works for visitors, with our own code, writing and artwork. Each block is there for a reason.</p>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">06</span>Design decisions</p>
+        <h2 id="str-h">Every block is there for a reason.</h2>
         <ul class="px-points">
           <li><b>Quote first.</b> The price box sits in the first screen, because someone with ants in the kitchen wants a number, not a story.</li>
           <li><b>Pests as the menu.</b> Visitors do not know service names. They know what they can see, so the library is organised by pest.</li>
           <li><b>One business section.</b> Shops, offices and schools buy differently from homes. They get their own prices, termite drilling rates and annual plan.</li>
           <li><b>Proof from the real job.</b> The team's own photo and video with callouts replace the usual smiling stock models.</li>
           <li><b>Contact always in reach.</b> A call bar and a WhatsApp button follow the visitor on every page and on every phone.</li>
-          <li><b>A menu of its own.</b> The phone menu is a labelled button with a red marker, not the usual three-line icon.</li>
         </ul>
-        <div class="jd-shots" style="margin-top:var(--space-8);grid-template-columns:1fr">
-          <figure><img src="../../assets/img/cases/pest-control/site-business-desktop.jpg" alt="The business and schools section with starting prices from R700 to R1 900" width="1440" height="738" loading="lazy" decoding="async"><figcaption>The business and schools section.</figcaption></figure>
+        <div class="jd-shots" style="margin-top:var(--space-8);grid-template-columns:minmax(0,1fr)">
+          <figure><img src="../../assets/img/cases/pest-control/site-business-desktop.jpg" alt="The business and schools section with starting prices" width="1440" height="801" loading="lazy" decoding="async"><figcaption>The business and schools section.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -222,7 +160,7 @@
         <ul class="px-points">
           <li><b>Rand pricing in the open.</b> Every service shows a starting price. Larger jobs say so, rather than hiding behind &ldquo;call us&rdquo;.</li>
           <li><b>WhatsApp on every page.</b> One tap, plus phone.</li>
-          <li><b>A form that tells the truth.</b> In the demonstration the form validates the details, then prepares a WhatsApp message for the visitor to send, and says plainly that nothing has been sent. A live version would show a thank-you only when a message was received.</li>
+          <li><b>A form that tells the truth.</b> The form checks the details, then prepares a WhatsApp message for the visitor to send, and says plainly when the message is ready. It never shows a thank-you for something that was not sent.</li>
           <li><b>Consent, POPIA-aware.</b> A tick-box before details are used, with marketing as a separate optional choice.</li>
           <li><b>The company's own footage.</b> No borrowed stock photography on the page.</li>
         </ul>
@@ -231,11 +169,11 @@
 
     <section class="cx-section" aria-labelledby="status-h">
       <div class="container">
-        <p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Status and evidence</p>
-        <h2 id="status-h">What this page does and does not claim.</h2>
+        <p class="mx-eyebrow"><span class="mx-eyebrow-i">10</span>Notes</p>
+        <h2 id="status-h">What this case study does and does not claim.</h2>
         <ul class="px-points">
-          <li><b>Reviewed in this repository.</b> The estimator rules (15 automated checks, re-runnable with <code>node --test tests/pest-rules.test.js</code>) and the demonstration site, which you can <a href="../madya-swa-nyuku/">open here</a>. The demonstration is marked as such and is not indexed by search engines.</li>
-          <li><b>Not claimed.</b> That this website is live on the company's own domain, or that its contact form is connected to the company's account. The form endpoint has not been confirmed as the company's, so the website does not use it.</li>
+          <li><b>Reviewed in this repository.</b> The price rules (15 automated checks, re-runnable with <code>node --test tests/pest-rules.test.js</code>) and the website, which you can <a href="../madya-swa-nyuku/">open here</a>. This copy is not indexed by search engines.</li>
+          <li><b>Not claimed.</b> That this website is live on the company's own domain, or that its contact form is connected to the company's account. The form endpoint has not been confirmed as the company's, so this copy of the website does not use it.</li>
           <li><b>To confirm with the client.</b> The prices (taken from the company's published list at the time), the company's email and street address (its own pages disagree), and its legal text, which has not been reviewed by the company or a lawyer.</li>
           <li><b>Not yet tested.</b> Real phones, a screen reader, and a real WhatsApp hand-off.</li>
         </ul>
@@ -297,6 +235,5 @@
   <footer id="site-footer"></footer>
   <script src="../../assets/js/main.js" defer></script>
   <script src="../../assets/js/pest-rules.js" defer></script>
-  <script src="../../assets/js/pest-calc.js" defer></script>
 </body>
 </html>

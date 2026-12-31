@@ -33,3 +33,7 @@ Real phones, screen reader, production, the order-paint page, blog and legal pag
 2. Confirm the testimonial, project count and years of experience before they appear.
 3. Decide whether this site should be handed to the client for their own domain (that is a change in the client's own repository).
 4. Share the Crime Solution and Kutlwano screens or code to audit them properly.
+
+## Update (final-site pass)
+
+The site now reads as the final public website: no banner, no credit line, no sample wording. Header logo resized, hero fits the viewport at 1440, 1280, 1024, 768, 390, 360 and 320 px. Added order-paint, privacy and terms pages in the same UI (the old external pages are no longer linked). The case study no longer embeds the calculator.

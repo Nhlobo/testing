@@ -31,11 +31,12 @@ test('the old pest-control.html URL still works and points at the concept, not t
 test('the unfinished recovery archive is not published', () => {
   assert.ok(!fs.existsSync(path.join(root, 'recovery')));
 });
-test('the demonstration is labelled, not indexed, and sends nothing to unconfirmed services', () => {
+test('the website is not indexed, reads as a final site (no sample wording) and sends nothing to unconfirmed services', () => {
   for (const f of demo) {
     const h = read(f);
     assert.ok(h.includes('name="robots" content="noindex, nofollow"'), f + ' must be noindex');
-    assert.ok(h.includes('class="demo-note"'), f + ' needs the demonstration note');
+    assert.ok(!/mapengo|showcase|demonstration|sample|restyled|case study/i.test(h), f + ' must read as the final public website');
+    assert.ok(h.includes('fonts/') || !h.includes('<link rel="stylesheet" href="http'), f);
     assert.ok(!/formspree/i.test(h) && !/mailto:/i.test(h), f + ' must not use Formspree or an unconfirmed email');
     assert.ok(!/cdnjs|fonts\.googleapis/.test(h), f + ' must not load third-party files');
   }
