@@ -18,7 +18,7 @@
     t.forEach(function(el){el.classList.add('rvx');io.observe(el);});}
   var lb=document.getElementById('lb'),g=document.getElementById('ggrid');
   if(lb&&g&&lb.showModal){var li=document.getElementById('lbi'),lc=document.getElementById('lbc'),last=null;
-    var open=function(f){var im=f.querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=f.querySelector('figcaption').textContent;last=f;lb.showModal();};
+    var open=function(f){var im=f.querySelector('img');li.src=im.currentSrc||im.src;li.alt=im.alt;lc.textContent=f.querySelector('figcaption').textContent;last=f;lb.showModal();};
     g.querySelectorAll('figure').forEach(function(f){f.addEventListener('click',function(){open(f);});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f);}});});
     lb.querySelector('.lbx').addEventListener('click',function(){lb.close();});
     lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
