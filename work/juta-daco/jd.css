@@ -209,7 +209,7 @@ details p{padding:0 48px 22px 0;color:var(--steel);max-width:44em}
 .o-note{margin-top:20px;color:var(--steel);font-size:.9rem;max-width:40em}
 @media (max-width:520px){.o-items li{grid-template-columns:72px minmax(0,1fr);gap:12px}.o-pic{width:72px;height:72px}.o-items .o-step{grid-column:1/-1;justify-self:start}}
 @media (max-width:900px){.o-grid{grid-template-columns:minmax(0,1fr)}.o-sum{position:static}.legal{padding-bottom:56px}}
-/* Phase 5.8 */
+/* Hero mosaic, quote steps, trade chips, photo viewer and mobile action bar */
 .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.1fr 1fr;gap:6px;background:var(--ink)}
 .mosaic figure{position:relative;margin:0;overflow:hidden;min-height:0;background:var(--steel)}
 .mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
