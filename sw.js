@@ -12,7 +12,7 @@
  *    online. A fresher copy kept from a visit always wins over the install-time copy.
  *  - Never intercepted: non-GET requests (form posts), cross-origin requests, Range and media requests.
  */
-const VERSION = 'v16';
+const VERSION = 'v17';
 const SHELL = 'mapengo-shell-' + VERSION;
 const PAGES = 'mapengo-pages-' + VERSION;
 const ASSETS = 'mapengo-assets-' + VERSION;

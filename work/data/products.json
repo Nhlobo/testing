@@ -139,7 +139,59 @@
           "Model access behind a service boundary so providers can be replaced"
         ]
       ],
-      "screenshots": [],
+      "screenshots": [
+        {
+          "id": "s1",
+          "title": "Review workbench",
+          "caption": "A document beside its extracted fields, each with a confidence score. Values below the confidence floor are highlighted so a person checks them before anything is posted.",
+          "alt": "Enterprise AI & Intelligent Automation Platform, concept screen: Review workbench",
+          "desktop": {
+            "1280": "assets/img/products/ai-automation-platform/s1-desktop-1280.webp",
+            "2560": "assets/img/products/ai-automation-platform/s1-desktop-2560.webp",
+            "master": "assets/img/products/ai-automation-platform/s1-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s2",
+          "title": "Workflow canvas",
+          "caption": "Routing rules drawn as a flow. The approval limit, in rand, is a step setting that decides which documents post automatically and which go to a person.",
+          "alt": "Enterprise AI & Intelligent Automation Platform, concept screen: Workflow canvas",
+          "desktop": {
+            "1280": "assets/img/products/ai-automation-platform/s2-desktop-1280.webp",
+            "2560": "assets/img/products/ai-automation-platform/s2-desktop-2560.webp",
+            "master": "assets/img/products/ai-automation-platform/s2-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s3",
+          "title": "Exceptions",
+          "caption": "Items the automation will not decide, each with an owner, an age and an assign or resolve action.",
+          "alt": "Enterprise AI & Intelligent Automation Platform, concept screen: Exceptions",
+          "desktop": {
+            "1280": "assets/img/products/ai-automation-platform/s3-desktop-1280.webp",
+            "2560": "assets/img/products/ai-automation-platform/s3-desktop-2560.webp",
+            "master": "assets/img/products/ai-automation-platform/s3-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "m1",
+          "title": "On a phone",
+          "caption": "The same concept on a phone.",
+          "alt": "Enterprise AI & Intelligent Automation Platform, concept on a phone",
+          "mobile": {
+            "780": "assets/img/products/ai-automation-platform/s1-mobile-780.webp",
+            "1170": "assets/img/products/ai-automation-platform/s1-mobile-1170.webp",
+            "width": 780,
+            "height": 1688
+          }
+        }
+      ],
       "stack": null,
       "caseStudy": null,
       "sa": "Many South African finance and admin teams still process invoices, claims and forms by hand across email and WhatsApp. Documents arrive in many formats, in English and other languages, and often as phone photos. The design accepts that reality and keeps rand amounts, VAT and local document types first-class.",
@@ -265,7 +317,59 @@
           "Read-optimised views for dashboards and exports"
         ]
       ],
-      "screenshots": [],
+      "screenshots": [
+        {
+          "id": "s1",
+          "title": "Purchase order record",
+          "caption": "One order followed from requisition to payment, with lines, goods received, approvals, linked records and an audit trail.",
+          "alt": "ERP & Business Operations Platform, concept screen: Purchase order record",
+          "desktop": {
+            "1280": "assets/img/products/erp-operations-platform/s1-desktop-1280.webp",
+            "2560": "assets/img/products/erp-operations-platform/s1-desktop-2560.webp",
+            "master": "assets/img/products/erp-operations-platform/s1-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s2",
+          "title": "Inventory",
+          "caption": "Stock on hand by location with minimum levels, reorder flags and the movement history behind each change.",
+          "alt": "ERP & Business Operations Platform, concept screen: Inventory",
+          "desktop": {
+            "1280": "assets/img/products/erp-operations-platform/s2-desktop-1280.webp",
+            "2560": "assets/img/products/erp-operations-platform/s2-desktop-2560.webp",
+            "master": "assets/img/products/erp-operations-platform/s2-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s3",
+          "title": "Requisitions",
+          "caption": "Purchase requests with department, requester, amount and approval status, filterable by status and department.",
+          "alt": "ERP & Business Operations Platform, concept screen: Requisitions",
+          "desktop": {
+            "1280": "assets/img/products/erp-operations-platform/s3-desktop-1280.webp",
+            "2560": "assets/img/products/erp-operations-platform/s3-desktop-2560.webp",
+            "master": "assets/img/products/erp-operations-platform/s3-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "m1",
+          "title": "On a phone",
+          "caption": "The same concept on a phone.",
+          "alt": "ERP & Business Operations Platform, concept on a phone",
+          "mobile": {
+            "780": "assets/img/products/erp-operations-platform/s1-mobile-780.webp",
+            "1170": "assets/img/products/erp-operations-platform/s1-mobile-1170.webp",
+            "width": 780,
+            "height": 1688
+          }
+        }
+      ],
       "stack": null,
       "caseStudy": null,
       "sa": "Small and medium businesses here often run on spreadsheets and an accounting package. The platform is designed around South African needs: VAT-aware purchasing, supplier details such as CIPC and tax numbers, BBBEE documentation on supplier records, and approval flows that match how owner-managed firms actually sign off.",
@@ -390,7 +494,59 @@
           "Relational store for identities and roles; append-only event store"
         ]
       ],
-      "screenshots": [],
+      "screenshots": [
+        {
+          "id": "s1",
+          "title": "Investigation workspace",
+          "caption": "An open investigation with the device, user and resource it involves, a timeline of events, and response actions recorded in the audit trail.",
+          "alt": "Cybersecurity & Digital Trust Platform, concept screen: Investigation workspace",
+          "desktop": {
+            "1280": "assets/img/products/security-digital-trust-platform/s1-desktop-1280.webp",
+            "2560": "assets/img/products/security-digital-trust-platform/s1-desktop-2560.webp",
+            "master": "assets/img/products/security-digital-trust-platform/s1-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s2",
+          "title": "Roles and permissions",
+          "caption": "A permission matrix that shows which roles can view, edit, approve, export and manage.",
+          "alt": "Cybersecurity & Digital Trust Platform, concept screen: Roles and permissions",
+          "desktop": {
+            "1280": "assets/img/products/security-digital-trust-platform/s2-desktop-1280.webp",
+            "2560": "assets/img/products/security-digital-trust-platform/s2-desktop-2560.webp",
+            "master": "assets/img/products/security-digital-trust-platform/s2-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s3",
+          "title": "Events and audit trail",
+          "caption": "Authentication and administration events with user, source, location and risk, filterable and kept as a record.",
+          "alt": "Cybersecurity & Digital Trust Platform, concept screen: Events and audit trail",
+          "desktop": {
+            "1280": "assets/img/products/security-digital-trust-platform/s3-desktop-1280.webp",
+            "2560": "assets/img/products/security-digital-trust-platform/s3-desktop-2560.webp",
+            "master": "assets/img/products/security-digital-trust-platform/s3-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "m1",
+          "title": "On a phone",
+          "caption": "The same concept on a phone.",
+          "alt": "Cybersecurity & Digital Trust Platform, concept on a phone",
+          "mobile": {
+            "780": "assets/img/products/security-digital-trust-platform/s1-mobile-780.webp",
+            "1170": "assets/img/products/security-digital-trust-platform/s1-mobile-1170.webp",
+            "width": 780,
+            "height": 1688
+          }
+        }
+      ],
       "stack": null,
       "caseStudy": null,
       "sa": "POPIA places clear duties on organisations that hold personal information. The platform is designed to help answer the practical questions that follow: who can see personal data, who changed it, and how quickly an unusual access is noticed.",
@@ -514,7 +670,59 @@
           "Documented statistical methods with stated assumptions"
         ]
       ],
-      "screenshots": [],
+      "screenshots": [
+        {
+          "id": "s1",
+          "title": "Scenario report",
+          "caption": "Sliders for price, volume and cost change, with every figure and the chart recalculated. The scenario is a dashed line against the baseline, in rand millions.",
+          "alt": "Business Intelligence & Predictive Analytics Platform, concept screen: Scenario report",
+          "desktop": {
+            "1280": "assets/img/products/business-intelligence-platform/s1-desktop-1280.webp",
+            "2560": "assets/img/products/business-intelligence-platform/s1-desktop-2560.webp",
+            "master": "assets/img/products/business-intelligence-platform/s1-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s2",
+          "title": "Lineage and quality",
+          "caption": "Where each figure comes from, how it is loaded and validated, and which sources are stale.",
+          "alt": "Business Intelligence & Predictive Analytics Platform, concept screen: Lineage and quality",
+          "desktop": {
+            "1280": "assets/img/products/business-intelligence-platform/s2-desktop-1280.webp",
+            "2560": "assets/img/products/business-intelligence-platform/s2-desktop-2560.webp",
+            "master": "assets/img/products/business-intelligence-platform/s2-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s3",
+          "title": "Forecast",
+          "caption": "Forecast months are labelled as forecasts, set against the same month last year, with a low to high range and the method stated.",
+          "alt": "Business Intelligence & Predictive Analytics Platform, concept screen: Forecast",
+          "desktop": {
+            "1280": "assets/img/products/business-intelligence-platform/s3-desktop-1280.webp",
+            "2560": "assets/img/products/business-intelligence-platform/s3-desktop-2560.webp",
+            "master": "assets/img/products/business-intelligence-platform/s3-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "m1",
+          "title": "On a phone",
+          "caption": "The same concept on a phone.",
+          "alt": "Business Intelligence & Predictive Analytics Platform, concept on a phone",
+          "mobile": {
+            "780": "assets/img/products/business-intelligence-platform/s1-mobile-780.webp",
+            "1170": "assets/img/products/business-intelligence-platform/s1-mobile-1170.webp",
+            "width": 780,
+            "height": 1688
+          }
+        }
+      ],
       "stack": null,
       "caseStudy": null,
       "sa": "Many South African businesses report in rand, across provinces, with seasonal swings such as December trading and school terms. The design treats rand values, regional splits and local calendars as standard, and states the limits of any forecast.",
@@ -639,7 +847,59 @@
           "Relational database with time-series storage for readings"
         ]
       ],
-      "screenshots": [],
+      "screenshots": [
+        {
+          "id": "s1",
+          "title": "Site layout",
+          "caption": "A schematic site with equipment status. Selecting an asset opens its inspection checklist and history, and a failed check leads to a work order.",
+          "alt": "Industrial, Mining & Supply Chain Management Platform, concept screen: Site layout",
+          "desktop": {
+            "1280": "assets/img/products/industrial-supply-chain-platform/s1-desktop-1280.webp",
+            "2560": "assets/img/products/industrial-supply-chain-platform/s1-desktop-2560.webp",
+            "master": "assets/img/products/industrial-supply-chain-platform/s1-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s2",
+          "title": "Maintenance calendar",
+          "caption": "Planned maintenance for the week by crew and asset.",
+          "alt": "Industrial, Mining & Supply Chain Management Platform, concept screen: Maintenance calendar",
+          "desktop": {
+            "1280": "assets/img/products/industrial-supply-chain-platform/s2-desktop-1280.webp",
+            "2560": "assets/img/products/industrial-supply-chain-platform/s2-desktop-2560.webp",
+            "master": "assets/img/products/industrial-supply-chain-platform/s2-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s3",
+          "title": "Asset register",
+          "caption": "Assets with class, site, condition, criticality, run hours and next preventive maintenance date.",
+          "alt": "Industrial, Mining & Supply Chain Management Platform, concept screen: Asset register",
+          "desktop": {
+            "1280": "assets/img/products/industrial-supply-chain-platform/s3-desktop-1280.webp",
+            "2560": "assets/img/products/industrial-supply-chain-platform/s3-desktop-2560.webp",
+            "master": "assets/img/products/industrial-supply-chain-platform/s3-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "m1",
+          "title": "On a phone",
+          "caption": "The same concept on a phone.",
+          "alt": "Industrial, Mining & Supply Chain Management Platform, concept on a phone",
+          "mobile": {
+            "780": "assets/img/products/industrial-supply-chain-platform/s1-mobile-780.webp",
+            "1170": "assets/img/products/industrial-supply-chain-platform/s1-mobile-1170.webp",
+            "width": 780,
+            "height": 1688
+          }
+        }
+      ],
       "stack": null,
       "caseStudy": null,
       "sa": "Mining, manufacturing and logistics operators here work across remote sites with patchy connectivity, long supply routes and strict safety and compliance duties. The design favours offline-tolerant capture on mobile devices and complete maintenance history.",
@@ -764,7 +1024,59 @@
           "Rule-based matching with manual review queue"
         ]
       ],
-      "screenshots": [],
+      "screenshots": [
+        {
+          "id": "s1",
+          "title": "Ledger",
+          "caption": "A double-entry ledger with debits, credits and a running balance. Marked as a test environment with synthetic transactions.",
+          "alt": "Financial Technology & Payment Management Platform, concept screen: Ledger",
+          "desktop": {
+            "1280": "assets/img/products/fintech-payment-platform/s1-desktop-1280.webp",
+            "2560": "assets/img/products/fintech-payment-platform/s1-desktop-2560.webp",
+            "master": "assets/img/products/fintech-payment-platform/s1-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s2",
+          "title": "Reconciliation",
+          "caption": "Bank statement lines beside ledger entries. Matching with a variance creates an exception for review.",
+          "alt": "Financial Technology & Payment Management Platform, concept screen: Reconciliation",
+          "desktop": {
+            "1280": "assets/img/products/fintech-payment-platform/s2-desktop-1280.webp",
+            "2560": "assets/img/products/fintech-payment-platform/s2-desktop-2560.webp",
+            "master": "assets/img/products/fintech-payment-platform/s2-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s3",
+          "title": "Settlement calendar",
+          "caption": "Settlement batches by business day and their status.",
+          "alt": "Financial Technology & Payment Management Platform, concept screen: Settlement calendar",
+          "desktop": {
+            "1280": "assets/img/products/fintech-payment-platform/s3-desktop-1280.webp",
+            "2560": "assets/img/products/fintech-payment-platform/s3-desktop-2560.webp",
+            "master": "assets/img/products/fintech-payment-platform/s3-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "m1",
+          "title": "On a phone",
+          "caption": "The same concept on a phone.",
+          "alt": "Financial Technology & Payment Management Platform, concept on a phone",
+          "mobile": {
+            "780": "assets/img/products/fintech-payment-platform/s1-mobile-780.webp",
+            "1170": "assets/img/products/fintech-payment-platform/s1-mobile-1170.webp",
+            "width": 780,
+            "height": 1688
+          }
+        }
+      ],
       "stack": null,
       "caseStudy": null,
       "sa": "South African businesses rely on EFT, card and instant payments, and reconcile against several bank statements. The design handles rand amounts, bank statement formats and local payment providers, and is built for provider test environments first.",
@@ -889,7 +1201,59 @@
           "Role and purpose-based permission model with access logging"
         ]
       ],
-      "screenshots": [],
+      "screenshots": [
+        {
+          "id": "s1",
+          "title": "Appointment calendar",
+          "caption": "A week of appointments by practitioner, using synthetic patient identifiers only.",
+          "alt": "Healthcare & Medical Technology Platform, concept screen: Appointment calendar",
+          "desktop": {
+            "1280": "assets/img/products/healthcare-administration-platform/s1-desktop-1280.webp",
+            "2560": "assets/img/products/healthcare-administration-platform/s1-desktop-2560.webp",
+            "master": "assets/img/products/healthcare-administration-platform/s1-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s2",
+          "title": "Patients",
+          "caption": "Synthetic patient records with age band, funding, preferred contact and consent status. Visible sections depend on the user role.",
+          "alt": "Healthcare & Medical Technology Platform, concept screen: Patients",
+          "desktop": {
+            "1280": "assets/img/products/healthcare-administration-platform/s2-desktop-1280.webp",
+            "2560": "assets/img/products/healthcare-administration-platform/s2-desktop-2560.webp",
+            "master": "assets/img/products/healthcare-administration-platform/s2-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s3",
+          "title": "Referrals",
+          "caption": "Referrals with the receiving practice and a status that moves from received to booked to completed.",
+          "alt": "Healthcare & Medical Technology Platform, concept screen: Referrals",
+          "desktop": {
+            "1280": "assets/img/products/healthcare-administration-platform/s3-desktop-1280.webp",
+            "2560": "assets/img/products/healthcare-administration-platform/s3-desktop-2560.webp",
+            "master": "assets/img/products/healthcare-administration-platform/s3-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "m1",
+          "title": "On a phone",
+          "caption": "The same concept on a phone.",
+          "alt": "Healthcare & Medical Technology Platform, concept on a phone",
+          "mobile": {
+            "780": "assets/img/products/healthcare-administration-platform/s1-mobile-780.webp",
+            "1170": "assets/img/products/healthcare-administration-platform/s1-mobile-1170.webp",
+            "width": 780,
+            "height": 1688
+          }
+        }
+      ],
       "stack": null,
       "caseStudy": null,
       "sa": "Private practices and clinics in South Africa manage bookings, medical aid details and consent while handling health information, which POPIA treats as special personal information. The design builds in consent records, minimal data and access logging from the start.",
@@ -1014,7 +1378,59 @@
           "Threshold and trend rules with per-site settings"
         ]
       ],
-      "screenshots": [],
+      "screenshots": [
+        {
+          "id": "s1",
+          "title": "Site map",
+          "caption": "A schematic of sites with condition shown by colour. Not a survey map and not drawn to scale.",
+          "alt": "Smart Agriculture, Energy & Infrastructure Platform, concept screen: Site map",
+          "desktop": {
+            "1280": "assets/img/products/agriculture-energy-infrastructure-platform/s1-desktop-1280.webp",
+            "2560": "assets/img/products/agriculture-energy-infrastructure-platform/s1-desktop-2560.webp",
+            "master": "assets/img/products/agriculture-energy-infrastructure-platform/s1-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s2",
+          "title": "Energy and load-shedding",
+          "caption": "A planning scenario showing planned outage hours, backup demand and generator fuel, with the energy sources for a site.",
+          "alt": "Smart Agriculture, Energy & Infrastructure Platform, concept screen: Energy and load-shedding",
+          "desktop": {
+            "1280": "assets/img/products/agriculture-energy-infrastructure-platform/s2-desktop-1280.webp",
+            "2560": "assets/img/products/agriculture-energy-infrastructure-platform/s2-desktop-2560.webp",
+            "master": "assets/img/products/agriculture-energy-infrastructure-platform/s2-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "s3",
+          "title": "Incidents",
+          "caption": "Alerts with severity, site and age, with acknowledge and resolve actions.",
+          "alt": "Smart Agriculture, Energy & Infrastructure Platform, concept screen: Incidents",
+          "desktop": {
+            "1280": "assets/img/products/agriculture-energy-infrastructure-platform/s3-desktop-1280.webp",
+            "2560": "assets/img/products/agriculture-energy-infrastructure-platform/s3-desktop-2560.webp",
+            "master": "assets/img/products/agriculture-energy-infrastructure-platform/s3-desktop-master.webp",
+            "width": 2560,
+            "height": 1600
+          }
+        },
+        {
+          "id": "m1",
+          "title": "On a phone",
+          "caption": "The same concept on a phone.",
+          "alt": "Smart Agriculture, Energy & Infrastructure Platform, concept on a phone",
+          "mobile": {
+            "780": "assets/img/products/agriculture-energy-infrastructure-platform/s1-mobile-780.webp",
+            "1170": "assets/img/products/agriculture-energy-infrastructure-platform/s1-mobile-1170.webp",
+            "width": 780,
+            "height": 1688
+          }
+        }
+      ],
       "stack": null,
       "caseStudy": null,
       "sa": "Farms and facilities face load-shedding, drought and water pressure, often far from reliable connectivity. The design brings pump, borehole, tank and solar or generator readings together, and keeps working with intermittent connections.",

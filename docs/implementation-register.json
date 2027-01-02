@@ -44,7 +44,7 @@
  "products": [
   {
    "name": "ERP Operations Platform",
-   "purpose": "Company product showcase with interactive preview and documentation",
+   "purpose": "Company product showcase with design-concept screens and documentation",
    "category": "Product showcase",
    "users": "Enterprise",
    "route": "/work/products/erp-operations-platform.html",
@@ -54,7 +54,7 @@
   },
   {
    "name": "Business Intelligence Platform",
-   "purpose": "Company product showcase with interactive preview and documentation",
+   "purpose": "Company product showcase with design-concept screens and documentation",
    "category": "Product showcase",
    "users": "Enterprise",
    "route": "/work/products/business-intelligence-platform.html",
@@ -64,7 +64,7 @@
   },
   {
    "name": "AI Automation Platform",
-   "purpose": "Company product showcase with interactive preview and documentation",
+   "purpose": "Company product showcase with design-concept screens and documentation",
    "category": "Product showcase",
    "users": "Enterprise",
    "route": "/work/products/ai-automation-platform.html",
@@ -74,7 +74,7 @@
   },
   {
    "name": "Fintech Payment Platform",
-   "purpose": "Company product showcase with interactive preview and documentation",
+   "purpose": "Company product showcase with design-concept screens and documentation",
    "category": "Product showcase",
    "users": "Enterprise",
    "route": "/work/products/fintech-payment-platform.html",
@@ -84,7 +84,7 @@
   },
   {
    "name": "Security and Digital Trust Platform",
-   "purpose": "Company product showcase with interactive preview and documentation",
+   "purpose": "Company product showcase with design-concept screens and documentation",
    "category": "Product showcase",
    "users": "Enterprise",
    "route": "/work/products/security-digital-trust-platform.html",
@@ -94,7 +94,7 @@
   },
   {
    "name": "Healthcare Administration Platform",
-   "purpose": "Company product showcase with interactive preview and documentation",
+   "purpose": "Company product showcase with design-concept screens and documentation",
    "category": "Product showcase",
    "users": "Enterprise",
    "route": "/work/products/healthcare-administration-platform.html",
@@ -104,7 +104,7 @@
   },
   {
    "name": "Industrial Supply Chain Platform",
-   "purpose": "Company product showcase with interactive preview and documentation",
+   "purpose": "Company product showcase with design-concept screens and documentation",
    "category": "Product showcase",
    "users": "Enterprise",
    "route": "/work/products/industrial-supply-chain-platform.html",
@@ -114,7 +114,7 @@
   },
   {
    "name": "Agriculture, Energy and Infrastructure Platform",
-   "purpose": "Company product showcase with interactive preview and documentation",
+   "purpose": "Company product showcase with design-concept screens and documentation",
    "category": "Product showcase",
    "users": "Enterprise",
    "route": "/work/products/agriculture-energy-infrastructure-platform.html",
