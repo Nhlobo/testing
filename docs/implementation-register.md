@@ -22,14 +22,14 @@ Pest Control and the existing eight product showcases are not duplicated below.
 
 | Name | Purpose | Category | Users | Route | Design direction | Functionality level | Status |
 |---|---|---|---|---|---|---|---|
-| ERP Operations Platform | Company product showcase with interactive preview and documentation | Product showcase | Enterprise | /work/products/erp-operations-platform.html | Existing | Interactive concept with sample data | complete |
-| Business Intelligence Platform | Company product showcase with interactive preview and documentation | Product showcase | Enterprise | /work/products/business-intelligence-platform.html | Existing | Interactive concept with sample data | complete |
-| AI Automation Platform | Company product showcase with interactive preview and documentation | Product showcase | Enterprise | /work/products/ai-automation-platform.html | Existing | Interactive concept with sample data | complete |
-| Fintech Payment Platform | Company product showcase with interactive preview and documentation | Product showcase | Enterprise | /work/products/fintech-payment-platform.html | Existing | Interactive concept with sample data | complete |
-| Security and Digital Trust Platform | Company product showcase with interactive preview and documentation | Product showcase | Enterprise | /work/products/security-digital-trust-platform.html | Existing | Interactive concept with sample data | complete |
-| Healthcare Administration Platform | Company product showcase with interactive preview and documentation | Product showcase | Enterprise | /work/products/healthcare-administration-platform.html | Existing | Interactive concept with sample data | complete |
-| Industrial Supply Chain Platform | Company product showcase with interactive preview and documentation | Product showcase | Enterprise | /work/products/industrial-supply-chain-platform.html | Existing | Interactive concept with sample data | complete |
-| Agriculture, Energy and Infrastructure Platform | Company product showcase with interactive preview and documentation | Product showcase | Enterprise | /work/products/agriculture-energy-infrastructure-platform.html | Existing | Interactive concept with sample data | complete |
+| ERP Operations Platform | Company product showcase with design-concept screens and documentation | Product showcase | Enterprise | /work/products/erp-operations-platform.html | Existing | Interactive concept with sample data | complete |
+| Business Intelligence Platform | Company product showcase with design-concept screens and documentation | Product showcase | Enterprise | /work/products/business-intelligence-platform.html | Existing | Interactive concept with sample data | complete |
+| AI Automation Platform | Company product showcase with design-concept screens and documentation | Product showcase | Enterprise | /work/products/ai-automation-platform.html | Existing | Interactive concept with sample data | complete |
+| Fintech Payment Platform | Company product showcase with design-concept screens and documentation | Product showcase | Enterprise | /work/products/fintech-payment-platform.html | Existing | Interactive concept with sample data | complete |
+| Security and Digital Trust Platform | Company product showcase with design-concept screens and documentation | Product showcase | Enterprise | /work/products/security-digital-trust-platform.html | Existing | Interactive concept with sample data | complete |
+| Healthcare Administration Platform | Company product showcase with design-concept screens and documentation | Product showcase | Enterprise | /work/products/healthcare-administration-platform.html | Existing | Interactive concept with sample data | complete |
+| Industrial Supply Chain Platform | Company product showcase with design-concept screens and documentation | Product showcase | Enterprise | /work/products/industrial-supply-chain-platform.html | Existing | Interactive concept with sample data | complete |
+| Agriculture, Energy and Infrastructure Platform | Company product showcase with design-concept screens and documentation | Product showcase | Enterprise | /work/products/agriculture-energy-infrastructure-platform.html | Existing | Interactive concept with sample data | complete |
 
 ## Existing concept showcases (13)
 

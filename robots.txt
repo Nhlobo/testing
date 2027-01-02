@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /design-concepts/
 
 Sitemap: https://www.mapengoinnovations.co.za/sitemap.xml
