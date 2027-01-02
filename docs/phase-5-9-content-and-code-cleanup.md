@@ -9,7 +9,7 @@ Both buttons open in a new tab with `target="_blank" rel="noopener noreferrer"`.
 | Case study | Destination | Where it comes from |
 |---|---|---|
 | Juta Daco Construction | https://nhlobo.github.io/Juta_Daco_Contruction/ | Published-site badge in the client repository README |
-| Madya Swa Nyuku Pest Control | https://www.madyaswanyuku.com/ | The client repository's own canonical URL, sitemap and robots file |
+| Madya Swa Nyuku Pest Control | https://nhlobo.github.io/MADYASWANYUKU/ | The GitHub Pages address supplied by the owner; the custom domain is disconnected |
 
 Neither address could be opened from the build environment (outbound requests are blocked), so **reachability is not verified**. The Madya repository's custom domain file was deleted on 19 Feb 2026, so the domain may no longer point at the site. The owner should click both buttons after deployment.
 
